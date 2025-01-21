@@ -16,34 +16,34 @@ dependencies:
     version: 7.0.14(react-native@0.76.6)(react@18.3.1)
   '@supabase/supabase-js':
     specifier: ^2.38.4
-    version: 2.47.16
+    version: 2.48.0
   expo:
-    specifier: ^52.0.26
-    version: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
+    specifier: ^52.0.27
+    version: 52.0.27(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
   expo-constants:
     specifier: ~17.0.4
-    version: 17.0.4(expo@52.0.26)(react-native@0.76.6)
+    version: 17.0.4(expo@52.0.27)(react-native@0.76.6)
   expo-dev-client:
     specifier: ~5.0.4
-    version: 5.0.9(expo@52.0.26)
+    version: 5.0.10(expo@52.0.27)
   expo-dev-launcher:
     specifier: ^5.0.17
-    version: 5.0.24(expo@52.0.26)
+    version: 5.0.25(expo@52.0.27)
   expo-linking:
     specifier: ~7.0.4
-    version: 7.0.4(expo@52.0.26)(react-native@0.76.6)(react@18.3.1)
+    version: 7.0.4(expo@52.0.27)(react-native@0.76.6)(react@18.3.1)
   expo-router:
     specifier: ~4.0.6
-    version: 4.0.17(expo-constants@17.0.4)(expo-linking@7.0.4)(expo@52.0.26)(react-dom@18.3.1)(react-native-reanimated@3.16.2)(react-native-safe-area-context@4.12.0)(react-native-screens@4.4.0)(react-native@0.76.6)(react@18.3.1)(typescript@5.3.3)
+    version: 4.0.17(expo-constants@17.0.4)(expo-linking@7.0.4)(expo@52.0.27)(react-dom@18.3.1)(react-native-reanimated@3.16.2)(react-native-safe-area-context@4.12.0)(react-native-screens@4.4.0)(react-native@0.76.6)(react@18.3.1)(typescript@5.3.3)
   expo-status-bar:
     specifier: ~2.0.1
     version: 2.0.1(react-native@0.76.6)(react@18.3.1)
   expo-system-ui:
     specifier: ~4.0.7
-    version: 4.0.7(expo@52.0.26)(react-native-web@0.19.13)(react-native@0.76.6)
+    version: 4.0.7(expo@52.0.27)(react-native-web@0.19.13)(react-native@0.76.6)
   expo-web-browser:
     specifier: ~14.0.2
-    version: 14.0.2(expo@52.0.26)(react-native@0.76.6)
+    version: 14.0.2(expo@52.0.27)(react-native@0.76.6)
   nativewind:
     specifier: latest
     version: 4.1.23(react-native-reanimated@3.16.2)(react-native-safe-area-context@4.12.0)(react-native@0.76.6)(react@18.3.1)(tailwindcss@3.4.17)
@@ -91,6 +91,9 @@ devDependencies:
   eslint-config-universe:
     specifier: ^12.0.1
     version: 12.1.0(eslint@8.57.1)(prettier@3.4.2)(typescript@5.3.3)
+  eslint-plugin-import:
+    specifier: ^2.31.0
+    version: 2.31.0(@typescript-eslint/parser@7.18.0)(eslint@8.57.1)
   prettier:
     specifier: ^3.2.5
     version: 3.4.2
@@ -2624,8 +2627,8 @@ packages:
       whatwg-url: 5.0.0
     dev: false
 
-  /@supabase/postgrest-js@1.17.11:
-    resolution: {integrity: sha512-AOqqgQEhLVqzOMmA8Q0bxQFMfbozbjjQ1Tt4kprkstIKdRl4yZRaMdoVxFkCpU8ivmAe2xNfAVkNK+l16a9P0A==}
+  /@supabase/postgrest-js@1.18.0:
+    resolution: {integrity: sha512-DqUEVF5ZFytrYLAuywnUR0srhZbzSoLZePMfGFamYMNdMttBLwAWXJNJ5kBDHn2gK2n87NwLsIshUbdyxPtpsw==}
     dependencies:
       '@supabase/node-fetch': 2.6.15
     dev: false
@@ -2648,13 +2651,13 @@ packages:
       '@supabase/node-fetch': 2.6.15
     dev: false
 
-  /@supabase/supabase-js@2.47.16:
-    resolution: {integrity: sha512-FnoV0miLnYUL8ZTS94tSIyn+ogCwh5DB5f1fj1n4wHGNAqJSKFb8OQzLVlRFAH7cB9TKQ5eon3/n2lXUWY7GfA==}
+  /@supabase/supabase-js@2.48.0:
+    resolution: {integrity: sha512-8ql5ra3NOIHLBYoFZpxYHRx05J/FmJAQW9EYax0lU4DsU1/5PC4yb2hxMcCIf0oimLcBgsogIaAqba+/9jaUVg==}
     dependencies:
       '@supabase/auth-js': 2.67.3
       '@supabase/functions-js': 2.4.4
       '@supabase/node-fetch': 2.6.15
-      '@supabase/postgrest-js': 1.17.11
+      '@supabase/postgrest-js': 1.18.0
       '@supabase/realtime-js': 2.11.2
       '@supabase/storage-js': 2.7.1
     transitivePeerDependencies:
@@ -3157,7 +3160,7 @@ packages:
     resolution: {integrity: sha512-B/gBuNg5SiMTrPkC+A2+cW0RszwxYmn6VYxB/inlBStS5nx6xHIt/ehKRhIMhqusl7a8LjQoZnjCs5vhwxOQ1g==}
     dependencies:
       fast-deep-equal: 3.1.3
-      fast-uri: 3.0.5
+      fast-uri: 3.0.6
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
     dev: false
@@ -3601,7 +3604,7 @@ packages:
     hasBin: true
     dependencies:
       caniuse-lite: 1.0.30001695
-      electron-to-chromium: 1.5.83
+      electron-to-chromium: 1.5.84
       node-releases: 2.0.19
       update-browserslist-db: 1.1.2(browserslist@4.24.4)
 
@@ -4255,8 +4258,8 @@ packages:
     resolution: {integrity: sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==}
     dev: false
 
-  /electron-to-chromium@1.5.83:
-    resolution: {integrity: sha512-LcUDPqSt+V0QmI47XLzZrz5OqILSMGsPFkDYus22rIbgorSvBYEFqq854ltTmUdHkY92FSdAAvsh4jWEULMdfQ==}
+  /electron-to-chromium@1.5.84:
+    resolution: {integrity: sha512-I+DQ8xgafao9Ha6y0qjHHvpZ9OfyA1qKlkHkjywxzniORU2awxyz7f/iVJcULmrF2yrM3nHQf+iDjJtbbexd/g==}
 
   /emoji-regex@8.0.0:
     resolution: {integrity: sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==}
@@ -4516,6 +4519,35 @@ packages:
       - supports-color
     dev: true
 
+  /eslint-module-utils@2.12.0(@typescript-eslint/parser@7.18.0)(eslint-import-resolver-node@0.3.9)(eslint@8.57.1):
+    resolution: {integrity: sha512-wALZ0HFoytlyh/1+4wuZ9FJCD/leWHQzzrxJ8+rebyReSLk7LApMyd3WJaLVoN+D5+WIdJyDK1c6JnE65V4Zyg==}
+    engines: {node: '>=4'}
+    peerDependencies:
+      '@typescript-eslint/parser': '*'
+      eslint: '*'
+      eslint-import-resolver-node: '*'
+      eslint-import-resolver-typescript: '*'
+      eslint-import-resolver-webpack: '*'
+    peerDependenciesMeta:
+      '@typescript-eslint/parser':
+        optional: true
+      eslint:
+        optional: true
+      eslint-import-resolver-node:
+        optional: true
+      eslint-import-resolver-typescript:
+        optional: true
+      eslint-import-resolver-webpack:
+        optional: true
+    dependencies:
+      '@typescript-eslint/parser': 7.18.0(eslint@8.57.1)(typescript@5.3.3)
+      debug: 3.2.7
+      eslint: 8.57.1
+      eslint-import-resolver-node: 0.3.9
+    transitivePeerDependencies:
+      - supports-color
+    dev: true
+
   /eslint-plugin-es@3.0.1(eslint@8.57.1):
     resolution: {integrity: sha512-GUmAsJaN4Fc7Gbtl8uOBlayo2DqhwWvEzykMHSCZHU3XdJ+NSzzZcVhXh3VxX5icqQ+oQdIEawXX8xkR3mIFmQ==}
     engines: {node: '>=8.10.0'}
@@ -4548,6 +4580,43 @@ packages:
       eslint: 8.57.1
       eslint-import-resolver-node: 0.3.9
       eslint-module-utils: 2.12.0(@typescript-eslint/parser@6.21.0)(eslint-import-resolver-node@0.3.9)(eslint@8.57.1)
+      hasown: 2.0.2
+      is-core-module: 2.16.1
+      is-glob: 4.0.3
+      minimatch: 3.1.2
+      object.fromentries: 2.0.8
+      object.groupby: 1.0.3
+      object.values: 1.2.1
+      semver: 6.3.1
+      string.prototype.trimend: 1.0.9
+      tsconfig-paths: 3.15.0
+    transitivePeerDependencies:
+      - eslint-import-resolver-typescript
+      - eslint-import-resolver-webpack
+      - supports-color
+    dev: true
+
+  /eslint-plugin-import@2.31.0(@typescript-eslint/parser@7.18.0)(eslint@8.57.1):
+    resolution: {integrity: sha512-ixmkI62Rbc2/w8Vfxyh1jQRTdRTF52VxwRVHl/ykPAmqG+Nb7/kNn+byLP0LxPgI7zWA16Jt82SybJInmMia3A==}
+    engines: {node: '>=4'}
+    peerDependencies:
+      '@typescript-eslint/parser': '*'
+      eslint: ^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9
+    peerDependenciesMeta:
+      '@typescript-eslint/parser':
+        optional: true
+    dependencies:
+      '@rtsao/scc': 1.1.0
+      '@typescript-eslint/parser': 7.18.0(eslint@8.57.1)(typescript@5.3.3)
+      array-includes: 3.1.8
+      array.prototype.findlastindex: 1.2.5
+      array.prototype.flat: 1.3.3
+      array.prototype.flatmap: 1.3.3
+      debug: 3.2.7
+      doctrine: 2.1.0
+      eslint: 8.57.1
+      eslint-import-resolver-node: 0.3.9
+      eslint-module-utils: 2.12.0(@typescript-eslint/parser@7.18.0)(eslint-import-resolver-node@0.3.9)(eslint@8.57.1)
       hasown: 2.0.2
       is-core-module: 2.16.1
       is-glob: 4.0.3
@@ -4789,7 +4858,7 @@ packages:
       strip-final-newline: 2.0.0
     dev: false
 
-  /expo-asset@11.0.2(expo@52.0.26)(react-native@0.76.6)(react@18.3.1):
+  /expo-asset@11.0.2(expo@52.0.27)(react-native@0.76.6)(react@18.3.1):
     resolution: {integrity: sha512-We3Td5WsNsNQyXoheLnuwic6JCOt/pqXqIIyWaZ3z/PeHrA+SwoQdI18MjDhkudLK08tbIVyDSUW8IJHXa04eg==}
     peerDependencies:
       expo: '*'
@@ -4797,8 +4866,8 @@ packages:
       react-native: '*'
     dependencies:
       '@expo/image-utils': 0.6.4
-      expo: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
-      expo-constants: 17.0.4(expo@52.0.26)(react-native@0.76.6)
+      expo: 52.0.27(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
+      expo-constants: 17.0.4(expo@52.0.27)(react-native@0.76.6)
       invariant: 2.2.4
       md5-file: 3.2.3
       react: 18.3.1
@@ -4807,7 +4876,7 @@ packages:
       - supports-color
     dev: false
 
-  /expo-constants@17.0.4(expo@52.0.26)(react-native@0.76.6):
+  /expo-constants@17.0.4(expo@52.0.27)(react-native@0.76.6):
     resolution: {integrity: sha512-5c0VlZycmDyQUCMCr3Na3cpHAsVJJ+5o6KkkD4rmATQZ0++Xp/S2gpnjWyEo2riRmO91vxoyHwmAySXuktJddQ==}
     peerDependencies:
       expo: '*'
@@ -4815,107 +4884,76 @@ packages:
     dependencies:
       '@expo/config': 10.0.8
       '@expo/env': 0.4.1
-      expo: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
+      expo: 52.0.27(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
       react-native: 0.76.6(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(@types/react@18.3.18)(react@18.3.1)
     transitivePeerDependencies:
       - supports-color
     dev: false
 
-  /expo-dev-client@5.0.9(expo@52.0.26):
-    resolution: {integrity: sha512-8+A5pQFx6A00XXFLpoqkJ1z2QzuLmKsPsnFMktjtl+U+HYhluN8FciaJk4e00pFzeF6YxUdZkS2B3SXjc13JpQ==}
+  /expo-dev-client@5.0.10(expo@52.0.27):
+    resolution: {integrity: sha512-iCrpt4XOQjTWbsqlZQSG3wOHsAyboJNg9xpHWBKJy3JFC2uCPH36cX2NvkmEtWqWKXKUjrx0t4B/X9blcDnvSQ==}
     peerDependencies:
       expo: '*'
     dependencies:
-      expo: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
-      expo-dev-launcher: 5.0.23(expo@52.0.26)
-      expo-dev-menu: 6.0.16(expo@52.0.26)
-      expo-dev-menu-interface: 1.9.2(expo@52.0.26)
-      expo-manifests: 0.15.5(expo@52.0.26)
-      expo-updates-interface: 1.0.0(expo@52.0.26)
+      expo: 52.0.27(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
+      expo-dev-launcher: 5.0.25(expo@52.0.27)
+      expo-dev-menu: 6.0.18(expo@52.0.27)
+      expo-dev-menu-interface: 1.9.3(expo@52.0.27)
+      expo-manifests: 0.15.5(expo@52.0.27)
+      expo-updates-interface: 1.0.0(expo@52.0.27)
     transitivePeerDependencies:
       - supports-color
     dev: false
 
-  /expo-dev-launcher@5.0.23(expo@52.0.26):
-    resolution: {integrity: sha512-5pZeZgn1zOtmH1UHARHilH6Uy9jV12gz0Pdg/E6neTX24DoohIWtqO/RffDDH/m1hfV61am5tLN+Tt5bf2mUNA==}
+  /expo-dev-launcher@5.0.25(expo@52.0.27):
+    resolution: {integrity: sha512-5iH89otFs2lFEXMFRXg5E+YMC1wxoZCp2FuemzLPuNtNC8HX64hUy+PeU8F4H8Xc17K6Hd6zAp9QJqgX4l4eMQ==}
     peerDependencies:
       expo: '*'
     dependencies:
       ajv: 8.11.0
-      expo: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
-      expo-dev-menu: 6.0.16(expo@52.0.26)
-      expo-manifests: 0.15.5(expo@52.0.26)
+      expo: 52.0.27(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
+      expo-dev-menu: 6.0.18(expo@52.0.27)
+      expo-manifests: 0.15.5(expo@52.0.27)
       resolve-from: 5.0.0
     transitivePeerDependencies:
       - supports-color
     dev: false
 
-  /expo-dev-launcher@5.0.24(expo@52.0.26):
-    resolution: {integrity: sha512-ub44/v7WRwVEof3o2AbouNW9nykt4Sxv+enNBDjrVS45NaCcii1ZgEjCC5i5BdJXXUa2o4r0+Sk1sxpeX1dDbQ==}
-    peerDependencies:
-      expo: '*'
-    dependencies:
-      ajv: 8.11.0
-      expo: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
-      expo-dev-menu: 6.0.17(expo@52.0.26)
-      expo-manifests: 0.15.5(expo@52.0.26)
-      resolve-from: 5.0.0
-    transitivePeerDependencies:
-      - supports-color
-    dev: false
-
-  /expo-dev-menu-interface@1.9.2(expo@52.0.26):
-    resolution: {integrity: sha512-9piGiHZYnNjoO9oQFWlVsndQ1jhTdGCKf81WfCMHbQBamna/zucC1A+jbGpyzE4icXZZ29CpsSd4uVR+tB2Rfw==}
-    peerDependencies:
-      expo: '*'
-    dependencies:
-      expo: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
-    dev: false
-
-  /expo-dev-menu-interface@1.9.3(expo@52.0.26):
+  /expo-dev-menu-interface@1.9.3(expo@52.0.27):
     resolution: {integrity: sha512-KY/dWTBE1l47i9V366JN5rC6YIdOc9hz8yAmZzkl5DrPia5l3M2WIjtnpHC9zUkNjiSiG2urYoOAq4H/uLdmyg==}
     peerDependencies:
       expo: '*'
     dependencies:
-      expo: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
+      expo: 52.0.27(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
     dev: false
 
-  /expo-dev-menu@6.0.16(expo@52.0.26):
-    resolution: {integrity: sha512-V9+V6dY7sudT0fq5Uq9hnjuTr1qRgu+8ri37TQFBM+ucY2h8x1F7WfJ45pddNXO2zLj4yQRv3q24m7/YueTheQ==}
+  /expo-dev-menu@6.0.18(expo@52.0.27):
+    resolution: {integrity: sha512-QexBMNbZR/J3nNF7UaUs7PcY77bTjLSXWHFTuRM17bGlNCBJWfmoSdKSJ0YQtOTx560bJpCdtWJAn0DR2rj3TA==}
     peerDependencies:
       expo: '*'
     dependencies:
-      expo: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
-      expo-dev-menu-interface: 1.9.2(expo@52.0.26)
+      expo: 52.0.27(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
+      expo-dev-menu-interface: 1.9.3(expo@52.0.27)
     dev: false
 
-  /expo-dev-menu@6.0.17(expo@52.0.26):
-    resolution: {integrity: sha512-qqTxqwd0+2ZDozXatEVAkCMObd98VW3Z3Vc9cMz/Y0dXnp1JAj/qZnk9ab0jJm8x8rDf1H7lGSlC90cjz0HH1g==}
-    peerDependencies:
-      expo: '*'
-    dependencies:
-      expo: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
-      expo-dev-menu-interface: 1.9.3(expo@52.0.26)
-    dev: false
-
-  /expo-file-system@18.0.7(expo@52.0.26)(react-native@0.76.6):
+  /expo-file-system@18.0.7(expo@52.0.27)(react-native@0.76.6):
     resolution: {integrity: sha512-6PpbQfogMXdzOsJzlJayy5qf40IfIHhudtAOzr32RlRYL4Hkmk3YcR9jG0PWQ0rklJfAhbAdP63yOcN+wDgzaA==}
     peerDependencies:
       expo: '*'
       react-native: '*'
     dependencies:
-      expo: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
+      expo: 52.0.27(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
       react-native: 0.76.6(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(@types/react@18.3.18)(react@18.3.1)
       web-streams-polyfill: 3.3.3
     dev: false
 
-  /expo-font@13.0.3(expo@52.0.26)(react@18.3.1):
+  /expo-font@13.0.3(expo@52.0.27)(react@18.3.1):
     resolution: {integrity: sha512-9IdYz+A+b3KvuCYP7DUUXF4VMZjPU+IsvAnLSVJ2TfP6zUD2JjZFx3jeo/cxWRkYk/aLj5+53Te7elTAScNl4Q==}
     peerDependencies:
       expo: '*'
       react: '*'
     dependencies:
-      expo: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
+      expo: 52.0.27(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
       fontfaceobserver: 2.3.0
       react: 18.3.1
     dev: false
@@ -4924,23 +4962,23 @@ packages:
     resolution: {integrity: sha512-xjGfK9dL0B1wLnOqNkX0jM9p48Y0I5xEPzHude28LY67UmamUyAACkqhZGaPClyPNfdzczk7Ej6WaRMT3HfXvw==}
     dev: false
 
-  /expo-keep-awake@14.0.2(expo@52.0.26)(react@18.3.1):
+  /expo-keep-awake@14.0.2(expo@52.0.27)(react@18.3.1):
     resolution: {integrity: sha512-71XAMnoWjKZrN8J7Q3+u0l9Ytp4OfhNAYz8BCWF1/9aFUw09J3I7Z5DuI3MUsVMa/KWi+XhG+eDUFP8cVA19Uw==}
     peerDependencies:
       expo: '*'
       react: '*'
     dependencies:
-      expo: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
+      expo: 52.0.27(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
       react: 18.3.1
     dev: false
 
-  /expo-linking@7.0.4(expo@52.0.26)(react-native@0.76.6)(react@18.3.1):
+  /expo-linking@7.0.4(expo@52.0.27)(react-native@0.76.6)(react@18.3.1):
     resolution: {integrity: sha512-i+QaFc2zwOoq/ajePVWC+op3cOKC6nd6Wj/BJtukU71byTAbxDhbi+3m0ZFbh2i1/v/iIXRqrl3PvQcKNklPkw==}
     peerDependencies:
       react: '*'
       react-native: '*'
     dependencies:
-      expo-constants: 17.0.4(expo@52.0.26)(react-native@0.76.6)
+      expo-constants: 17.0.4(expo@52.0.27)(react-native@0.76.6)
       invariant: 2.2.4
       react: 18.3.1
       react-native: 0.76.6(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(@types/react@18.3.18)(react@18.3.1)
@@ -4949,20 +4987,20 @@ packages:
       - supports-color
     dev: false
 
-  /expo-manifests@0.15.5(expo@52.0.26):
+  /expo-manifests@0.15.5(expo@52.0.27):
     resolution: {integrity: sha512-3X3eQomnTa4G0Y9GoJeyewHPTscuzWMrTB3x4CknqOyXpGOJjOuCKjhzvccHxXZAt0XswqBI94iTbqIofo9Uqw==}
     peerDependencies:
       expo: '*'
     dependencies:
       '@expo/config': 10.0.8
-      expo: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
+      expo: 52.0.27(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
       expo-json-utils: 0.14.0
     transitivePeerDependencies:
       - supports-color
     dev: false
 
-  /expo-modules-autolinking@2.0.6:
-    resolution: {integrity: sha512-E5G0t9kQ3i69uOD/nbU9MKrrLE7kl0DcfXOUmmRu6zskQ90kyg7eBXoxtg9C59oQCCXiQrNoBhEZCnAIKgI1og==}
+  /expo-modules-autolinking@2.0.7:
+    resolution: {integrity: sha512-rkGc6a/90AC3q8wSy4V+iIpq6Fd0KXmQICKrvfmSWwrMgJmLfwP4QTrvLYPYOOMjFwNJcTaohcH8vzW/wYKrMg==}
     hasBin: true
     dependencies:
       '@expo/spawn-async': 1.7.2
@@ -4981,7 +5019,7 @@ packages:
       invariant: 2.2.4
     dev: false
 
-  /expo-router@4.0.17(expo-constants@17.0.4)(expo-linking@7.0.4)(expo@52.0.26)(react-dom@18.3.1)(react-native-reanimated@3.16.2)(react-native-safe-area-context@4.12.0)(react-native-screens@4.4.0)(react-native@0.76.6)(react@18.3.1)(typescript@5.3.3):
+  /expo-router@4.0.17(expo-constants@17.0.4)(expo-linking@7.0.4)(expo@52.0.27)(react-dom@18.3.1)(react-native-reanimated@3.16.2)(react-native-safe-area-context@4.12.0)(react-native-screens@4.4.0)(react-native@0.76.6)(react@18.3.1)(typescript@5.3.3):
     resolution: {integrity: sha512-8ybo6bVwdG1S9hafh9BTOjX1hpCgomdUvs6hKHMM01koo8mQ7zocH/+zxQeaMVDxGhboz2dO5GiDchWJ0OheRA==}
     peerDependencies:
       '@react-navigation/drawer': ^7.1.1
@@ -5007,9 +5045,9 @@ packages:
       '@react-navigation/native': 7.0.14(react-native@0.76.6)(react@18.3.1)
       '@react-navigation/native-stack': 7.2.0(@react-navigation/native@7.0.14)(react-native-safe-area-context@4.12.0)(react-native-screens@4.4.0)(react-native@0.76.6)(react@18.3.1)
       client-only: 0.0.1
-      expo: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
-      expo-constants: 17.0.4(expo@52.0.26)(react-native@0.76.6)
-      expo-linking: 7.0.4(expo@52.0.26)(react-native@0.76.6)(react@18.3.1)
+      expo: 52.0.27(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
+      expo-constants: 17.0.4(expo@52.0.27)(react-native@0.76.6)
+      expo-linking: 7.0.4(expo@52.0.27)(react-native@0.76.6)(react@18.3.1)
       react-helmet-async: 1.3.0(react-dom@18.3.1)(react@18.3.1)
       react-native-helmet-async: 2.0.4(react@18.3.1)
       react-native-is-edge-to-edge: 1.1.6(react-native@0.76.6)(react@18.3.1)
@@ -5038,7 +5076,7 @@ packages:
       react-native: 0.76.6(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(@types/react@18.3.18)(react@18.3.1)
     dev: false
 
-  /expo-system-ui@4.0.7(expo@52.0.26)(react-native-web@0.19.13)(react-native@0.76.6):
+  /expo-system-ui@4.0.7(expo@52.0.27)(react-native-web@0.19.13)(react-native@0.76.6):
     resolution: {integrity: sha512-x1VDoE7J8m4wxTgWyUBEYqsf1KabIg64dOLzYiZjg0cWOE6o6kX2Mg6n3abVWEEC01WhZBoo9+Urcce/6ZJ3tg==}
     peerDependencies:
       expo: '*'
@@ -5050,33 +5088,33 @@ packages:
     dependencies:
       '@react-native/normalize-colors': 0.76.6
       debug: 4.4.0
-      expo: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
+      expo: 52.0.27(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
       react-native: 0.76.6(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(@types/react@18.3.18)(react@18.3.1)
       react-native-web: 0.19.13(react-dom@18.3.1)(react@18.3.1)
     transitivePeerDependencies:
       - supports-color
     dev: false
 
-  /expo-updates-interface@1.0.0(expo@52.0.26):
+  /expo-updates-interface@1.0.0(expo@52.0.27):
     resolution: {integrity: sha512-93oWtvULJOj+Pp+N/lpTcFfuREX1wNeHtp7Lwn8EbzYYmdn37MvZU3TPW2tYYCZuhzmKEXnUblYcruYoDu7IrQ==}
     peerDependencies:
       expo: '*'
     dependencies:
-      expo: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
+      expo: 52.0.27(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
     dev: false
 
-  /expo-web-browser@14.0.2(expo@52.0.26)(react-native@0.76.6):
+  /expo-web-browser@14.0.2(expo@52.0.27)(react-native@0.76.6):
     resolution: {integrity: sha512-Hncv2yojhTpHbP6SGWARBFdl7P6wBHc1O8IKaNsH0a/IEakq887o1eRhLxZ5IwztPQyRDhpqHdgJ+BjWolOnwA==}
     peerDependencies:
       expo: '*'
       react-native: '*'
     dependencies:
-      expo: 52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
+      expo: 52.0.27(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1)
       react-native: 0.76.6(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(@types/react@18.3.18)(react@18.3.1)
     dev: false
 
-  /expo@52.0.26(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1):
-    resolution: {integrity: sha512-9osjHwAyLxCexnLEJXaZDZowbQl7IHqeMOcx90xwMQp2O/5XP+3T7uPK0sNdjlEO05QzAv0k4oXAKMRr5gdEqg==}
+  /expo@52.0.27(@babel/core@7.26.0)(@babel/preset-env@7.26.0)(react-native@0.76.6)(react@18.3.1):
+    resolution: {integrity: sha512-PxIS8JRTegUNYq4vNeP0eCqm7p17oGNYjJ/9x207zkwVlklywD9LYIckGojXEY5JPW/DwhbhtO6E2hMgdQQugg==}
     hasBin: true
     peerDependencies:
       '@expo/dom-webview': '*'
@@ -5100,12 +5138,12 @@ packages:
       '@expo/metro-config': 0.19.9
       '@expo/vector-icons': 14.0.4
       babel-preset-expo: 12.0.6(@babel/core@7.26.0)(@babel/preset-env@7.26.0)
-      expo-asset: 11.0.2(expo@52.0.26)(react-native@0.76.6)(react@18.3.1)
-      expo-constants: 17.0.4(expo@52.0.26)(react-native@0.76.6)
-      expo-file-system: 18.0.7(expo@52.0.26)(react-native@0.76.6)
-      expo-font: 13.0.3(expo@52.0.26)(react@18.3.1)
-      expo-keep-awake: 14.0.2(expo@52.0.26)(react@18.3.1)
-      expo-modules-autolinking: 2.0.6
+      expo-asset: 11.0.2(expo@52.0.27)(react-native@0.76.6)(react@18.3.1)
+      expo-constants: 17.0.4(expo@52.0.27)(react-native@0.76.6)
+      expo-file-system: 18.0.7(expo@52.0.27)(react-native@0.76.6)
+      expo-font: 13.0.3(expo@52.0.27)(react@18.3.1)
+      expo-keep-awake: 14.0.2(expo@52.0.27)(react@18.3.1)
+      expo-modules-autolinking: 2.0.7
       expo-modules-core: 2.1.4
       fbemitter: 3.0.0
       react: 18.3.1
@@ -5156,8 +5194,8 @@ packages:
     resolution: {integrity: sha512-8dbd3XWoKCTms18ize6JmQF1SFnnfj5s0B7rRry22EofgMu7B6LKHVh+XfFqFGsqnbH54xgeO83PzpKI+ODhlg==}
     dev: false
 
-  /fast-uri@3.0.5:
-    resolution: {integrity: sha512-5JnBCWpFlMo0a3ciDy/JckMzzv1U9coZrIhedq+HXxxUfDTAiS0LA8OKVao4G9BxmCVck/jtA5r3KAtRWEyD8Q==}
+  /fast-uri@3.0.6:
+    resolution: {integrity: sha512-Atfo14OibSv5wAp4VWNsFYE1AchQRTv9cBGWET4pZWHzYshFSS9NQI6I57rdKn9croWVMbYFbLhJ+yJvmZIIHw==}
     dev: false
 
   /fastq@1.18.0:
