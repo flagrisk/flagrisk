@@ -8,7 +8,8 @@ module.exports = {
       colors: {
         primary: '#BAC848',
         grey: '#A6A6A6',
-        muted: '#666C6C',
+        mutedCustom: '#666C6C',
+        placeholder: '#757A86',
       },
     },
   },

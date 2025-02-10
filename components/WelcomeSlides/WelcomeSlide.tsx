@@ -1,8 +1,5 @@
-import { useAssets } from 'expo-asset';
-import { Dimensions, Text, View, Image, ImageBackground } from 'react-native';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { Dimensions, Text, View, ImageBackground } from 'react-native';
 
-import { Container } from '../Container';
 import { Button } from '../ui/button';
 
 export type WelcomeSlideProps = {
@@ -38,16 +35,14 @@ export const WelcomeSlide = ({
         <View className="flex flex-1">
           <View className="flex flex-1 gap-4">
             <Text className="text-[36px] text-xl font-bold text-white">{title}</Text>
-            <Text className="text-[14px] text-base text-[#999999] text-gray-600">
-              {description}
-            </Text>
+            <Text className="text-[14px] text-base text-[#999999]">{description}</Text>
           </View>
           <View>
             <Button className="w-full" onPress={onPressNext}>
-              {nextButtonLabel}
+              <Text>{nextButtonLabel}</Text>
             </Button>
-            <Button variant="link" className="w-full text-primary" onPress={onSkip}>
-              Skip
+            <Button variant="link" className="w-full" onPress={onSkip}>
+              <Text className="text-primary">Skip</Text>
             </Button>
           </View>
         </View>

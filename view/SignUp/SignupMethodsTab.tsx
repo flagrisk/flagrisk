@@ -1,30 +1,32 @@
-import { EyeIcon, MailIcon, UserIcon } from 'lucide-react';
+import { EyeIcon, MailIcon, UserIcon } from 'lucide-react-native';
 import { useState } from 'react';
+import { View } from 'react-native';
 
+import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
+import { Text } from '~/components/ui/text';
 import { cn } from '~/lib/utils';
+
 type Tab = 'email' | 'phone';
 
 const StyledTabTrigger = ({
   value,
-  className,
+
   children,
   active,
 }: {
   value: Tab;
-  className?: string;
   children: React.ReactNode;
   active: boolean;
 }) => (
   <TabsTrigger
     value={value}
     className={cn(
-      'flex-1 pb-2 text-center font-semibold',
-      active ? 'border-b-2 border-yellow-500 text-primary' : 'text-muted',
-      className
+      'flex-1 pb-2 text-center',
+      active ? 'border-b-2 border-solid border-primary' : ''
     )}>
-    {children}
+    <Text className={active ? 'text-primary' : 'text-mutedCustom'}>{children}</Text>
   </TabsTrigger>
 );
 
@@ -36,7 +38,7 @@ export const SignupMethodsTab = () => {
     <Tabs
       onValueChange={(value) => setActiveTab(value as Tab)}
       value={activeTab}
-      className="mt-6 w-full max-w-sm">
+      className="mt-6 w-full">
       <TabsList className="flex w-max flex-row">
         <StyledTabTrigger value="email" active={activeTab === 'email'}>
           Email
@@ -45,41 +47,33 @@ export const SignupMethodsTab = () => {
           Phone
         </StyledTabTrigger>
       </TabsList>
-      <TabsContent value="email">
-        <form className="mt-6 flex flex-col gap-4">
-          <div className="relative">
-            <UserIcon className="absolute left-3 top-3 text-gray-400" />
-            <Input
-              textContentType="name"
-              placeholder="Name"
-              className="border-none bg-gray-800 pl-10"
-            />
-          </div>
-          <div className="relative">
-            <MailIcon className="absolute left-3 top-3 text-gray-400" />
-            <Input
-              textContentType="emailAddress"
-              placeholder="Email Address"
-              className="border-none bg-gray-800 pl-10"
-            />
-          </div>
-          <div className="relative">
+      <TabsContent value="email" className="w-full">
+        <View className="mt-6 flex w-full flex-col gap-4">
+          <View className="flex w-full flex-row items-center gap-3 rounded-md border-[#1E1DFDF] bg-[#17191F] text-placeholder">
+            <Input textContentType="name" placeholder="Name" className="w-full" />
+            <UserIcon className="text-gray-400" />
+          </View>
+          <View className="flex w-full flex-row items-center gap-3 rounded-md border-[#1E1DFDF] bg-[#17191F] text-placeholder">
+            <Input textContentType="emailAddress" placeholder="Email Address" className="w-full" />
+            <MailIcon className="text-gray-400" />
+          </View>
+          <View className="flex w-full flex-row items-center gap-3 rounded-md border-[#1E1DFDF] bg-[#17191F] text-placeholder">
             <Input
               textContentType={showPassword ? 'name' : 'password'}
               placeholder="Password"
-              className="border-none bg-gray-800 pl-10"
+              className="w-full"
             />
             <EyeIcon
-              className="absolute right-3 top-3 cursor-pointer text-gray-400"
-              onClick={() => setShowPassword(!showPassword)}
+              className=" right-3 top-3 cursor-pointer text-gray-400"
+              onPress={() => setShowPassword(!showPassword)}
             />
-          </div>
-        </form>
+          </View>
+        </View>
       </TabsContent>
       <TabsContent value="phone">
-        <form className="mt-6 flex flex-col gap-4">
-          {/* Add phone-specific form fields here */}
-        </form>
+        <View className="mt-6 flex flex-col gap-4">
+          {/* Add phone-specific View fields here */}
+        </View>
       </TabsContent>
     </Tabs>
   );

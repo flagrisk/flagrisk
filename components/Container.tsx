@@ -9,9 +9,17 @@ export const Container = ({
   children: React.ReactNode;
   className?: string;
 }) => {
-  return <SafeAreaView className={cn(styles.container, className)}>{children}</SafeAreaView>;
+  return (
+    <SafeAreaView
+      style={{
+        backgroundColor: '#0E0E10',
+      }}
+      className={cn(styles.container, className)}>
+      {children}
+    </SafeAreaView>
+  );
 };
 
 const styles = {
-  container: 'flex flex-1 h-full',
+  container: 'flex flex-1 h-full w-max',
 };
