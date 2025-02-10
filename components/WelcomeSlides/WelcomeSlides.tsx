@@ -20,7 +20,7 @@ export const WelcomeSlides = () => {
     {
       title: 'Receive Alerts',
       description: 'Receive real-time notification about on-going safety concerns.',
-      imageUrl: 'https://source.unsplash.com/400x400/?safety',
+      image: require('../../assets/onboarding-slide-1.jpeg'),
       nextButtonLabel: 'Next',
       onPressNext: () => {
         scrollToIndex({ index: 1 });
@@ -30,7 +30,7 @@ export const WelcomeSlides = () => {
     {
       title: 'Send Alerts',
       description: 'Send real-time intel about on-going safety concerns.',
-      imageUrl: 'https://source.unsplash.com/400x400/?alert',
+      image: require('../../assets/onboarding-slide-2.jpeg'),
       nextButtonLabel: 'Next',
       onPressNext: () => scrollToIndex({ index: 2 }),
       onSkip,
@@ -39,7 +39,7 @@ export const WelcomeSlides = () => {
       title: 'Safe network',
       description: 'Build a network of friends always informed about each other',
       nextButtonLabel: 'Get Started',
-      imageUrl: 'https://source.unsplash.com/400x400/?network',
+      image: require('../../assets/onboarding-slide-3.jpeg'),
       onPressNext: () => setModalVisible(false),
       onSkip,
     },
@@ -47,20 +47,27 @@ export const WelcomeSlides = () => {
 
   return (
     <>
-      <TouchableOpacity style={styles.triggerButton} onPress={() => setModalVisible(true)}>
-        <Text style={styles.triggerButtonText}>Open Welcome Slides</Text>
+      <TouchableOpacity onPress={() => setModalVisible(true)}>
+        <Text>Open Welcome Slides</Text>
       </TouchableOpacity>
 
       <Modal
         visible={isModalVisible}
         animationType="slide"
         transparent={false}
+        className="h-full"
+        id="modal"
         onRequestClose={() => setModalVisible(false)}>
-        <View style={styles.container}>
+        <View className="flex h-full">
           <SwiperFlatList
             ref={swiperRef}
             showPagination
             data={welcomeSlides}
+            style={{
+              height: Dimensions.get('window').height,
+            }}
+            className="h-full"
+            id="swiper"
             renderItem={({ item }: { item: WelcomeSlideProps }) => (
               <WelcomeSlide {...item} key={item.title} />
             )}
@@ -70,36 +77,3 @@ export const WelcomeSlides = () => {
     </>
   );
 };
-
-const { width } = Dimensions.get('window');
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: 'white' },
-  text: { fontSize: width * 0.5, textAlign: 'center' },
-  closeButton: {
-    position: 'absolute',
-    bottom: 40,
-    alignSelf: 'center',
-    backgroundColor: 'tomato',
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    borderRadius: 10,
-  },
-  closeButtonText: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  triggerButton: {
-    marginTop: 50,
-    alignSelf: 'center',
-    backgroundColor: 'teal',
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    borderRadius: 10,
-  },
-  triggerButtonText: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-});
