@@ -7,6 +7,8 @@ module.exports = {
     extend: {
       colors: {
         primary: '#BAC848',
+        grey: '#A6A6A6',
+        muted: '#666C6C',
       },
     },
   },

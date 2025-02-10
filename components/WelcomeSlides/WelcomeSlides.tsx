@@ -1,5 +1,6 @@
+import { useRouter } from 'expo-router';
 import React, { useCallback, useRef, useState } from 'react';
-import { Modal, View, Text, StyleSheet, Dimensions, TouchableOpacity } from 'react-native';
+import { Modal, View, Dimensions } from 'react-native';
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
 import { SwiperFlatListRefProps } from 'react-native-swiper-flatlist/src/components/SwiperFlatList/SwiperFlatListProps';
 
@@ -9,8 +10,17 @@ type ScrollIndex = { index: number; animated?: boolean }; // DUPLICATED
 export const WelcomeSlides = () => {
   const [isModalVisible, setModalVisible] = useState(true);
   const swiperRef = useRef<SwiperFlatListRefProps>(null);
+  const router = useRouter();
 
-  const onSkip = () => setModalVisible(false);
+  const onSkip = () => {
+    setModalVisible(false);
+    router.push('/signup');
+  };
+
+  const onEndReached = () => {
+    setModalVisible(false);
+    router.push('/signup');
+  };
 
   const scrollToIndex = useCallback((scrollIndex: ScrollIndex) => {
     swiperRef.current?.scrollToIndex(scrollIndex);
@@ -40,17 +50,13 @@ export const WelcomeSlides = () => {
       description: 'Build a network of friends always informed about each other',
       nextButtonLabel: 'Get Started',
       image: require('../../assets/onboarding-slide-3.jpeg'),
-      onPressNext: () => setModalVisible(false),
+      onPressNext: onEndReached,
       onSkip,
     },
   ];
 
   return (
     <>
-      <TouchableOpacity onPress={() => setModalVisible(true)}>
-        <Text>Open Welcome Slides</Text>
-      </TouchableOpacity>
-
       <Modal
         visible={isModalVisible}
         animationType="slide"

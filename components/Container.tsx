@@ -1,9 +1,17 @@
 import { SafeAreaView } from 'react-native';
 
-export const Container = ({ children }: { children: React.ReactNode }) => {
-  return <SafeAreaView className={styles.container}>{children}</SafeAreaView>;
+import { cn } from '~/lib/utils';
+
+export const Container = ({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) => {
+  return <SafeAreaView className={cn(styles.container, className)}>{children}</SafeAreaView>;
 };
 
 const styles = {
-  container: 'flex flex-1 m-6 h-full',
+  container: 'flex flex-1 h-full',
 };
