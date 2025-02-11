@@ -9,7 +9,7 @@ import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
 import { useAuth } from '~/lib/hooks/useAuth';
-import { showMessage } from '~/lib/showMessage';
+import { showMessage } from '~/lib/utils/showMessage';
 import { LoginMethods } from '~/types/types';
 
 export const ForgotPasswordScreen: React.FC = () => {

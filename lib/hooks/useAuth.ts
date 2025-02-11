@@ -2,7 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
-import { showMessage } from '../showMessage';
+import { showMessage } from '../utils/showMessage';
 
 import { LoginMethod } from '~/types/types';
 const supabase = createClient(
