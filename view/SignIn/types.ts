@@ -5,4 +5,5 @@ export interface SignInFormData {
   phone: string;
   password: string;
   activeTab: LoginMethod;
+  countryCode: string;
 }

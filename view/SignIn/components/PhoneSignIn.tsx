@@ -12,7 +12,12 @@ export const PhoneSignIn: React.FC = () => {
   return (
     <View style={styles.phoneInputContainer}>
       <View style={styles.countryCode}>
-        <Text style={styles.countryCodeText}>+62</Text>
+        <Input
+          style={styles.countryCodeText}
+          value={watch('countryCode')}
+          onChangeText={(text) => setValue('countryCode', text)}
+          placeholder="+62"
+        />
         <Image
           source={{
             uri: 'https://dashboard.codeparrot.ai/api/image/Z6qYwPrycnbNR_nY/subtract.png',

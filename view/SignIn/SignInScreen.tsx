@@ -24,6 +24,7 @@ export const SignInScreen: React.FC = () => {
   console.log({ values });
   const email = watch('email');
   const phone = watch('phone');
+  const countryCode = watch('countryCode');
   const password = watch('password');
 
   const handleLogin = async () => {
@@ -40,7 +41,7 @@ export const SignInScreen: React.FC = () => {
         setSignInError('Please enter phone and password');
         return;
       }
-      await signInWithPhone(phone, password);
+      await signInWithPhone({ phoneNumber: phone, countryCode });
     }
   };
 

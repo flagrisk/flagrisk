@@ -47,7 +47,11 @@ const SignUpScreen: React.FC = () => {
         return;
       }
       if (data.phone) {
-        await signUpWithPhone(data.phone, data.password);
+        await signUpWithPhone({
+          countryCode: data.countryCode,
+          phoneNumber: data.phone,
+          password: data.password,
+        });
         router.push('/signup-success');
       }
     } catch (error) {

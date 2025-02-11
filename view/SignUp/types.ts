@@ -7,4 +7,5 @@ export type SignUpFormData = {
   confirmPassword: string;
   agreeToTerms: boolean;
   activeTab: LoginMethod;
+  countryCode: string;
 };

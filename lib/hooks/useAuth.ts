@@ -35,17 +35,33 @@ export function useAuth() {
     }
   };
 
-  const signUpWithPhone = async (phone: string, password: string) => {
+  const signUpWithPhone = async ({
+    countryCode,
+    phoneNumber,
+    password,
+  }: {
+    countryCode: string;
+    phoneNumber: string;
+    password: string;
+  }) => {
     try {
       setLoading(true);
       setError(null);
 
       const { data, error } = await supabase.auth.signUp({
-        phone,
+        phone: `${countryCode}${phoneNumber}`,
         password,
       });
 
-      if (error) throw error;
+      if (error) {
+        showMessage({
+          message: error.message,
+          type: 'error',
+        });
+        return null;
+      }
+
+      router.push('/logged');
       return data;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
@@ -84,14 +100,13 @@ export function useAuth() {
     }
   };
 
-  const signInWithPhone = async (phone: string, password: string) => {
+  const signInWithPhone = async (phone: { countryCode: string; phoneNumber: string }) => {
     try {
       setLoading(true);
       setError(null);
 
-      const { data, error } = await supabase.auth.signInWithPassword({
-        phone,
-        password,
+      const { data, error } = await supabase.auth.signInWithOtp({
+        phone: `${phone.countryCode}${phone.phoneNumber}`,
       });
 
       if (error) {
