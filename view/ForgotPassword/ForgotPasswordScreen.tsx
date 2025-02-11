@@ -1,10 +1,15 @@
 import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
-import { View, StyleSheet, Pressable, Image } from 'react-native';
+import React from 'react';
+import { useFormContext } from 'react-hook-form';
+import { View, StyleSheet, Pressable, Image, ActivityIndicator } from 'react-native';
+
+import { ForgotPasswordFormData } from './types';
 
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
+import { useAuth } from '~/lib/hooks/useAuth';
+import { showMessage } from '~/lib/showMessage';
 import { LoginMethod, LoginMethods } from '~/types/types';
 
 interface ForgotPasswordScreenProps {
@@ -12,9 +17,57 @@ interface ForgotPasswordScreenProps {
 }
 
 export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({ style }) => {
-  const [activeTab, setActiveTab] = useState<LoginMethod>(LoginMethods.email);
-  const [countryCode, setCountryCode] = useState('62');
+  const { watch, setValue, getValues } = useFormContext<ForgotPasswordFormData>();
   const router = useRouter();
+  const { forgotPassword } = useAuth();
+  const [loading, setLoading] = React.useState(false);
+
+  const activeTab = watch('activeTab');
+  const identifier = watch('identifier');
+  const countryCode = watch('countryCode');
+
+  React.useEffect(() => {
+    setValue('activeTab', LoginMethods.email);
+    setValue('countryCode', '62');
+  }, [setValue]);
+
+  const handleRecoverPassword = async () => {
+    const { identifier, activeTab, countryCode } = getValues();
+
+    if (!identifier) {
+      showMessage({
+        message: 'Error',
+        description: `Please enter your ${activeTab === LoginMethods.email ? 'email' : 'phone number'}`,
+        type: 'error',
+      });
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const finalIdentifier =
+        activeTab === LoginMethods.email ? identifier : `+${countryCode}${identifier}`;
+
+      await forgotPassword(finalIdentifier, activeTab);
+      showMessage({
+        message: 'Success',
+        description: `Recovery instructions have been sent to your ${
+          activeTab === LoginMethods.email ? 'email' : 'phone number'
+        }`,
+        type: 'success',
+      });
+      router.push('/signin');
+    } catch (error) {
+      console.error('Password recovery failed:', error);
+      showMessage({
+        message: 'Error',
+        description: 'Failed to process password recovery request. Please try again.',
+        type: 'error',
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <View style={[styles.container, style]}>
@@ -39,7 +92,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({ styl
         <View style={styles.tabs}>
           <Pressable
             style={[styles.tab, activeTab === LoginMethods.email && styles.activeTab]}
-            onPress={() => setActiveTab(LoginMethods.email)}>
+            onPress={() => setValue('activeTab', LoginMethods.email)}>
             <Text
               style={[styles.tabText, activeTab === LoginMethods.email && styles.activeTabText]}>
               Email
@@ -47,7 +100,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({ styl
           </Pressable>
           <Pressable
             style={[styles.tab, activeTab === 'phone' && styles.activeTab]}
-            onPress={() => setActiveTab('phone')}>
+            onPress={() => setValue('activeTab', 'phone')}>
             <Text style={[styles.tabText, activeTab === 'phone' && styles.activeTabText]}>
               Phone
             </Text>
@@ -58,7 +111,14 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({ styl
         {activeTab === LoginMethods.email ? (
           <View style={styles.inputContainer}>
             <View style={styles.emailInput}>
-              <Input placeholder="Email Address" style={styles.input} />
+              <Input
+                placeholder="Email Address"
+                style={styles.input}
+                value={identifier}
+                onChangeText={(value) => setValue('identifier', value)}
+                keyboardType="email-address"
+                autoCapitalize="none"
+              />
               <Image
                 source={{
                   uri: 'https://dashboard.codeparrot.ai/api/image/Z6qYwPrycnbNR_nY/alternate-email.png',
@@ -74,7 +134,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({ styl
                 <Text style={styles.countryCodePrefix}>+</Text>
                 <Input
                   value={countryCode}
-                  onChangeText={setCountryCode}
+                  onChangeText={(value) => setValue('countryCode', value)}
                   style={styles.countryCodeInput}
                   keyboardType="numeric"
                   numberOfLines={1}
@@ -87,7 +147,13 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({ styl
                 />
               </View>
               <View style={styles.phoneInput}>
-                <Input placeholder="Phone number" style={styles.input} />
+                <Input
+                  placeholder="Phone number"
+                  style={styles.input}
+                  value={identifier}
+                  onChangeText={(value) => setValue('identifier', value)}
+                  keyboardType="numeric"
+                />
                 <Image
                   source={{
                     uri: 'https://dashboard.codeparrot.ai/api/image/Z6qYwPrycnbNR_nY/si-phone-2.png',
@@ -100,8 +166,15 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({ styl
         )}
       </View>
 
-      <Button style={styles.sendButton}>
-        <Text style={styles.sendButtonText}>Recover Password</Text>
+      <Button
+        style={styles.sendButton}
+        onPress={handleRecoverPassword}
+        disabled={loading || !identifier}>
+        {loading ? (
+          <ActivityIndicator color="#0e0e10" />
+        ) : (
+          <Text style={styles.sendButtonText}>Recover Password</Text>
+        )}
       </Button>
     </View>
   );

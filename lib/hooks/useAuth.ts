@@ -3,6 +3,8 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
 import { showMessage } from '../showMessage';
+
+import { LoginMethod } from '~/types/types';
 const supabase = createClient(
   'https://ijvxnysxltrxppnwmxpp.supabase.co',
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlqdnhueXN4bHRyeHBwbndteHBwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzkxODc4NzUsImV4cCI6MjA1NDc2Mzg3NX0.OB82g7bpRjK-vNFDYoMuJ6QAh2zlREVMlYSPjopI_M4'
@@ -110,6 +112,31 @@ export function useAuth() {
     }
   };
 
+  const forgotPassword = async (identifier: string, method: LoginMethod) => {
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(identifier);
+
+      if (error) {
+        showMessage({
+          message: error.message,
+          type: 'error',
+        });
+        throw error;
+      }
+
+      showMessage({
+        message: 'Recovery instructions sent',
+        type: 'success',
+      });
+    } catch (error) {
+      showMessage({
+        message: 'Failed to process password recovery request',
+        type: 'error',
+      });
+      throw error;
+    }
+  };
+
   return {
     signUpWithEmail,
     signUpWithPhone,
@@ -117,5 +144,6 @@ export function useAuth() {
     signInWithPhone,
     loading,
     error,
+    forgotPassword,
   };
 }
