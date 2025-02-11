@@ -73,10 +73,33 @@ export function useAuth() {
     }
   };
 
+  const signInWithPhone = async (phone: string, password: string) => {
+    try {
+      setLoading(true);
+      setError(null);
+
+      const { data, error } = await supabase.auth.signInWithPassword({
+        phone,
+        password,
+      });
+
+      router.push('/logged');
+
+      if (error) throw error;
+      return data;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An error occurred');
+      return null;
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return {
     signUpWithEmail,
     signUpWithPhone,
     signInWithEmail,
+    signInWithPhone,
     loading,
     error,
   };
