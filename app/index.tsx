@@ -1,5 +1,5 @@
-import { WelcomeSlides } from '~/components/WelcomeSlides/WelcomeSlides';
+import { Redirect } from 'expo-router';
 
 export default function Home() {
-  return <WelcomeSlides />;
+  return <Redirect href="/signup" />;
 }
