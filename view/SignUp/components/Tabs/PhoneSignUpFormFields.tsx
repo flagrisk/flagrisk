@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { View, StyleSheet, Image, Pressable } from 'react-native';
 
-import { Button } from '~/components/ui/button';
-import { Checkbox } from '~/components/ui/checkbox';
 import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
 
@@ -11,7 +9,6 @@ interface CreateAccountComponentProps {
 }
 
 export const PhoneSignUpFormFields: React.FC<CreateAccountComponentProps> = ({ style }) => {
-  const [activeTab, setActiveTab] = useState('phone');
   const [showPassword, setShowPassword] = useState(false);
 
   return (
@@ -58,20 +55,6 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: '500',
-    color: '#FFFFFF',
-    marginBottom: 20,
-    textAlign: 'center',
-  },
-  tabText: {
-    color: '#666C6C',
-    fontSize: 14,
-  },
-  activeTabText: {
-    color: '#A7A7A7',
   },
   form: {
     gap: 16,
@@ -123,21 +106,5 @@ const styles = StyleSheet.create({
   icon: {
     width: 24,
     height: 24,
-  },
-  termsContainer: {
-    flexDirection: 'row',
-    gap: 12,
-    alignItems: 'flex-start',
-    paddingHorizontal: 8,
-  },
-  termsText: {
-    color: 'rgba(255, 255, 255, 0.48)',
-    fontSize: 12,
-    flex: 1,
-  },
-  footer: {
-    marginTop: 'auto',
-    gap: 23,
-    alignItems: 'center',
   },
 });
