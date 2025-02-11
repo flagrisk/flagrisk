@@ -5,13 +5,13 @@ import { View, StyleSheet, Pressable, Image } from 'react-native';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
-
+import { LoginMethod, LoginMethods } from '~/types/types';
 interface SignInScreenProps {
   style?: object;
 }
 
 export const SignInScreen: React.FC<SignInScreenProps> = ({ style }) => {
-  const [activeTab, setActiveTab] = useState('phone');
+  const [activeTab, setActiveTab] = useState<LoginMethod>(LoginMethods.email);
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
   return (
@@ -23,9 +23,10 @@ export const SignInScreen: React.FC<SignInScreenProps> = ({ style }) => {
         {/* Tabs */}
         <View style={styles.tabs}>
           <Pressable
-            style={[styles.tab, activeTab === 'email' && styles.activeTab]}
-            onPress={() => setActiveTab('email')}>
-            <Text style={[styles.tabText, activeTab === 'email' && styles.activeTabText]}>
+            style={[styles.tab, activeTab === LoginMethods.email && styles.activeTab]}
+            onPress={() => setActiveTab(LoginMethods.email)}>
+            <Text
+              style={[styles.tabText, activeTab === LoginMethods.email && styles.activeTabText]}>
               Email
             </Text>
           </Pressable>

@@ -10,7 +10,7 @@ import Tabs from './components/Tabs/Tabs';
 import { SignUpFormData } from './types';
 
 import { useAuth } from '~/lib/hooks/useAuth';
-
+import { LoginMethods } from '~/types/types';
 const SignUpScreen: React.FC = () => {
   const methods = useForm<SignUpFormData>({
     defaultValues: {
@@ -19,7 +19,7 @@ const SignUpScreen: React.FC = () => {
       password: '',
       confirmPassword: '',
       agreeToTerms: false,
-      activeTab: 'email',
+      activeTab: LoginMethods.email,
     },
   });
   const router = useRouter();
@@ -27,7 +27,7 @@ const SignUpScreen: React.FC = () => {
 
   const formValues = methods.watch();
   const disabled =
-    formValues.activeTab === 'email'
+    formValues.activeTab === LoginMethods.email
       ? !formValues.email ||
         !formValues.password ||
         !formValues.confirmPassword ||

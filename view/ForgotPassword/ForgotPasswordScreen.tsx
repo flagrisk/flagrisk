@@ -5,13 +5,14 @@ import { View, StyleSheet, Pressable, Image } from 'react-native';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
+import { LoginMethod, LoginMethods } from '~/types/types';
 
 interface ForgotPasswordScreenProps {
   style?: object;
 }
 
 export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({ style }) => {
-  const [activeTab, setActiveTab] = useState('email');
+  const [activeTab, setActiveTab] = useState<LoginMethod>(LoginMethods.email);
   const [countryCode, setCountryCode] = useState('62');
   const router = useRouter();
 
@@ -29,7 +30,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({ styl
       <View style={styles.content}>
         <Text style={styles.title}>Forgot Password?</Text>
         <Text style={styles.subtitle}>
-          {activeTab === 'email'
+          {activeTab === LoginMethods.email
             ? "Enter your email below, and we'll send you a code to reset it"
             : "Enter your phone number below, and we'll send you a code to reset it"}
         </Text>
@@ -37,9 +38,10 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({ styl
         {/* Tabs */}
         <View style={styles.tabs}>
           <Pressable
-            style={[styles.tab, activeTab === 'email' && styles.activeTab]}
-            onPress={() => setActiveTab('email')}>
-            <Text style={[styles.tabText, activeTab === 'email' && styles.activeTabText]}>
+            style={[styles.tab, activeTab === LoginMethods.email && styles.activeTab]}
+            onPress={() => setActiveTab(LoginMethods.email)}>
+            <Text
+              style={[styles.tabText, activeTab === LoginMethods.email && styles.activeTabText]}>
               Email
             </Text>
           </Pressable>
@@ -53,7 +55,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({ styl
         </View>
 
         {/* Input Fields */}
-        {activeTab === 'email' ? (
+        {activeTab === LoginMethods.email ? (
           <View style={styles.inputContainer}>
             <View style={styles.emailInput}>
               <Input placeholder="Email Address" style={styles.input} />

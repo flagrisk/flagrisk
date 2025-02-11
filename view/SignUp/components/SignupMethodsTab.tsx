@@ -7,8 +7,7 @@ import { Input } from '~/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
 import { Text } from '~/components/ui/text';
 import { cn } from '~/lib/utils';
-
-type Tab = 'email' | 'phone';
+import { LoginMethod, LoginMethods } from '~/types/types';
 
 const StyledTabTrigger = ({
   value,
@@ -16,7 +15,7 @@ const StyledTabTrigger = ({
   children,
   active,
 }: {
-  value: Tab;
+  value: LoginMethod;
   children: React.ReactNode;
   active: boolean;
 }) => (
@@ -32,11 +31,11 @@ const StyledTabTrigger = ({
 
 export const SignupMethodsTab = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const [activeTab, setActiveTab] = useState<Tab>('email');
+  const [activeTab, setActiveTab] = useState<LoginMethod>(LoginMethods.email);
 
   return (
     <Tabs
-      onValueChange={(value) => setActiveTab(value as Tab)}
+      onValueChange={(value) => setActiveTab(value as LoginMethod)}
       value={activeTab}
       className="mt-6 w-full">
       <TabsList className="flex w-max flex-row">

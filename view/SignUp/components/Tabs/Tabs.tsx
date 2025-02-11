@@ -6,16 +6,17 @@ import { EmailSignUpFormFields } from './EmailSignUpFormFields';
 import { PhoneSignUpFormFields } from './PhoneSignUpFormFields';
 import { SignUpFormData } from '../../types';
 
+import { LoginMethod, LoginMethods } from '~/types/types';
 interface TabsProps {
-  defaultTab?: 'email' | 'phone';
-  onTabChange?: (tab: 'email' | 'phone') => void;
+  defaultTab?: LoginMethod;
+  onTabChange?: (tab: LoginMethod) => void;
 }
 
-const Tabs: React.FC<TabsProps> = ({ defaultTab = 'email', onTabChange }) => {
+const Tabs: React.FC<TabsProps> = ({ defaultTab = LoginMethods.email, onTabChange }) => {
   const { watch, setValue } = useFormContext<SignUpFormData>();
   const activeTab = watch('activeTab');
 
-  const handleTabPress = (tab: 'email' | 'phone') => {
+  const handleTabPress = (tab: LoginMethod) => {
     setValue('activeTab', tab);
     onTabChange?.(tab);
   };
