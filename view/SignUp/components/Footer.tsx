@@ -11,7 +11,7 @@ interface FooterProps {
   disabled?: boolean;
 }
 
-const Footer: React.FC<FooterProps> = ({ onSubmit, loading, disabled }) => {
+export const Footer = ({ onSubmit, loading, disabled }: FooterProps) => {
   const router = useRouter();
   return (
     <View style={styles.container}>
@@ -77,5 +77,3 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 });
-
-export default Footer;

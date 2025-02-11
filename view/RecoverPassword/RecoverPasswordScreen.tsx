@@ -10,10 +10,10 @@ interface RecoverPasswordScreenProps {
   onSubmit?: (password: string, confirmPassword: string) => void;
 }
 
-export const RecoverPasswordScreen: React.FC<RecoverPasswordScreenProps> = ({
+export const RecoverPasswordScreen = ({
   style,
   onSubmit = () => {},
-}) => {
+}: RecoverPasswordScreenProps) => {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);

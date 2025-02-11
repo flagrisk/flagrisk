@@ -26,7 +26,7 @@ const slides: Slide[] = [
   },
 ];
 
-export default function WelcomeScreen() {
+export const WelcomeScreen = () => {
   const [activeSlide, setActiveSlide] = useState(0);
   const carouselRef = useRef<ICarouselInstance>(null);
 
@@ -85,7 +85,7 @@ export default function WelcomeScreen() {
       </View>
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {

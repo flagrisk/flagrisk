@@ -8,7 +8,7 @@ interface SignUpSuccessScreenProps {
   style?: object;
 }
 
-export const SignUpSuccessScreen: React.FC<SignUpSuccessScreenProps> = ({ style }) => {
+export const SignUpSuccessScreen = ({ style }: SignUpSuccessScreenProps) => {
   return (
     <View style={[styles.container, style]}>
       <View style={styles.content}>

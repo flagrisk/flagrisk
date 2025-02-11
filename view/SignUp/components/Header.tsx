@@ -3,7 +3,7 @@ import { View, StyleSheet } from 'react-native';
 
 import { Text } from '~/components/ui/text';
 
-const Header: React.FC = () => {
+export const Header = () => {
   return (
     <View style={styles.container}>
       <View style={styles.titleContainer}>
@@ -70,5 +70,3 @@ const styles = StyleSheet.create({
     lineHeight: 21,
   },
 });
-
-export default Header;

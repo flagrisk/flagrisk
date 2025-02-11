@@ -1,18 +1,18 @@
 import { useRouter } from 'expo-router';
 import React from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
-import { View, StyleSheet, Text } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 
 import AgreementSection from './components/AgreementSection';
-import Footer from './components/Footer';
-import Header from './components/Header';
+import { Footer } from './components/Footer';
+import { Header } from './components/Header';
 import Tabs from './components/Tabs/Tabs';
 import { SignUpFormData } from './types';
 
 import { useAuth } from '~/lib/hooks/useAuth';
 import { LoginMethods } from '~/types/types';
 
-const SignUpScreen: React.FC = () => {
+export const SignUpScreen = () => {
   const methods = useForm<SignUpFormData>({
     defaultValues: {
       email: '',
@@ -85,5 +85,3 @@ const styles = StyleSheet.create({
     padding: 30,
   },
 });
-
-export default SignUpScreen;

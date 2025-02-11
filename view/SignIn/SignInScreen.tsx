@@ -13,7 +13,7 @@ import { Text } from '~/components/ui/text';
 import { useAuth } from '~/lib/hooks/useAuth';
 import { LoginMethod, LoginMethods } from '~/types/types';
 
-export const SignInScreen: React.FC = () => {
+export const SignInScreen = () => {
   const [activeTab, setActiveTab] = useState<LoginMethod>(LoginMethods.email);
   const [showPassword, setShowPassword] = useState(false);
   const [signInError, setSignInError] = useState<string | null>(null);
