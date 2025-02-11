@@ -8,7 +8,7 @@ const Header: React.FC = () => {
     <View style={styles.container}>
       <View style={styles.titleContainer}>
         <Text style={styles.title}>Create Account</Text>
-        <Text style={styles.subtitle}>Sign in to access your account</Text>
+        <Text style={styles.subtitle}>Create an account to get started</Text>
       </View>
     </View>
   );

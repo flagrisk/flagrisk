@@ -1,6 +1,7 @@
+import { Ionicons } from '@expo/vector-icons';
 import '../global.css';
 
-import { Stack } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import React from 'react';
 import Toast from 'react-native-toast-message';
 export default function Layout() {
@@ -22,7 +23,14 @@ export default function Layout() {
         <Stack.Screen
           name="forgot-password"
           options={{
-            headerShown: false,
+            headerShown: true,
+            headerLeft: () => (
+              <Ionicons name="arrow-back" size={24} color="white" onPress={() => router.back()} />
+            ),
+            headerTitle: '',
+            headerStyle: {
+              backgroundColor: '#0E0D10',
+            },
           }}
         />
         <Stack.Screen
@@ -41,6 +49,38 @@ export default function Layout() {
           name="logged"
           options={{
             headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="terms-of-use"
+          options={{
+            headerShown: true,
+            headerTitle: 'Terms of Use',
+            headerLeft: () => (
+              <Ionicons name="arrow-back" size={24} color="white" onPress={() => router.back()} />
+            ),
+            headerStyle: {
+              backgroundColor: '#0E0D10',
+            },
+            headerTitleStyle: {
+              color: 'white',
+            },
+          }}
+        />
+        <Stack.Screen
+          name="privacy-policy"
+          options={{
+            headerShown: true,
+            headerTitle: 'Privacy Policy',
+            headerLeft: () => (
+              <Ionicons name="arrow-back" size={24} color="white" onPress={() => router.back()} />
+            ),
+            headerStyle: {
+              backgroundColor: '#0E0D10',
+            },
+            headerTitleStyle: {
+              color: 'white',
+            },
           }}
         />
       </Stack>

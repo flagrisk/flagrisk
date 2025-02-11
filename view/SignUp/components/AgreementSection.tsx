@@ -1,3 +1,4 @@
+import { router, useRouter } from 'expo-router';
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
 import { View, StyleSheet } from 'react-native';
@@ -8,13 +9,19 @@ import { Text } from '~/components/ui/text';
 const AgreementSection: React.FC = () => {
   const { setValue, watch } = useFormContext();
   const agreed = watch('agreeToTerms');
-
+  const router = useRouter();
   return (
     <View style={styles.container}>
       <Checkbox checked={agreed} onCheckedChange={(checked) => setValue('agreeToTerms', checked)} />
-      <Text style={styles.text}>
-        By Continuing, you agree to the <Text style={styles.link}>Terms and Conditions</Text> and{' '}
-        <Text style={styles.link}>Privacy Policy</Text>
+      <Text className="text-xs leading-6 text-gray-400">
+        By continuing you agree to our{' '}
+        <Text className="font-bold" onPress={() => router.push('/terms-of-use')}>
+          Terms of Use
+        </Text>{' '}
+        and{' '}
+        <Text className="font-bold" onPress={() => router.push('/privacy-policy')}>
+          Privacy Policy
+        </Text>
       </Text>
     </View>
   );
@@ -26,9 +33,8 @@ const styles = StyleSheet.create({
     marginTop: 16,
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     gap: 12,
-    minWidth: 311,
-    paddingVertical: 6,
   },
   text: {
     flex: 1,

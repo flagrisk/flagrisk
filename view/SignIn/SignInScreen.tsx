@@ -20,8 +20,6 @@ export const SignInScreen: React.FC = () => {
   const router = useRouter();
   const { signInWithEmail, signInWithPhone, loading } = useAuth();
   const { watch, setValue } = useFormContext<SignUpFormData>();
-  const values = watch();
-  console.log({ values });
   const email = watch('email');
   const phone = watch('phone');
   const countryCode = watch('countryCode');
@@ -34,7 +32,7 @@ export const SignInScreen: React.FC = () => {
         setSignInError('Please enter email and password');
         return;
       }
-      console.log('email', email, password);
+
       await signInWithEmail(email, password);
     } else {
       if (!phone || !password) {

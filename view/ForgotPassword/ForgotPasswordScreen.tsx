@@ -10,13 +10,9 @@ import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
 import { useAuth } from '~/lib/hooks/useAuth';
 import { showMessage } from '~/lib/showMessage';
-import { LoginMethod, LoginMethods } from '~/types/types';
+import { LoginMethods } from '~/types/types';
 
-interface ForgotPasswordScreenProps {
-  style?: object;
-}
-
-export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({ style }) => {
+export const ForgotPasswordScreen: React.FC = () => {
   const { watch, setValue, getValues } = useFormContext<ForgotPasswordFormData>();
   const router = useRouter();
   const { forgotPassword } = useAuth();
@@ -70,17 +66,8 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({ styl
   };
 
   return (
-    <View style={[styles.container, style]}>
-      <Pressable onPress={() => router.back()} style={styles.backButton}>
-        <Image
-          source={{
-            uri: 'https://dashboard.codeparrot.ai/api/image/Z6qYwPrycnbNR_nY/iconly-l-4.png',
-          }}
-          style={styles.backIcon}
-        />
-      </Pressable>
-
-      <View style={styles.content}>
+    <View style={styles.container}>
+      <View>
         <Text style={styles.title}>Forgot Password?</Text>
         <Text style={styles.subtitle}>
           {activeTab === LoginMethods.email
@@ -107,7 +94,6 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({ styl
           </Pressable>
         </View>
 
-        {/* Input Fields */}
         {activeTab === LoginMethods.email ? (
           <View style={styles.inputContainer}>
             <View style={styles.emailInput}>
@@ -185,18 +171,6 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#0e0e10',
     padding: 24,
-    paddingTop: 60,
-  },
-  backButton: {
-    width: 24,
-    height: 24,
-  },
-  backIcon: {
-    width: 24,
-    height: 24,
-  },
-  content: {
-    marginTop: 32,
   },
   title: {
     fontSize: 24,

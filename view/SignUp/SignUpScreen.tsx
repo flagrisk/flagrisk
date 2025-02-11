@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import React from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Text } from 'react-native';
 
 import AgreementSection from './components/AgreementSection';
 import Footer from './components/Footer';
@@ -11,6 +11,7 @@ import { SignUpFormData } from './types';
 
 import { useAuth } from '~/lib/hooks/useAuth';
 import { LoginMethods } from '~/types/types';
+
 const SignUpScreen: React.FC = () => {
   const methods = useForm<SignUpFormData>({
     defaultValues: {

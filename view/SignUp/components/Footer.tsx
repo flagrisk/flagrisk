@@ -66,6 +66,7 @@ const styles = StyleSheet.create({
   signInLink: {
     color: '#bac848',
     textDecorationLine: 'underline',
+    fontWeight: 'bold',
   },
   createAccountButton: {
     width: '100%',

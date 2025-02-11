@@ -10,16 +10,14 @@ interface CreateAccountComponentProps {
 }
 
 export const PhoneSignUpFormFields: React.FC<CreateAccountComponentProps> = ({ style }) => {
-  const { register, setValue, watch } = useFormContext();
+  const { setValue, watch } = useFormContext();
   const [showPassword, setShowPassword] = useState(false);
 
   return (
     <View style={[styles.container, style]}>
-      <View style={styles.content}>
-        {/* Form */}
+      <View>
         <View style={styles.form}>
           <Input placeholder="Name" style={styles.input} />
-
           <View style={styles.phoneInput}>
             <View style={styles.countryCode}>
               <Input
@@ -71,11 +69,7 @@ export const PhoneSignUpFormFields: React.FC<CreateAccountComponentProps> = ({ s
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     backgroundColor: '#0E0E10',
-  },
-  content: {
-    flex: 1,
   },
   form: {
     gap: 16,
