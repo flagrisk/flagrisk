@@ -35,8 +35,8 @@ const Tabs: React.FC<TabsProps> = ({ defaultTab = LoginMethods.email, onTabChang
           <Text style={[styles.tabText, activeTab === 'phone' && styles.activeTabText]}>Phone</Text>
         </TouchableOpacity>
       </View>
-      {activeTab === 'phone' && <PhoneSignUpFormFields />}
       {activeTab === 'email' && <EmailSignUpFormFields />}
+      {activeTab === 'phone' && <PhoneSignUpFormFields />}
     </>
   );
 };

@@ -1,6 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
+
+import { showMessage } from '../showMessage';
 const supabase = createClient(
   'https://ijvxnysxltrxppnwmxpp.supabase.co',
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlqdnhueXN4bHRyeHBwbndteHBwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzkxODc4NzUsImV4cCI6MjA1NDc2Mzg3NX0.OB82g7bpRjK-vNFDYoMuJ6QAh2zlREVMlYSPjopI_M4'
@@ -61,9 +63,16 @@ export function useAuth() {
         password,
       });
 
-      router.push('/logged');
+      if (error) {
+        showMessage({
+          message: error.message,
+          type: 'error',
+        });
 
-      if (error) throw error;
+        return null;
+      }
+
+      router.push('/logged');
       return data;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
@@ -83,9 +92,15 @@ export function useAuth() {
         password,
       });
 
-      router.push('/logged');
+      if (error) {
+        showMessage({
+          message: error.message,
+          type: 'error',
+        });
+        return null;
+      }
 
-      if (error) throw error;
+      router.push('/logged');
       return data;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');

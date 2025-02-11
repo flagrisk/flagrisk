@@ -1,24 +1,63 @@
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
+import { useFormContext } from 'react-hook-form';
 import { View, StyleSheet, Pressable, Image } from 'react-native';
+
+import { SignUpFormData } from '../SignUp/types';
+import { EmailSignIn } from './components/EmailSignIn';
+import { PhoneSignIn } from './components/PhoneSignIn';
 
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
+import { useAuth } from '~/lib/hooks/useAuth';
 import { LoginMethod, LoginMethods } from '~/types/types';
-interface SignInScreenProps {
-  style?: object;
-}
 
-export const SignInScreen: React.FC<SignInScreenProps> = ({ style }) => {
+export const SignInScreen: React.FC = () => {
   const [activeTab, setActiveTab] = useState<LoginMethod>(LoginMethods.email);
   const [showPassword, setShowPassword] = useState(false);
+  const [signInError, setSignInError] = useState<string | null>(null);
   const router = useRouter();
+  const { signInWithEmail, signInWithPhone, loading } = useAuth();
+  const { watch, setValue } = useFormContext<SignUpFormData>();
+  const values = watch();
+  console.log({ values });
+  const email = watch('email');
+  const phone = watch('phone');
+  const password = watch('password');
+
+  const handleLogin = async () => {
+    setSignInError(null);
+    if (activeTab === LoginMethods.email) {
+      if (!email || !password) {
+        setSignInError('Please enter email and password');
+        return;
+      }
+      console.log('email', email, password);
+      await signInWithEmail(email, password);
+    } else {
+      if (!phone || !password) {
+        setSignInError('Please enter phone and password');
+        return;
+      }
+      await signInWithPhone(phone, password);
+    }
+  };
+
   return (
-    <View style={[styles.container, style]}>
-      <View style={styles.content}>
-        <Text style={styles.title}>Sign In</Text>
-        <Text style={styles.subtitle}>Sign in to access your account</Text>
+    <View style={styles.container}>
+      <View className="flex w-full flex-1">
+        <View className="w-full pt-8">
+          <View
+            style={{
+              gap: 8,
+              marginTop: 16,
+              alignItems: 'flex-start',
+            }}>
+            <Text style={styles.title}>Sign In</Text>
+            <Text style={styles.subtitle}>Sign in to access your account</Text>
+          </View>
+        </View>
 
         {/* Tabs */}
         <View style={styles.tabs}>
@@ -41,29 +80,18 @@ export const SignInScreen: React.FC<SignInScreenProps> = ({ style }) => {
 
         {/* Input Fields */}
         <View style={styles.inputContainer}>
-          <View style={styles.phoneInputContainer}>
-            <View style={styles.countryCode}>
-              <Text style={styles.countryCodeText}>+62</Text>
-              <Image
-                source={{
-                  uri: 'https://dashboard.codeparrot.ai/api/image/Z6qYwPrycnbNR_nY/subtract.png',
-                }}
-                style={styles.dropdown}
-              />
-            </View>
-            <View style={styles.phoneInput}>
-              <Input placeholder="phone number" style={styles.input} />
-              <Image
-                source={{
-                  uri: 'https://dashboard.codeparrot.ai/api/image/Z6qYwPrycnbNR_nY/si-phone-2.png',
-                }}
-                style={styles.phoneIcon}
-              />
-            </View>
-          </View>
+          {activeTab === LoginMethods.email ? <EmailSignIn /> : <PhoneSignIn />}
 
           <View style={styles.passwordContainer}>
-            <Input placeholder="Password" secureTextEntry={!showPassword} style={styles.input} />
+            <Input
+              placeholder="Password"
+              secureTextEntry={!showPassword}
+              style={styles.input}
+              value={password}
+              onChangeText={(text) => setValue('password', text)}
+              autoCapitalize="none"
+              textContentType="password"
+            />
             <Pressable onPress={() => setShowPassword(!showPassword)} style={styles.eyeIcon}>
               <Image
                 source={{
@@ -76,12 +104,19 @@ export const SignInScreen: React.FC<SignInScreenProps> = ({ style }) => {
           <Text style={styles.forgotPassword} onPress={() => router.push('/forgot-password')}>
             Forgot Password?
           </Text>
+          {signInError && <Text style={styles.error}>{signInError}</Text>}
         </View>
       </View>
 
       <View style={styles.footer}>
-        <Button style={styles.loginButton}>
-          <Text style={styles.loginButtonText}>Log In</Text>
+        <Button
+          style={[
+            styles.loginButton,
+            (loading || (!email && !phone) || !password) && styles.disabledButton,
+          ]}
+          onPress={handleLogin}
+          disabled={loading || (!email && !phone) || !password}>
+          <Text style={styles.loginButtonText}>{loading ? 'Loading...' : 'Log In'}</Text>
         </Button>
 
         <Text style={styles.createAccount}>
@@ -99,6 +134,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     flexDirection: 'column',
+    alignItems: 'center',
     height: '100%',
     backgroundColor: '#0e0e10',
     width: '100%',
@@ -230,5 +266,22 @@ const styles = StyleSheet.create({
     width: '100%',
     marginTop: 'auto',
     gap: 20,
+  },
+  error: {
+    color: 'red',
+    fontSize: 12,
+    textAlign: 'center',
+  },
+  disabledButton: {
+    opacity: 0.5,
+  },
+  emailInputContainer: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  iconContainer: {
+    position: 'absolute',
+    right: 16,
+    top: 16,
   },
 });
