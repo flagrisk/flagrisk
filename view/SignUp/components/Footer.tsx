@@ -1,17 +1,24 @@
-import { useRoute } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, ActivityIndicator } from 'react-native';
 
 import { Button } from '~/components/ui/button';
 import { Text } from '~/components/ui/text';
 
-const Footer: React.FC = () => {
+interface FooterProps {
+  onSubmit: () => void;
+  loading: boolean;
+  disabled?: boolean;
+}
+
+const Footer: React.FC<FooterProps> = ({ onSubmit, loading, disabled }) => {
   const router = useRouter();
   return (
     <View style={styles.container}>
-      <Button style={styles.createAccountButton} onPress={() => {}}>
-        <Text style={styles.buttonText}>Create Account</Text>
+      <Button onPress={onSubmit} style={styles.createAccountButton} disabled={loading || disabled}>
+        <Text style={styles.buttonText}>
+          {loading ? <ActivityIndicator size="small" color="#0e0e10" /> : 'Create Account'}
+        </Text>
       </Button>
       <View style={styles.signInContainer}>
         <Text style={styles.signInText}>
@@ -38,21 +45,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 23,
   },
-  createAccountButton: {
-    width: '100%',
-    height: 56,
-    backgroundColor: '#bac848',
-    borderRadius: 8,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
   buttonText: {
     fontFamily: 'Poppins',
     fontSize: 16,
     fontWeight: '500',
     color: '#0e0e10',
     textTransform: 'uppercase',
-    lineHeight: 16,
   },
   signInContainer: {
     width: '100%',
@@ -68,6 +66,14 @@ const styles = StyleSheet.create({
   signInLink: {
     color: '#bac848',
     textDecorationLine: 'underline',
+  },
+  createAccountButton: {
+    width: '100%',
+    height: 56,
+    backgroundColor: '#bac848',
+    borderRadius: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 

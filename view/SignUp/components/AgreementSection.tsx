@@ -1,24 +1,21 @@
 import React from 'react';
-import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { useFormContext } from 'react-hook-form';
+import { View, StyleSheet } from 'react-native';
 
 import { Checkbox } from '~/components/ui/checkbox';
 import { Text } from '~/components/ui/text';
 
 const AgreementSection: React.FC = () => {
-  const [isChecked, setIsChecked] = React.useState(false);
+  const { setValue, watch } = useFormContext();
+  const agreed = watch('agreeToTerms');
 
   return (
     <View style={styles.container}>
-      <TouchableOpacity
-        style={styles.checkboxContainer}
-        onPress={() => setIsChecked(!isChecked)}
-        activeOpacity={0.7}>
-        <Checkbox checked={isChecked} onCheckedChange={setIsChecked} />
-        <Text style={styles.text}>
-          By Continuing, you agree to the <Text style={styles.link}>Terms and Conditions</Text> and{' '}
-          <Text style={styles.link}>Privacy Policy</Text>
-        </Text>
-      </TouchableOpacity>
+      <Checkbox checked={agreed} onCheckedChange={(checked) => setValue('agreeToTerms', checked)} />
+      <Text style={styles.text}>
+        By Continuing, you agree to the <Text style={styles.link}>Terms and Conditions</Text> and{' '}
+        <Text style={styles.link}>Privacy Policy</Text>
+      </Text>
     </View>
   );
 };
@@ -27,8 +24,6 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
     marginTop: 16,
-  },
-  checkboxContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,

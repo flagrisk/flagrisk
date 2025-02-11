@@ -1,23 +1,73 @@
+import { useRouter } from 'expo-router';
 import React from 'react';
+import { useForm, FormProvider } from 'react-hook-form';
 import { View, StyleSheet } from 'react-native';
 
 import AgreementSection from './components/AgreementSection';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import Tabs from './components/Tabs/Tabs';
+import { SignUpFormData } from './types';
+
+import { useAuth } from '~/lib/hooks/useAuth';
 
 const SignUpScreen: React.FC = () => {
+  const methods = useForm<SignUpFormData>({
+    defaultValues: {
+      email: '',
+      phone: '',
+      password: '',
+      confirmPassword: '',
+      agreeToTerms: false,
+      activeTab: 'email',
+    },
+  });
+  const router = useRouter();
+  const { signUpWithEmail, signUpWithPhone, loading } = useAuth();
+
+  const formValues = methods.watch();
+  const disabled =
+    formValues.activeTab === 'email'
+      ? !formValues.email ||
+        !formValues.password ||
+        !formValues.confirmPassword ||
+        !formValues.agreeToTerms ||
+        formValues.password !== formValues.confirmPassword
+      : !formValues.phone ||
+        !formValues.password ||
+        !formValues.confirmPassword ||
+        !formValues.agreeToTerms ||
+        formValues.password !== formValues.confirmPassword;
+
+  const onSubmit = async (data: SignUpFormData) => {
+    try {
+      if (data.email) {
+        await signUpWithEmail(data.email, data.password);
+        router.push('/signup-success');
+        return;
+      }
+      if (data.phone) {
+        await signUpWithPhone(data.phone, data.password);
+        router.push('/signup-success');
+      }
+    } catch (error) {
+      console.error('Sign up error:', error);
+    }
+  };
+
   return (
-    <View style={styles.container}>
-      <View className="flex w-full flex-1">
-        <Header />
-        <Tabs />
-        <AgreementSection />
+    <FormProvider {...methods}>
+      <View style={styles.container}>
+        <View className="flex w-full flex-1">
+          <Header />
+          <Tabs />
+          <AgreementSection />
+        </View>
+        <View className="flex w-full">
+          <Footer disabled={disabled} loading={loading} onSubmit={methods.handleSubmit(onSubmit)} />
+        </View>
       </View>
-      <View className="flex w-full">
-        <Footer />
-      </View>
-    </View>
+    </FormProvider>
   );
 };
 

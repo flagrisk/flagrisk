@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { useFormContext } from 'react-hook-form';
 import { View, TextInput, Image, StyleSheet, TouchableOpacity } from 'react-native';
 
 export const EmailSignUpFormFields: React.FC = () => {
+  const { register, setValue, watch } = useFormContext();
   const [showPassword, setShowPassword] = useState(false);
 
   return (
@@ -22,6 +24,8 @@ export const EmailSignUpFormFields: React.FC = () => {
           placeholder="Email Address"
           placeholderTextColor="#757a86"
           keyboardType="email-address"
+          onChangeText={(text) => setValue('email', text)}
+          value={watch('email')}
         />
         <Image
           source={{
@@ -37,6 +41,8 @@ export const EmailSignUpFormFields: React.FC = () => {
           placeholder="Password"
           placeholderTextColor="#757a86"
           secureTextEntry={!showPassword}
+          onChangeText={(text) => setValue('password', text)}
+          value={watch('password')}
         />
         <TouchableOpacity
           onPress={() => setShowPassword(!showPassword)}
@@ -48,6 +54,17 @@ export const EmailSignUpFormFields: React.FC = () => {
             style={styles.icon}
           />
         </TouchableOpacity>
+      </View>
+
+      <View style={styles.inputContainer}>
+        <TextInput
+          style={styles.input}
+          placeholder="Confirm Password"
+          placeholderTextColor="#757a86"
+          secureTextEntry
+          onChangeText={(text) => setValue('confirmPassword', text)}
+          value={watch('confirmPassword')}
+        />
       </View>
     </View>
   );
@@ -75,7 +92,6 @@ const styles = StyleSheet.create({
     color: '#ffffff',
     fontFamily: 'Poppins',
     fontSize: 12,
-    lineHeight: 21,
     padding: 0,
   },
   iconContainer: {

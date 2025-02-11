@@ -4,13 +4,11 @@ import { View, StyleSheet, Image } from 'react-native';
 import { Button } from '~/components/ui/button';
 import { Text } from '~/components/ui/text';
 
-interface RecoverPasswordSuccessScreenProps {
+interface SignUpSuccessScreenProps {
   style?: object;
 }
 
-export const RecoverPasswordSuccessScreen: React.FC<RecoverPasswordSuccessScreenProps> = ({
-  style,
-}) => {
+export const SignUpSuccessScreen: React.FC<SignUpSuccessScreenProps> = ({ style }) => {
   return (
     <View style={[styles.container, style]}>
       <View style={styles.content}>
@@ -24,10 +22,11 @@ export const RecoverPasswordSuccessScreen: React.FC<RecoverPasswordSuccessScreen
         <View style={styles.textContainer}>
           <Text style={styles.title}>Successful</Text>
           <Text style={styles.description}>
-            You have successfully created a new password. Tap on SIGN IN to access you account
+            You have successfully created an account. Tap on SIGN IN to access your account
           </Text>
         </View>
-
+      </View>
+      <View style={styles.footer}>
         <Button onPress={() => {}} style={styles.signInButton}>
           <Text style={styles.buttonText}>Sign In</Text>
         </Button>
@@ -43,9 +42,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 32,
+    flexDirection: 'column',
   },
   content: {
     alignItems: 'center',
+    flex: 1,
   },
   checkIcon: {
     width: 120,
@@ -75,7 +76,7 @@ const styles = StyleSheet.create({
     maxWidth: 311,
   },
   signInButton: {
-    width: 332,
+    width: '100%',
     height: 56,
     backgroundColor: '#bac848',
     borderRadius: 8,
@@ -89,8 +90,13 @@ const styles = StyleSheet.create({
     color: '#0e0e10',
     textTransform: 'uppercase',
   },
+  footer: {
+    width: '100%',
+    marginTop: 'auto',
+    gap: 20,
+  },
 });
 
-RecoverPasswordSuccessScreen.defaultProps = {
+SignUpSuccessScreen.defaultProps = {
   style: {},
 };

@@ -1,0 +1,59 @@
+import { createClient } from '@supabase/supabase-js';
+import { useState } from 'react';
+
+const supabase = createClient(
+  'https://ijvxnysxltrxppnwmxpp.supabase.co',
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlqdnhueXN4bHRyeHBwbndteHBwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzkxODc4NzUsImV4cCI6MjA1NDc2Mzg3NX0.OB82g7bpRjK-vNFDYoMuJ6QAh2zlREVMlYSPjopI_M4'
+);
+
+export function useAuth() {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const signUpWithEmail = async (email: string, password: string) => {
+    try {
+      setLoading(true);
+      setError(null);
+
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+      });
+
+      if (error) throw error;
+      return data;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An error occurred');
+      return null;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const signUpWithPhone = async (phone: string, password: string) => {
+    try {
+      setLoading(true);
+      setError(null);
+
+      const { data, error } = await supabase.auth.signUp({
+        phone,
+        password,
+      });
+
+      if (error) throw error;
+      return data;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An error occurred');
+      return null;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return {
+    signUpWithEmail,
+    signUpWithPhone,
+    loading,
+    error,
+  };
+}

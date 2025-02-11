@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, Image, Pressable } from 'react-native';
+import { useFormContext } from 'react-hook-form';
+import { TextInput, View, StyleSheet, Image, Pressable } from 'react-native';
 
 import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
@@ -9,6 +10,7 @@ interface CreateAccountComponentProps {
 }
 
 export const PhoneSignUpFormFields: React.FC<CreateAccountComponentProps> = ({ style }) => {
+  const { register, setValue, watch } = useFormContext();
   const [showPassword, setShowPassword] = useState(false);
 
   return (
@@ -28,7 +30,13 @@ export const PhoneSignUpFormFields: React.FC<CreateAccountComponentProps> = ({ s
                 style={styles.dropdownIcon}
               />
             </View>
-            <Input placeholder="phone number" style={styles.phoneNumberInput} />
+            <TextInput
+              placeholder="phone number"
+              onChangeText={(text) => setValue('phone', text)}
+              value={watch('phone')}
+              keyboardType="phone-pad"
+              style={styles.phoneNumberInput}
+            />
           </View>
 
           <View style={styles.passwordContainer}>
@@ -42,6 +50,14 @@ export const PhoneSignUpFormFields: React.FC<CreateAccountComponentProps> = ({ s
               />
             </Pressable>
           </View>
+
+          <TextInput
+            placeholder="Confirm Password"
+            onChangeText={(text) => setValue('confirmPassword', text)}
+            value={watch('confirmPassword')}
+            secureTextEntry
+            style={styles.input}
+          />
         </View>
       </View>
     </View>

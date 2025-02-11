@@ -99,7 +99,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({ styl
       </View>
 
       <Button style={styles.sendButton}>
-        <Text style={styles.sendButtonText}>Send Code</Text>
+        <Text style={styles.sendButtonText}>Recover Password</Text>
       </Button>
     </View>
   );

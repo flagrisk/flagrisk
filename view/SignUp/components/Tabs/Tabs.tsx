@@ -1,21 +1,22 @@
 import React, { useState } from 'react';
+import { useFormContext } from 'react-hook-form';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
 import { EmailSignUpFormFields } from './EmailSignUpFormFields';
 import { PhoneSignUpFormFields } from './PhoneSignUpFormFields';
+import { SignUpFormData } from '../../types';
 
 interface TabsProps {
   defaultTab?: 'email' | 'phone';
   onTabChange?: (tab: 'email' | 'phone') => void;
 }
 
-type Tab = 'email' | 'phone';
-
 const Tabs: React.FC<TabsProps> = ({ defaultTab = 'email', onTabChange }) => {
-  const [activeTab, setActiveTab] = useState<Tab>(defaultTab);
+  const { watch, setValue } = useFormContext<SignUpFormData>();
+  const activeTab = watch('activeTab');
 
   const handleTabPress = (tab: 'email' | 'phone') => {
-    setActiveTab(tab);
+    setValue('activeTab', tab);
     onTabChange?.(tab);
   };
 
