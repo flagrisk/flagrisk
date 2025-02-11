@@ -16,7 +16,6 @@ export const SignInScreen: React.FC<SignInScreenProps> = ({ style }) => {
   const router = useRouter();
   return (
     <View style={[styles.container, style]}>
-      {/* Main Content */}
       <View style={styles.content}>
         <Text style={styles.title}>Sign In</Text>
         <Text style={styles.subtitle}>Sign in to access your account</Text>
@@ -73,15 +72,17 @@ export const SignInScreen: React.FC<SignInScreenProps> = ({ style }) => {
               />
             </Pressable>
           </View>
-          <Text style={styles.forgotPassword}>Forgot Password?</Text>
+          <Text style={styles.forgotPassword} onPress={() => router.push('/forgot-password')}>
+            Forgot Password?
+          </Text>
         </View>
+      </View>
 
-        {/* Login Button */}
+      <View style={styles.footer}>
         <Button style={styles.loginButton}>
           <Text style={styles.loginButtonText}>Log In</Text>
         </Button>
 
-        {/* Create Account Link */}
         <Text style={styles.createAccount}>
           Don't have an account?{' '}
           <Text onPress={() => router.push('/signup')} style={styles.createAccountLink}>
@@ -97,18 +98,15 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     flexDirection: 'column',
-    justifyContent: 'center',
     height: '100%',
     backgroundColor: '#0e0e10',
     width: '100%',
     padding: 30,
-    paddingTop: 140,
+    paddingTop: 60,
   },
   content: {
     flex: 1,
     width: '100%',
-    display: 'flex',
-    // backgroundColor: 'red',
   },
   title: {
     fontSize: 24,
@@ -226,5 +224,10 @@ const styles = StyleSheet.create({
   createAccountLink: {
     fontFamily: 'Poppins',
     color: '#bac848',
+  },
+  footer: {
+    width: '100%',
+    marginTop: 'auto',
+    gap: 20,
   },
 });

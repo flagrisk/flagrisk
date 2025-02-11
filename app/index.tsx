@@ -1,5 +1,5 @@
 import { Redirect } from 'expo-router';
 
 export default function Home() {
-  return <Redirect href="/signup" />;
+  return <Redirect href="/welcome" />;
 }
