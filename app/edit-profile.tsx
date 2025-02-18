@@ -1,14 +1,6 @@
 import * as SelectPrimitive from '@rn-primitives/select';
 import { useRouter } from 'expo-router';
-import {
-  Facebook,
-  Instagram,
-  Linkedin,
-  Twitter,
-  Pencil,
-  ChevronDown,
-  Check,
-} from 'lucide-react-native';
+import { Facebook, Instagram, Twitter, Pencil, ChevronDown, Check } from 'lucide-react-native';
 import { useColorScheme } from 'nativewind';
 import React, { useEffect, useState } from 'react';
 import {
@@ -47,13 +39,6 @@ const COUNTRIES: Option[] = [
   // Add more countries as needed
 ];
 
-const CURRENCIES: Option[] = [
-  { label: 'Nigerian Naira (NGN)', value: 'NGN' },
-  { label: 'US Dollar (USD)', value: 'USD' },
-  { label: 'British Pound (GBP)', value: 'GBP' },
-  // Add more currencies as needed
-];
-
 export default function EditProfileScreen() {
   const { user, refreshUser } = useUser();
 
@@ -64,18 +49,15 @@ export default function EditProfileScreen() {
     phone: existingPhone,
     country: existingCountry,
     fullName: existingFullName,
-    currency: existingCurrency,
   } = user?.user_metadata || {};
 
   const [fullName, setFullName] = useState(existingFullName || '');
   const [phone, setPhone] = useState(existingPhone || '');
   const [country, setCountry] = useState<Option | undefined>(existingCountry);
-  const [linkedin, setLinkedin] = useState('');
   const [twitter, setTwitter] = useState('');
   const [facebook, setFacebook] = useState('');
   const [instagram, setInstagram] = useState('');
 
-  const [currency, setCurrency] = useState<Option | undefined>(existingCurrency);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -83,9 +65,6 @@ export default function EditProfileScreen() {
     setFullName(existingFullName || '');
     setPhone(existingPhone || '');
     setCountry(existingCountry ? { label: existingCountry, value: existingCountry } : undefined);
-    setCurrency(
-      existingCurrency ? { label: existingCurrency, value: existingCurrency } : undefined
-    );
   }, [existingFullName, existingPhone, existingCountry]);
 
   if (!user) return null;
@@ -93,16 +72,13 @@ export default function EditProfileScreen() {
     try {
       setLoading(true);
       console.log('country', country);
-      console.log('currency', currency);
       const { error } = await supabaseClient.auth.updateUser({
         data: {
           fullName,
           phone,
-          linkedin,
           twitter,
           facebook,
           instagram,
-          currency: currency?.value,
           country: country?.value,
         },
       });
@@ -222,49 +198,8 @@ export default function EditProfileScreen() {
               </View>
             </View>
 
-            <View style={styles.inputWrapper}>
-              <View style={styles.inputContent}>
-                <Text style={styles.label} numberOfLines={1}>
-                  CURRENCY
-                </Text>
-                <Select value={currency}>
-                  <SelectTrigger className="h-full flex-1 border-0 bg-transparent">
-                    <SelectValue placeholder="Select currency" className="text-white" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-white">
-                    {CURRENCIES.map((item) => (
-                      <SelectItem
-                        onPress={() => setCurrency(item)}
-                        key={item.value}
-                        value={item.value}
-                        label={item.label}>
-                        {item.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </View>
-            </View>
-
             <View style={styles.inputGroup}>
               <Text style={styles.socialsLabel}>Social Networks</Text>
-
-              <View style={styles.socialInput}>
-                <View style={styles.socialIcon}>
-                  <Linkedin size={20} color={theme.text} />
-                </View>
-                <TextInput
-                  style={[
-                    styles.input,
-                    styles.socialTextInput,
-                    { color: theme.text, borderColor: theme.border },
-                  ]}
-                  value={linkedin}
-                  onChangeText={setLinkedin}
-                  placeholder="LinkedIn profile URL"
-                  placeholderTextColor={theme.text}
-                />
-              </View>
 
               <View style={styles.socialInput}>
                 <View style={styles.socialIcon}>

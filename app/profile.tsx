@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Instagram, Facebook, Twitter, Linkedin, Edit } from 'lucide-react-native';
+import { Instagram, Facebook, Twitter, Edit } from 'lucide-react-native';
 import React from 'react';
 import { View, Text, ScrollView, StyleSheet, Pressable } from 'react-native';
 
@@ -14,7 +14,7 @@ export default function SettingsScreen() {
 
   const router = useRouter();
   const { phone, country, fullName } = user?.user_metadata || {};
-  const { linkedin, twitter, facebook, instagram } = user?.user_metadata || {};
+  const { twitter, facebook, instagram } = user?.user_metadata || {};
   if (!user) return null;
 
   return (
@@ -55,11 +55,6 @@ export default function SettingsScreen() {
         <View style={styles.socialsRow}>
           <Text style={styles.label}>Socials</Text>
           <View style={styles.socialIcons}>
-            {linkedin && (
-              <Pressable style={styles.socialIcon}>
-                <Linkedin size={20} color="#EB8052" />
-              </Pressable>
-            )}
             {twitter && (
               <Pressable style={styles.socialIcon}>
                 <Twitter size={20} color="#38A195" />
