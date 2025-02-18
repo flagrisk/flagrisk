@@ -1,7 +1,14 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useState, useRef } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Dimensions,
+  ImageBackground,
+} from 'react-native';
 import Carousel, { ICarouselInstance } from 'react-native-reanimated-carousel';
 
 const { width } = Dimensions.get('window');
@@ -9,20 +16,24 @@ const { width } = Dimensions.get('window');
 type Slide = {
   title: string;
   description: string;
+  image: any;
 };
 
 const slides: Slide[] = [
   {
     title: 'Receive Alerts',
     description: 'Receive real-time notification about on-going safety concerns.',
+    image: require('../../assets/images/welcome-1.jpeg'),
   },
   {
     title: 'Send Alerts',
     description: 'Send real-time intel about on-going safety concerns. ',
+    image: require('../../assets/images/welcome-2.jpeg'),
   },
   {
     title: 'Safe network',
     description: 'Build a network of friends always informed about each other',
+    image: require('../../assets/images/welcome-3.jpeg'),
   },
 ];
 
@@ -31,14 +42,16 @@ export const WelcomeScreen = () => {
   const carouselRef = useRef<ICarouselInstance>(null);
 
   const renderSlide = ({ item }: { item: Slide }) => (
-    <View style={styles.slide}>
-      <LinearGradient colors={['rgba(18, 7, 7, 1)', 'rgba(18, 7, 7, 0.8)']} style={styles.gradient}>
+    <ImageBackground source={item.image} style={styles.slide}>
+      <LinearGradient
+        colors={['rgba(18, 7, 7, 0.95)', 'rgba(18, 7, 7, 0.8)']}
+        style={styles.gradient}>
         <View style={styles.contentContainer}>
           <Text style={styles.title}>{item.title}</Text>
           <Text style={styles.description}>{item.description}</Text>
         </View>
       </LinearGradient>
-    </View>
+    </ImageBackground>
   );
 
   const handleSkip = () => {
@@ -95,6 +108,7 @@ const styles = StyleSheet.create({
   slide: {
     width,
     height: 812,
+    overflow: 'hidden',
   },
   gradient: {
     flex: 1,
@@ -102,6 +116,7 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     marginTop: 60,
+    flex: 1,
   },
   title: {
     fontSize: 32,
