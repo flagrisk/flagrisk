@@ -11,7 +11,15 @@ export function useAuth() {
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
 
-  const signUpWithEmail = async (email: string, password: string) => {
+  const signUpWithEmail = async ({
+    email,
+    password,
+    fullName,
+  }: {
+    email: string;
+    password: string;
+    fullName: string;
+  }) => {
     try {
       setLoading(true);
       setError(null);
@@ -19,6 +27,11 @@ export function useAuth() {
       const { data, error } = await supabaseClient.auth.signUp({
         email,
         password,
+        options: {
+          data: {
+            fullName,
+          },
+        },
       });
 
       if (error) throw error;
@@ -35,10 +48,12 @@ export function useAuth() {
     countryCode,
     phoneNumber,
     password,
+    fullName,
   }: {
     countryCode: string;
     phoneNumber: string;
     password: string;
+    fullName: string;
   }) => {
     try {
       setLoading(true);
@@ -47,6 +62,11 @@ export function useAuth() {
       const { data, error } = await supabaseClient.auth.signUp({
         phone: `${countryCode}${phoneNumber}`,
         password,
+        options: {
+          data: {
+            fullName,
+          },
+        },
       });
 
       if (error) {

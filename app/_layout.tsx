@@ -4,7 +4,11 @@ import '../global.css';
 import { router, Stack } from 'expo-router';
 import React from 'react';
 import Toast from 'react-native-toast-message';
+
+import { useUser } from '~/lib/hooks/useUser';
+
 export default function Layout() {
+  useUser();
   return (
     <>
       <Stack>
@@ -46,12 +50,6 @@ export default function Layout() {
           }}
         />
         <Stack.Screen
-          name="logged"
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
           name="terms-of-use"
           options={{
             headerShown: true,
@@ -83,7 +81,40 @@ export default function Layout() {
             },
           }}
         />
+        <Stack.Screen
+          name="settings"
+          options={{
+            headerShown: true,
+            headerTitle: 'Settings',
+            headerLeft: () => (
+              <Ionicons name="arrow-back" size={24} color="white" onPress={() => router.back()} />
+            ),
+            headerStyle: {
+              backgroundColor: '#0E0D10',
+            },
+            headerTitleStyle: {
+              color: 'white',
+            },
+          }}
+        />
+        <Stack.Screen
+          name="edit-profile"
+          options={{
+            headerShown: true,
+            headerTitle: 'Edit Profile',
+            headerLeft: () => (
+              <Ionicons name="arrow-back" size={24} color="white" onPress={() => router.back()} />
+            ),
+            headerStyle: {
+              backgroundColor: '#0E0D10',
+            },
+            headerTitleStyle: {
+              color: 'white',
+            },
+          }}
+        />
       </Stack>
+
       <Toast />
     </>
   );

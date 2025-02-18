@@ -16,6 +16,7 @@ export const SignUpScreen = () => {
   const methods = useForm<SignUpFormData>({
     defaultValues: {
       email: '',
+      fullName: '',
       phone: '',
       password: '',
       confirmPassword: '',
@@ -43,7 +44,11 @@ export const SignUpScreen = () => {
   const onSubmit = async (data: SignUpFormData) => {
     try {
       if (data.email) {
-        await signUpWithEmail(data.email, data.password);
+        await signUpWithEmail({
+          email: data.email,
+          password: data.password,
+          fullName: data.fullName,
+        });
         router.push('/signup-success');
         return;
       }
@@ -52,6 +57,7 @@ export const SignUpScreen = () => {
           countryCode: data.countryCode,
           phoneNumber: data.phone,
           password: data.password,
+          fullName: data.fullName,
         });
         router.push('/signup-success');
       }

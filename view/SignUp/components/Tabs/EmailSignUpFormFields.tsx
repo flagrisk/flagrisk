@@ -3,13 +3,18 @@ import { useFormContext } from 'react-hook-form';
 import { View, TextInput, Image, StyleSheet, TouchableOpacity } from 'react-native';
 
 export const EmailSignUpFormFields: React.FC = () => {
-  const { register, setValue, watch } = useFormContext();
+  const { register } = useFormContext();
   const [showPassword, setShowPassword] = useState(false);
 
   return (
     <View style={styles.formContainer}>
       <View style={styles.inputContainer}>
-        <TextInput style={styles.input} placeholder="Name" placeholderTextColor="#757a86" />
+        <TextInput
+          style={styles.input}
+          placeholder="Name"
+          placeholderTextColor="#757a86"
+          {...register('fullName')}
+        />
         <Image
           source={{
             uri: 'https://dashboard.codeparrot.ai/api/image/Z6qSN_rycnbNR_nQ/prime-us.png',
@@ -24,8 +29,7 @@ export const EmailSignUpFormFields: React.FC = () => {
           placeholder="Email Address"
           placeholderTextColor="#757a86"
           keyboardType="email-address"
-          onChangeText={(text) => setValue('email', text)}
-          value={watch('email')}
+          {...register('email')}
         />
         <Image
           source={{
@@ -41,8 +45,7 @@ export const EmailSignUpFormFields: React.FC = () => {
           placeholder="Password"
           placeholderTextColor="#757a86"
           secureTextEntry={!showPassword}
-          onChangeText={(text) => setValue('password', text)}
-          value={watch('password')}
+          {...register('password')}
         />
         <TouchableOpacity
           onPress={() => setShowPassword(!showPassword)}
@@ -62,8 +65,7 @@ export const EmailSignUpFormFields: React.FC = () => {
           placeholder="Confirm Password"
           placeholderTextColor="#757a86"
           secureTextEntry
-          onChangeText={(text) => setValue('confirmPassword', text)}
-          value={watch('confirmPassword')}
+          {...register('confirmPassword')}
         />
       </View>
     </View>

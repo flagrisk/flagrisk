@@ -1,4 +1,5 @@
 import { User } from '@supabase/supabase-js';
+import { router, usePathname } from 'expo-router';
 import { useEffect, useState } from 'react';
 
 import { supabaseClient } from '../../lib/utils/supabaseClient';
@@ -8,16 +9,20 @@ interface UserProfile extends User {
   full_name?: string;
   country?: string;
 }
+const nonProtectedRoutes = ['/signin', '/signup', '/signup-success'];
 
 export function useUser() {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
-
+  const pathname = usePathname();
   useEffect(() => {
     fetchUser();
 
     const { data: authListener } = supabaseClient.auth.onAuthStateChange(
       (event: string, session) => {
+        if (session && nonProtectedRoutes.includes(pathname)) {
+          router.push('/settings');
+        }
         if (event === 'SIGNED_IN') {
           fetchUser();
         } else if (event === 'SIGNED_OUT') {
@@ -55,5 +60,9 @@ export function useUser() {
     }
   };
 
-  return { user, loading };
+  const refreshUser = async () => {
+    await fetchUser();
+  };
+
+  return { user, loading, refreshUser };
 }

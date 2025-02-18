@@ -8,4 +8,5 @@ export type SignUpFormData = {
   agreeToTerms: boolean;
   activeTab: LoginMethod;
   countryCode: string;
+  fullName: string;
 };
