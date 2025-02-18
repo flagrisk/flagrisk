@@ -136,6 +136,22 @@ export default function RootLayout() {
             },
           }}
         />
+        <Stack.Screen
+          name="change-password"
+          options={{
+            headerShown: true,
+            headerTitle: 'Change Password',
+            headerLeft: () => (
+              <Ionicons name="arrow-back" size={24} color="white" onPress={() => router.back()} />
+            ),
+            headerStyle: {
+              backgroundColor: '#0E0D10',
+            },
+            headerTitleStyle: {
+              color: 'white',
+            },
+          }}
+        />
       </Stack>
 
       <Toast />

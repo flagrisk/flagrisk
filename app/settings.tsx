@@ -26,7 +26,9 @@ export default function SettingsScreen() {
       {/* Settings List */}
       <View style={styles.settingsList}>
         {/* Change Password */}
-        <TouchableOpacity style={styles.settingItem}>
+        <TouchableOpacity
+          style={styles.settingItem}
+          onPress={() => router.push('/change-password')}>
           <Text style={styles.settingText}>Change password</Text>
           <Ionicons name="chevron-forward" size={20} color="#CDD84F" />
         </TouchableOpacity>
