@@ -1,14 +1,10 @@
-import { createClient } from '@supabase/supabase-js';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
 import { showMessage } from '../utils/showMessage';
+import { supabaseClient } from '../utils/supabaseClient';
 
 import { LoginMethod } from '~/types/types';
-const supabase = createClient(
-  'https://ijvxnysxltrxppnwmxpp.supabase.co',
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlqdnhueXN4bHRyeHBwbndteHBwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzkxODc4NzUsImV4cCI6MjA1NDc2Mzg3NX0.OB82g7bpRjK-vNFDYoMuJ6QAh2zlREVMlYSPjopI_M4'
-);
 
 export function useAuth() {
   const [loading, setLoading] = useState(false);
@@ -20,7 +16,7 @@ export function useAuth() {
       setLoading(true);
       setError(null);
 
-      const { data, error } = await supabase.auth.signUp({
+      const { data, error } = await supabaseClient.auth.signUp({
         email,
         password,
       });
@@ -48,7 +44,7 @@ export function useAuth() {
       setLoading(true);
       setError(null);
 
-      const { data, error } = await supabase.auth.signUp({
+      const { data, error } = await supabaseClient.auth.signUp({
         phone: `${countryCode}${phoneNumber}`,
         password,
       });
@@ -61,7 +57,7 @@ export function useAuth() {
         return null;
       }
 
-      router.push('/logged');
+      router.push('/settings');
       return data;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
@@ -76,7 +72,7 @@ export function useAuth() {
       setLoading(true);
       setError(null);
 
-      const { data, error } = await supabase.auth.signInWithPassword({
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
         email,
         password,
       });
@@ -90,7 +86,7 @@ export function useAuth() {
         return null;
       }
 
-      router.push('/logged');
+      router.push('/settings');
       return data;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
@@ -105,7 +101,7 @@ export function useAuth() {
       setLoading(true);
       setError(null);
 
-      const { data, error } = await supabase.auth.signInWithOtp({
+      const { data, error } = await supabaseClient.auth.signInWithOtp({
         phone: `${phone.countryCode}${phone.phoneNumber}`,
       });
 
@@ -117,7 +113,7 @@ export function useAuth() {
         return null;
       }
 
-      router.push('/logged');
+      router.push('/settings');
       return data;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
@@ -129,7 +125,7 @@ export function useAuth() {
 
   const forgotPassword = async (identifier: string, method: LoginMethod) => {
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(identifier);
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(identifier);
 
       if (error) {
         showMessage({
@@ -152,6 +148,19 @@ export function useAuth() {
     }
   };
 
+  const signOut = async () => {
+    try {
+      setLoading(true);
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) throw error;
+      router.push('/');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An error occurred');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return {
     signUpWithEmail,
     signUpWithPhone,
@@ -160,5 +169,6 @@ export function useAuth() {
     loading,
     error,
     forgotPassword,
+    signOut,
   };
 }

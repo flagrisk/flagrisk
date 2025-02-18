@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import React from 'react';
 import { View, StyleSheet, Image } from 'react-native';
 
@@ -9,6 +10,7 @@ interface SignUpSuccessScreenProps {
 }
 
 export const SignUpSuccessScreen = ({ style }: SignUpSuccessScreenProps) => {
+  const router = useRouter();
   return (
     <View style={[styles.container, style]}>
       <View style={styles.content}>
@@ -27,7 +29,11 @@ export const SignUpSuccessScreen = ({ style }: SignUpSuccessScreenProps) => {
         </View>
       </View>
       <View style={styles.footer}>
-        <Button onPress={() => {}} style={styles.signInButton}>
+        <Button
+          onPress={() => {
+            router.push('/signin');
+          }}
+          style={styles.signInButton}>
           <Text style={styles.buttonText}>Sign In</Text>
         </Button>
       </View>
@@ -42,6 +48,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 32,
+    paddingVertical: 60,
     flexDirection: 'column',
   },
   content: {

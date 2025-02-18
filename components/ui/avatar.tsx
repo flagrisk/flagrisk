@@ -1,42 +1,46 @@
-import * as AvatarPrimitive from '@rn-primitives/avatar';
-import * as React from 'react';
+import React from 'react';
+import { View, Text, Image, StyleSheet } from 'react-native';
 
-import { cn } from '~/lib/utils';
+interface AvatarProps {
+  size?: number;
+  source?: { uri: string | null | undefined };
+  fallback?: string;
+}
 
-const Avatar = React.forwardRef<AvatarPrimitive.RootRef, AvatarPrimitive.RootProps>(
-  ({ className, ...props }, ref) => (
-    <AvatarPrimitive.Root
-      ref={ref}
-      className={cn('relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full', className)}
-      {...props}
-    />
-  )
-);
-Avatar.displayName = AvatarPrimitive.Root.displayName;
+export function Avatar({ size = 40, source, fallback }: AvatarProps) {
+  const styles = StyleSheet.create({
+    container: {
+      width: size,
+      height: size,
+      borderRadius: size / 2,
+      backgroundColor: '#e2e8f0',
+      alignItems: 'center',
+      justifyContent: 'center',
+      overflow: 'hidden',
+    },
+    image: {
+      width: size,
+      height: size,
+    },
+    fallback: {
+      fontSize: size * 0.4,
+      fontWeight: '600',
+      color: '#64748b',
+      textTransform: 'uppercase',
+    },
+  });
 
-const AvatarImage = React.forwardRef<AvatarPrimitive.ImageRef, AvatarPrimitive.ImageProps>(
-  ({ className, ...props }, ref) => (
-    <AvatarPrimitive.Image
-      ref={ref}
-      className={cn('aspect-square h-full w-full', className)}
-      {...props}
-    />
-  )
-);
-AvatarImage.displayName = AvatarPrimitive.Image.displayName;
+  if (source?.uri) {
+    return (
+      <View style={styles.container}>
+        <Image source={source} style={styles.image} />
+      </View>
+    );
+  }
 
-const AvatarFallback = React.forwardRef<AvatarPrimitive.FallbackRef, AvatarPrimitive.FallbackProps>(
-  ({ className, ...props }, ref) => (
-    <AvatarPrimitive.Fallback
-      ref={ref}
-      className={cn(
-        'bg-muted flex h-full w-full items-center justify-center rounded-full',
-        className
-      )}
-      {...props}
-    />
-  )
-);
-AvatarFallback.displayName = AvatarPrimitive.Fallback.displayName;
-
-export { Avatar, AvatarFallback, AvatarImage };
+  return (
+    <View style={styles.container}>
+      <Text style={styles.fallback}>{fallback}</Text>
+    </View>
+  );
+}
