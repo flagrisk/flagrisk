@@ -114,6 +114,28 @@ export default function RootLayout() {
             },
           }}
         />
+        <Stack.Screen
+          name="dashboard"
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="settings"
+          options={{
+            headerShown: true,
+            headerTitle: 'Settings',
+            headerLeft: () => (
+              <Ionicons name="arrow-back" size={24} color="white" onPress={() => router.back()} />
+            ),
+            headerStyle: {
+              backgroundColor: '#0E0D10',
+            },
+            headerTitleStyle: {
+              color: 'white',
+            },
+          }}
+        />
       </Stack>
 
       <Toast />
