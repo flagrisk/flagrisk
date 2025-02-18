@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 
 import { supabaseClient } from '../../lib/utils/supabaseClient';
 
-const nonProtectedRoutes = ['/signin', '/signup', '/signup-success'];
+const nonProtectedRoutes = ['/signin', '/signup', '/signup-success', '/welcome'];
 
 export function useUser() {
   const [user, setUser] = useState<UserResponse['data']['user'] | null>(null);
@@ -16,8 +16,13 @@ export function useUser() {
     const { data: authListener } = supabaseClient.auth.onAuthStateChange(
       (event: string, session) => {
         if (session && nonProtectedRoutes.includes(pathname)) {
-          router.push('/profile');
+          router.push('/dashboard');
         }
+
+        if (!session && !nonProtectedRoutes.includes(pathname)) {
+          router.push('/signin');
+        }
+
         if (event === 'SIGNED_IN') {
           fetchUser();
         } else if (event === 'SIGNED_OUT') {
