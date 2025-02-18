@@ -2,7 +2,16 @@ import { useRouter } from 'expo-router';
 import { Facebook, Instagram, Linkedin, Twitter, Pencil, ChevronDown } from 'lucide-react-native';
 import { useColorScheme } from 'nativewind';
 import React, { useEffect, useState } from 'react';
-import { View, Text, TextInput, StyleSheet, Pressable, ScrollView } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  StyleSheet,
+  Pressable,
+  ScrollView,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
 
 import { Avatar } from '~/components/ui/avatar';
 import { NAV_THEME } from '~/lib/constants';
@@ -78,187 +87,195 @@ export default function EditProfileScreen() {
   };
 
   return (
-    <ScrollView
-      style={[styles.container, { backgroundColor: '#0E0E10' }]}
-      contentContainerStyle={styles.content}>
-      <View style={styles.avatarContainer}>
-        <View style={styles.avatarWrapper}>
-          <Avatar
-            size={120}
-            source={{ uri: user.avatar_url }}
-            fallback={user.email?.[0] || user.phone?.[0] || '?'}
-          />
-          <View style={styles.editIconWrapper}>
-            <View style={styles.editIcon}>
-              <Pencil size={12} color="#0E0E10" />
-            </View>
-          </View>
-        </View>
-      </View>
-
-      <View style={styles.form}>
-        <View style={styles.inputWrapper}>
-          <View style={styles.inputContent}>
-            <Text style={styles.label} numberOfLines={1}>
-              FULL NAME
-            </Text>
-            <TextInput
-              style={styles.input}
-              value={fullName}
-              onChangeText={setFullName}
-              placeholder="Enter your full name"
-              placeholderTextColor="#ffffff77"
-            />
-          </View>
-        </View>
-
-        <View style={styles.inputWrapper}>
-          <View style={styles.inputContent}>
-            <Text style={styles.label} numberOfLines={1}>
-              PHONE
-            </Text>
-            <TextInput
-              style={styles.input}
-              value={phone}
-              onChangeText={setPhone}
-              placeholder="Enter your phone number"
-              placeholderTextColor="#ffffff77"
-              keyboardType="phone-pad"
-            />
-          </View>
-        </View>
-
-        <View style={styles.inputWrapper}>
-          <View style={styles.inputContent}>
-            <Text style={styles.label} numberOfLines={1}>
-              EMAIL
-            </Text>
-            <TextInput
-              style={styles.input}
-              value={user?.email || ''}
-              editable={false}
-              placeholder="Enter your email"
-              placeholderTextColor="#ffffff77"
-            />
-          </View>
-        </View>
-
-        <View style={styles.inputWrapper}>
-          <View style={styles.inputContent}>
-            <Text style={styles.label} numberOfLines={1}>
-              COUNTRY
-            </Text>
-            <View style={styles.inputWithIcon}>
-              <TextInput
-                style={styles.input}
-                value={country}
-                onChangeText={setCountry}
-                placeholder="Enter your country"
-                placeholderTextColor="#ffffff77"
+    <View style={{ flex: 1, backgroundColor: '#0E0E10' }}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={{ flex: 1 }}>
+        <ScrollView
+          style={styles.container}
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}>
+          <View style={styles.avatarContainer}>
+            <View style={styles.avatarWrapper}>
+              <Avatar
+                size={120}
+                source={{ uri: user.avatar_url }}
+                fallback={user.email?.[0] || user.phone?.[0] || '?'}
               />
-              <ChevronDown size={16} color="#BAC848" />
+              <View style={styles.editIconWrapper}>
+                <View style={styles.editIcon}>
+                  <Pencil size={12} color="#0E0E10" />
+                </View>
+              </View>
             </View>
           </View>
-        </View>
 
-        <View style={styles.inputWrapper}>
-          <View style={styles.inputContent}>
-            <Text style={styles.label} numberOfLines={1}>
-              CURRENCY
-            </Text>
-            <View style={styles.inputWithIcon}>
-              <TextInput
-                style={styles.input}
-                value={currency}
-                onChangeText={setCurrency}
-                placeholder="Enter your currency"
-                placeholderTextColor="#ffffff77"
-              />
-              <ChevronDown size={16} color="#BAC848" />
+          <View style={styles.form}>
+            <View style={styles.inputWrapper}>
+              <View style={styles.inputContent}>
+                <Text style={styles.label} numberOfLines={1}>
+                  FULL NAME
+                </Text>
+                <TextInput
+                  style={styles.input}
+                  value={fullName}
+                  onChangeText={setFullName}
+                  placeholder="Enter your full name"
+                  placeholderTextColor="#ffffff77"
+                />
+              </View>
             </View>
-          </View>
-        </View>
 
-        <View style={styles.inputGroup}>
-          <Text style={styles.socialsLabel}>Social Networks</Text>
-
-          <View style={styles.socialInput}>
-            <View style={styles.socialIcon}>
-              <Linkedin size={20} color={theme.text} />
+            <View style={styles.inputWrapper}>
+              <View style={styles.inputContent}>
+                <Text style={styles.label} numberOfLines={1}>
+                  PHONE
+                </Text>
+                <TextInput
+                  style={styles.input}
+                  value={phone}
+                  onChangeText={setPhone}
+                  placeholder="Enter your phone number"
+                  placeholderTextColor="#ffffff77"
+                  keyboardType="phone-pad"
+                />
+              </View>
             </View>
-            <TextInput
-              style={[
-                styles.input,
-                styles.socialTextInput,
-                { color: theme.text, borderColor: theme.border },
-              ]}
-              value={linkedin}
-              onChangeText={setLinkedin}
-              placeholder="LinkedIn profile URL"
-              placeholderTextColor={theme.text}
-            />
-          </View>
 
-          <View style={styles.socialInput}>
-            <View style={styles.socialIcon}>
-              <Twitter size={20} color={theme.text} />
+            <View style={styles.inputWrapper}>
+              <View style={styles.inputContent}>
+                <Text style={styles.label} numberOfLines={1}>
+                  EMAIL
+                </Text>
+                <TextInput
+                  style={styles.input}
+                  value={user?.email || ''}
+                  editable={false}
+                  placeholder="Enter your email"
+                  placeholderTextColor="#ffffff77"
+                />
+              </View>
             </View>
-            <TextInput
-              style={[
-                styles.input,
-                styles.socialTextInput,
-                { color: theme.text, borderColor: theme.border },
-              ]}
-              value={twitter}
-              onChangeText={setTwitter}
-              placeholder="Twitter profile URL"
-              placeholderTextColor={theme.text}
-            />
-          </View>
 
-          <View style={styles.socialInput}>
-            <View style={styles.socialIcon}>
-              <Facebook size={20} color={theme.text} />
+            <View style={styles.inputWrapper}>
+              <View style={styles.inputContent}>
+                <Text style={styles.label} numberOfLines={1}>
+                  COUNTRY
+                </Text>
+                <View style={styles.inputWithIcon}>
+                  <TextInput
+                    style={styles.input}
+                    value={country}
+                    onChangeText={setCountry}
+                    placeholder="Enter your country"
+                    placeholderTextColor="#ffffff77"
+                  />
+                  <ChevronDown size={16} color="#BAC848" />
+                </View>
+              </View>
             </View>
-            <TextInput
-              style={[
-                styles.input,
-                styles.socialTextInput,
-                { color: theme.text, borderColor: theme.border },
-              ]}
-              value={facebook}
-              onChangeText={setFacebook}
-              placeholder="Facebook profile URL"
-              placeholderTextColor={theme.text}
-            />
-          </View>
 
-          <View style={styles.socialInput}>
-            <View style={styles.socialIcon}>
-              <Instagram size={20} color={theme.text} />
+            <View style={styles.inputWrapper}>
+              <View style={styles.inputContent}>
+                <Text style={styles.label} numberOfLines={1}>
+                  CURRENCY
+                </Text>
+                <View style={styles.inputWithIcon}>
+                  <TextInput
+                    style={styles.input}
+                    value={currency}
+                    onChangeText={setCurrency}
+                    placeholder="Enter your currency"
+                    placeholderTextColor="#ffffff77"
+                  />
+                  <ChevronDown size={16} color="#BAC848" />
+                </View>
+              </View>
             </View>
-            <TextInput
-              style={[
-                styles.input,
-                styles.socialTextInput,
-                { color: theme.text, borderColor: theme.border },
-              ]}
-              value={instagram}
-              onChangeText={setInstagram}
-              placeholder="Instagram profile URL"
-              placeholderTextColor={theme.text}
-            />
-          </View>
-        </View>
 
-        <Pressable
-          style={[styles.saveButton, loading && styles.saveButtonDisabled]}
-          onPress={handleSave}
-          disabled={loading}>
-          <Text style={styles.saveButtonText}>{loading ? 'Saving...' : 'Save Profile'}</Text>
-        </Pressable>
-      </View>
-    </ScrollView>
+            <View style={styles.inputGroup}>
+              <Text style={styles.socialsLabel}>Social Networks</Text>
+
+              <View style={styles.socialInput}>
+                <View style={styles.socialIcon}>
+                  <Linkedin size={20} color={theme.text} />
+                </View>
+                <TextInput
+                  style={[
+                    styles.input,
+                    styles.socialTextInput,
+                    { color: theme.text, borderColor: theme.border },
+                  ]}
+                  value={linkedin}
+                  onChangeText={setLinkedin}
+                  placeholder="LinkedIn profile URL"
+                  placeholderTextColor={theme.text}
+                />
+              </View>
+
+              <View style={styles.socialInput}>
+                <View style={styles.socialIcon}>
+                  <Twitter size={20} color={theme.text} />
+                </View>
+                <TextInput
+                  style={[
+                    styles.input,
+                    styles.socialTextInput,
+                    { color: theme.text, borderColor: theme.border },
+                  ]}
+                  value={twitter}
+                  onChangeText={setTwitter}
+                  placeholder="Twitter profile URL"
+                  placeholderTextColor={theme.text}
+                />
+              </View>
+
+              <View style={styles.socialInput}>
+                <View style={styles.socialIcon}>
+                  <Facebook size={20} color={theme.text} />
+                </View>
+                <TextInput
+                  style={[
+                    styles.input,
+                    styles.socialTextInput,
+                    { color: theme.text, borderColor: theme.border },
+                  ]}
+                  value={facebook}
+                  onChangeText={setFacebook}
+                  placeholder="Facebook profile URL"
+                  placeholderTextColor={theme.text}
+                />
+              </View>
+
+              <View style={styles.socialInput}>
+                <View style={styles.socialIcon}>
+                  <Instagram size={20} color={theme.text} />
+                </View>
+                <TextInput
+                  style={[
+                    styles.input,
+                    styles.socialTextInput,
+                    { color: theme.text, borderColor: theme.border },
+                  ]}
+                  value={instagram}
+                  onChangeText={setInstagram}
+                  placeholder="Instagram profile URL"
+                  placeholderTextColor={theme.text}
+                />
+              </View>
+            </View>
+
+            <Pressable
+              style={[styles.saveButton, loading && styles.saveButtonDisabled]}
+              onPress={handleSave}
+              disabled={loading}>
+              <Text style={styles.saveButtonText}>{loading ? 'Saving...' : 'Save Profile'}</Text>
+            </Pressable>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </View>
   );
 }
 
@@ -268,6 +285,7 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 16,
+    paddingBottom: 100,
   },
   avatarContainer: {
     alignItems: 'center',
