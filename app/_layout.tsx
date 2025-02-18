@@ -82,10 +82,10 @@ export default function Layout() {
           }}
         />
         <Stack.Screen
-          name="settings"
+          name="profile"
           options={{
             headerShown: true,
-            headerTitle: 'Settings',
+            headerTitle: 'Profile',
             headerLeft: () => (
               <Ionicons name="arrow-back" size={24} color="white" onPress={() => router.back()} />
             ),

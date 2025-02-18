@@ -21,7 +21,7 @@ export function useUser() {
     const { data: authListener } = supabaseClient.auth.onAuthStateChange(
       (event: string, session) => {
         if (session && nonProtectedRoutes.includes(pathname)) {
-          router.push('/settings');
+          router.push('/profile');
         }
         if (event === 'SIGNED_IN') {
           fetchUser();

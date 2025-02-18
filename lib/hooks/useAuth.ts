@@ -77,7 +77,7 @@ export function useAuth() {
         return null;
       }
 
-      router.push('/settings');
+      router.push('/profile');
       return data;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
@@ -106,7 +106,7 @@ export function useAuth() {
         return null;
       }
 
-      router.push('/settings');
+      router.push('/profile');
       return data;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
@@ -133,7 +133,7 @@ export function useAuth() {
         return null;
       }
 
-      router.push('/settings');
+      router.push('/profile');
       return data;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
