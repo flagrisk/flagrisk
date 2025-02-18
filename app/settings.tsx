@@ -1,8 +1,8 @@
 import { useRouter } from 'expo-router';
-import { Instagram, Facebook, Twitter, Linkedin } from 'lucide-react-native';
+import { Instagram, Facebook, Twitter, Linkedin, Edit } from 'lucide-react-native';
 import { useColorScheme } from 'nativewind';
 import React from 'react';
-import { View, Text, ScrollView, StyleSheet, Pressable, Linking } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Pressable, Image } from 'react-native';
 
 import { Avatar } from '~/components/ui/avatar';
 import { Card } from '~/components/ui/card';
@@ -13,79 +13,77 @@ import { useUser } from '~/lib/hooks/useUser';
 export default function SettingsScreen() {
   const { user } = useUser();
   const { signOut } = useAuth();
-  const { colorScheme } = useColorScheme();
-  const theme = NAV_THEME[colorScheme || 'light'];
+
   const router = useRouter();
   const { phone, country, fullName } = user?.user_metadata || {};
   const { linkedin, twitter, facebook, instagram } = user?.user_metadata || {};
   if (!user) return null;
 
   return (
-    <ScrollView
-      style={[styles.container, { backgroundColor: theme.background }]}
-      contentContainerStyle={styles.content}>
-      <View style={styles.header}>
+    <ScrollView style={styles.container}>
+      <View style={styles.profileSection}>
         <View style={styles.avatarContainer}>
           <Avatar
-            size={120}
+            size={100}
             source={{ uri: user.avatar_url }}
             fallback={user.email?.[0] || user.phone?.[0] || '?'}
           />
-          <Pressable style={styles.editButton} onPress={() => router.push('/edit-profile')}>
-            <Text style={[styles.editButtonText, { color: theme.text }]}>Edit</Text>
+          <Pressable style={styles.editPictureButton}>
+            <Edit size={16} color="#0E0E10" />
           </Pressable>
         </View>
-        <Text style={[styles.name, { color: theme.text }]}>
-          {fullName || user.email || user.phone}
-        </Text>
+        <Text style={styles.profileName}>{fullName || user.email || user.phone}</Text>
+        <Pressable style={styles.editProfileButton} onPress={() => router.push('/edit-profile')}>
+          <Text style={styles.editProfileButtonText}>Edit Profile</Text>
+        </Pressable>
       </View>
 
-      <Card style={styles.card}>
-        <View style={styles.row}>
-          <Text style={[styles.label, { color: theme.text }]}>Email</Text>
-          <Text style={[styles.value, { color: theme.text }]}>{user.email || '-'}</Text>
+      <Card style={styles.infoCard}>
+        <View style={styles.infoRow}>
+          <Text style={styles.label}>Country</Text>
+          <Text style={styles.value}>{country || '-'}</Text>
         </View>
-        <View style={styles.row}>
-          <Text style={[styles.label, { color: theme.text }]}>Phone</Text>
-          <Text style={[styles.value, { color: theme.text }]}>{phone || '-'}</Text>
+        <View style={styles.infoRow}>
+          <Text style={styles.label}>Email</Text>
+          <Text style={styles.value}>{user.email || '-'}</Text>
         </View>
-        <View style={styles.row}>
-          <Text style={[styles.label, { color: theme.text }]}>Country</Text>
-          <Text style={[styles.value, { color: theme.text }]}>{country || '-'}</Text>
+        <View style={styles.infoRow}>
+          <Text style={styles.label}>Phone</Text>
+          <Text style={styles.value}>{phone || '-'}</Text>
         </View>
       </Card>
 
-      <Card style={styles.card}>
-        <View style={styles.socialRow}>
-          <Text style={[styles.label, { color: theme.text, opacity: 0.7 }]}>Socials</Text>
+      <Card style={styles.socialsCard}>
+        <View style={styles.socialsRow}>
+          <Text style={styles.label}>Socials</Text>
           <View style={styles.socialIcons}>
             {linkedin && (
-              <Pressable style={styles.socialIcon} onPress={() => Linking.openURL(linkedin)}>
-                <Linkedin size={24} color="#EB8052" />
+              <Pressable style={styles.socialIcon}>
+                <Linkedin size={20} color="#EB8052" />
               </Pressable>
             )}
             {twitter && (
-              <Pressable style={styles.socialIcon} onPress={() => Linking.openURL(twitter)}>
-                <Twitter size={24} color="#38A195" />
+              <Pressable style={styles.socialIcon}>
+                <Twitter size={20} color="#38A195" />
               </Pressable>
             )}
             {facebook && (
-              <Pressable style={styles.socialIcon} onPress={() => Linking.openURL(facebook)}>
-                <Facebook size={24} color="#BCDFDB" />
+              <Pressable style={styles.socialIcon}>
+                <Facebook size={20} color="#BCDFDB" />
               </Pressable>
             )}
             {instagram && (
-              <Pressable style={styles.socialIcon} onPress={() => Linking.openURL(instagram)}>
-                <Instagram size={24} color="#95ABFE" />
+              <Pressable style={styles.socialIcon}>
+                <Instagram size={20} color="#95ABFE" />
               </Pressable>
             )}
           </View>
         </View>
       </Card>
 
-      <Card style={styles.card}>
+      <Card style={styles.signOutCard}>
         <Pressable onPress={() => void signOut()}>
-          <Text style={[styles.signOut, { color: theme.notification }]}>Sign Out</Text>
+          <Text style={styles.signOutText}>Sign Out</Text>
         </Pressable>
       </Card>
     </ScrollView>
@@ -95,76 +93,127 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0e0e10',
-    color: '#fff',
-  },
-  content: {
-    padding: 16,
+    backgroundColor: '#0E0E10',
   },
   header: {
+    flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: 32,
+    paddingHorizontal: 20,
+    paddingTop: 60,
+    paddingBottom: 20,
   },
-  name: {
+  backButton: {
+    color: '#fff',
+    fontSize: 24,
+    marginRight: 20,
+  },
+  headerTitle: {
+    color: '#fff',
+    fontSize: 20,
+    fontWeight: '600',
+  },
+  profileSection: {
+    alignItems: 'center',
+    marginVertical: 30,
+  },
+  avatarContainer: {
+    position: 'relative',
+  },
+  editPictureButton: {
+    position: 'absolute',
+    right: -8,
+    bottom: 0,
+    backgroundColor: '#BAC848',
+    padding: 8,
+    borderRadius: 12,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+  },
+  profileName: {
+    color: '#fff',
     fontSize: 24,
     fontWeight: '600',
     marginTop: 16,
-  },
-  card: {
     marginBottom: 16,
+  },
+  editProfileButton: {
+    backgroundColor: '#BAC848',
+    paddingHorizontal: 32,
+    paddingVertical: 12,
+    borderRadius: 8,
+    minWidth: 120,
+  },
+  editProfileButtonText: {
+    color: '#0E0E10',
+    fontSize: 14,
+    fontWeight: '600',
+    textAlign: 'center',
+    flexShrink: 0,
+    flexWrap: 'nowrap',
+  },
+  infoCard: {
+    backgroundColor: '#101115',
+    marginHorizontal: 20,
+    marginBottom: 16,
+    borderRadius: 8,
     padding: 16,
   },
-  row: {
+  infoRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingVertical: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: 'rgba(150, 150, 150, 0.2)',
   },
+  socialsCard: {
+    backgroundColor: '#101115',
+    marginHorizontal: 20,
+    marginBottom: 16,
+    borderRadius: 8,
+    padding: 16,
+  },
+  socialsRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
   label: {
     fontSize: 16,
-    opacity: 0.7,
+    color: '#6B7280',
   },
   value: {
     fontSize: 16,
-  },
-  signOut: {
-    fontSize: 16,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
-  avatarContainer: {
-    position: 'relative',
-  },
-  editButton: {
-    position: 'absolute',
-    right: -20,
-    bottom: 0,
-    backgroundColor: '#BAC848',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 12,
-  },
-  editButtonText: {
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  socialRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingVertical: 12,
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    color: '#fff',
   },
   socialIcons: {
     flexDirection: 'row',
     gap: 12,
   },
   socialIcon: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     backgroundColor: '#171A1F',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  signOutCard: {
+    backgroundColor: '#101115',
+    marginHorizontal: 20,
+    marginBottom: 16,
+    borderRadius: 8,
+    padding: 16,
+  },
+  signOutText: {
+    color: '#EF4444',
+    fontSize: 16,
+    fontWeight: '600',
+    textAlign: 'center',
   },
 });
