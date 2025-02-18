@@ -1,18 +1,13 @@
-import { User } from '@supabase/supabase-js';
+import { User, UserResponse } from '@supabase/supabase-js';
 import { router, usePathname } from 'expo-router';
 import { useEffect, useState } from 'react';
 
 import { supabaseClient } from '../../lib/utils/supabaseClient';
 
-interface UserProfile extends User {
-  avatar_url?: string;
-  full_name?: string;
-  country?: string;
-}
 const nonProtectedRoutes = ['/signin', '/signup', '/signup-success'];
 
 export function useUser() {
-  const [user, setUser] = useState<UserProfile | null>(null);
+  const [user, setUser] = useState<UserResponse['data']['user'] | null>(null);
   const [loading, setLoading] = useState(true);
   const pathname = usePathname();
   useEffect(() => {
@@ -39,19 +34,10 @@ export function useUser() {
   const fetchUser = async () => {
     try {
       const {
-        data: { user },
+        data: { user: userData },
       } = await supabaseClient.auth.getUser();
-      if (user) {
-        const { data: profile } = await supabaseClient
-          .from('profiles')
-          .select('*')
-          .eq('id', user.id)
-          .single();
-
-        setUser({
-          ...user,
-          ...profile,
-        });
+      if (userData) {
+        setUser(userData);
       }
     } catch (error) {
       console.error('Error fetching user:', error);

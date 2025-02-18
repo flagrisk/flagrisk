@@ -1,5 +1,14 @@
+import * as SelectPrimitive from '@rn-primitives/select';
 import { useRouter } from 'expo-router';
-import { Facebook, Instagram, Linkedin, Twitter, Pencil, ChevronDown } from 'lucide-react-native';
+import {
+  Facebook,
+  Instagram,
+  Linkedin,
+  Twitter,
+  Pencil,
+  ChevronDown,
+  Check,
+} from 'lucide-react-native';
 import { useColorScheme } from 'nativewind';
 import React, { useEffect, useState } from 'react';
 import {
@@ -14,10 +23,36 @@ import {
 } from 'react-native';
 
 import { Avatar } from '~/components/ui/avatar';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '~/components/ui/select';
 import { NAV_THEME } from '~/lib/constants';
 import { useUser } from '~/lib/hooks/useUser';
 import { showMessage } from '~/lib/utils/showMessage';
 import { supabaseClient } from '~/lib/utils/supabaseClient';
+
+interface Option {
+  label: string;
+  value: string;
+}
+
+const COUNTRIES: Option[] = [
+  { label: 'Nigeria', value: 'NG' },
+  { label: 'United States', value: 'US' },
+  { label: 'United Kingdom', value: 'UK' },
+  // Add more countries as needed
+];
+
+const CURRENCIES: Option[] = [
+  { label: 'Nigerian Naira (NGN)', value: 'NGN' },
+  { label: 'US Dollar (USD)', value: 'USD' },
+  { label: 'British Pound (GBP)', value: 'GBP' },
+  // Add more currencies as needed
+];
 
 export default function EditProfileScreen() {
   const { user, refreshUser } = useUser();
@@ -34,36 +69,41 @@ export default function EditProfileScreen() {
 
   const [fullName, setFullName] = useState(existingFullName || '');
   const [phone, setPhone] = useState(existingPhone || '');
-  const [country, setCountry] = useState(existingCountry || '');
+  const [country, setCountry] = useState<Option | undefined>(existingCountry);
   const [linkedin, setLinkedin] = useState('');
   const [twitter, setTwitter] = useState('');
   const [facebook, setFacebook] = useState('');
   const [instagram, setInstagram] = useState('');
 
-  const [currency, setCurrency] = useState(existingCurrency || '');
+  const [currency, setCurrency] = useState<Option | undefined>(existingCurrency);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    console.log('existingFullName', existingFullName);
     setFullName(existingFullName || '');
     setPhone(existingPhone || '');
-    setCountry(existingCountry || '');
+    setCountry(existingCountry ? { label: existingCountry, value: existingCountry } : undefined);
+    setCurrency(
+      existingCurrency ? { label: existingCurrency, value: existingCurrency } : undefined
+    );
   }, [existingFullName, existingPhone, existingCountry]);
 
   if (!user) return null;
-
   const handleSave = async () => {
     try {
       setLoading(true);
-
+      console.log('country', country);
+      console.log('currency', currency);
       const { error } = await supabaseClient.auth.updateUser({
         data: {
           fullName,
           phone,
-          country,
           linkedin,
           twitter,
           facebook,
           instagram,
+          currency: currency?.value,
+          country: country?.value,
         },
       });
 
@@ -73,8 +113,8 @@ export default function EditProfileScreen() {
         message: 'Profile updated successfully',
         type: 'success',
       });
-      router.back();
       await refreshUser();
+      router.back();
     } catch (error) {
       console.error('Error updating profile:', error);
       showMessage({
@@ -100,7 +140,7 @@ export default function EditProfileScreen() {
             <View style={styles.avatarWrapper}>
               <Avatar
                 size={120}
-                source={{ uri: user.avatar_url }}
+                source={{ uri: user.user_metadata.avatar_url }}
                 fallback={user.email?.[0] || user.phone?.[0] || '?'}
               />
               <View style={styles.editIconWrapper}>
@@ -163,16 +203,22 @@ export default function EditProfileScreen() {
                 <Text style={styles.label} numberOfLines={1}>
                   COUNTRY
                 </Text>
-                <View style={styles.inputWithIcon}>
-                  <TextInput
-                    style={styles.input}
-                    value={country}
-                    onChangeText={setCountry}
-                    placeholder="Enter your country"
-                    placeholderTextColor="#ffffff77"
-                  />
-                  <ChevronDown size={16} color="#BAC848" />
-                </View>
+                <Select value={country}>
+                  <SelectTrigger className="h-full flex-1 border-0 bg-transparent">
+                    <SelectValue placeholder="Select country" className="text-white" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white">
+                    {COUNTRIES.map((item) => (
+                      <SelectItem
+                        onPress={() => setCountry(item)}
+                        key={item.value}
+                        value={item.value}
+                        label={item.label}>
+                        {item.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </View>
             </View>
 
@@ -181,16 +227,22 @@ export default function EditProfileScreen() {
                 <Text style={styles.label} numberOfLines={1}>
                   CURRENCY
                 </Text>
-                <View style={styles.inputWithIcon}>
-                  <TextInput
-                    style={styles.input}
-                    value={currency}
-                    onChangeText={setCurrency}
-                    placeholder="Enter your currency"
-                    placeholderTextColor="#ffffff77"
-                  />
-                  <ChevronDown size={16} color="#BAC848" />
-                </View>
+                <Select value={currency}>
+                  <SelectTrigger className="h-full flex-1 border-0 bg-transparent">
+                    <SelectValue placeholder="Select currency" className="text-white" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white">
+                    {CURRENCIES.map((item) => (
+                      <SelectItem
+                        onPress={() => setCurrency(item)}
+                        key={item.value}
+                        value={item.value}
+                        label={item.label}>
+                        {item.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </View>
             </View>
 

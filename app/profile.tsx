@@ -1,12 +1,10 @@
 import { useRouter } from 'expo-router';
 import { Instagram, Facebook, Twitter, Linkedin, Edit } from 'lucide-react-native';
-import { useColorScheme } from 'nativewind';
 import React from 'react';
-import { View, Text, ScrollView, StyleSheet, Pressable, Image } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Pressable } from 'react-native';
 
 import { Avatar } from '~/components/ui/avatar';
 import { Card } from '~/components/ui/card';
-import { NAV_THEME } from '~/lib/constants';
 import { useAuth } from '~/lib/hooks/useAuth';
 import { useUser } from '~/lib/hooks/useUser';
 
@@ -25,7 +23,7 @@ export default function SettingsScreen() {
         <View style={styles.avatarContainer}>
           <Avatar
             size={100}
-            source={{ uri: user.avatar_url }}
+            source={{ uri: user.user_metadata.avatar_url }}
             fallback={user.email?.[0] || user.phone?.[0] || '?'}
           />
           <Pressable style={styles.editPictureButton}>

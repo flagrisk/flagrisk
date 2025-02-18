@@ -1,13 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import '../global.css';
 
+import { PortalHost } from '@rn-primitives/portal';
 import { router, Stack } from 'expo-router';
 import React from 'react';
 import Toast from 'react-native-toast-message';
 
 import { useUser } from '~/lib/hooks/useUser';
 
-export default function Layout() {
+export default function RootLayout() {
   useUser();
   return (
     <>
@@ -116,6 +117,7 @@ export default function Layout() {
       </Stack>
 
       <Toast />
+      <PortalHost />
     </>
   );
 }
