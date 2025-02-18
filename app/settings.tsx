@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Switch } from 'components/ui/switch';
 import { useRouter } from 'expo-router';
-import { ExternalLink } from 'lucide-react-native';
+import { ExternalLink, Moon, Sun } from 'lucide-react-native';
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
@@ -36,13 +36,18 @@ export default function SettingsScreen() {
         {/* Mute Notifications */}
         <View style={styles.settingItem}>
           <Text style={styles.settingText}>Mute Notifications</Text>
-          <Switch value={notificationsMuted} onValueChange={setNotificationsMuted} />
+          <Switch value={notificationsMuted} onValueChange={setNotificationsMuted} showLabels />
         </View>
 
         {/* Switch Mode */}
         <View style={styles.settingItem}>
           <Text style={styles.settingText}>Switch Mode</Text>
-          <Switch value={darkMode} onValueChange={setDarkMode} />
+          <Switch
+            value={darkMode}
+            onValueChange={setDarkMode}
+            leftIcon={<Moon size={14} color="#F2C40C" />}
+            rightIcon={<Sun size={14} color="white" />}
+          />
         </View>
 
         {/* Language */}

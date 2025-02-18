@@ -1,36 +1,29 @@
-import React from 'react';
-import { TouchableOpacity, View, StyleSheet, Animated } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import * as React from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 interface SwitchProps {
   value: boolean;
   onValueChange: (value: boolean) => void;
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
+  showLabels?: boolean;
 }
 
-export function Switch({ value, onValueChange }: SwitchProps) {
-  const translateX = React.useRef(new Animated.Value(value ? 32 : 0)).current;
-
-  React.useEffect(() => {
-    Animated.spring(translateX, {
-      toValue: value ? 32 : 0,
-      useNativeDriver: true,
-    }).start();
-  }, [value]);
-
+export function Switch({ value, onValueChange, leftIcon, rightIcon, showLabels }: SwitchProps) {
   return (
-    <TouchableOpacity
-      activeOpacity={0.8}
+    <Pressable
       onPress={() => onValueChange(!value)}
-      style={[styles.switch, { backgroundColor: value ? '#2B2B2B' : '#2B2B2B' }]}>
-      <Animated.View
-        style={[
-          styles.thumb,
-          {
-            backgroundColor: value ? '#CDD84F' : '#8D8D8D',
-            transform: [{ translateX }],
-          },
-        ]}
-      />
-    </TouchableOpacity>
+      style={[styles.switch, value ? styles.switchActive : styles.switchInactive]}>
+      <View style={[styles.ball, value ? styles.ballActive : styles.ballInactive]}>
+        <View style={styles.iconContainer}>{value ? rightIcon : leftIcon}</View>
+      </View>
+      {showLabels && (
+        <Text style={[styles.label, value ? styles.labelRight : styles.labelLeft]}>
+          {value ? 'ON' : 'OFF'}
+        </Text>
+      )}
+    </Pressable>
   );
 }
 
@@ -40,10 +33,46 @@ const styles = StyleSheet.create({
     height: 24,
     borderRadius: 14,
     padding: 2,
+    justifyContent: 'center',
+    backgroundColor: '#2B2B2B',
   },
-  thumb: {
+  switchActive: {
+    backgroundColor: '#2B2B2B',
+  },
+  switchInactive: {
+    backgroundColor: '#2B2B2B',
+  },
+  ball: {
     width: 20,
     height: 20,
     borderRadius: 10,
+    backgroundColor: '#8D8D8D',
+    position: 'absolute',
+  },
+  ballActive: {
+    backgroundColor: '#CDD84F',
+    right: 2,
+  },
+  ballInactive: {
+    backgroundColor: '#8D8D8D',
+    left: 2,
+  },
+  iconContainer: {
+    width: '100%',
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  label: {
+    color: 'white',
+    fontSize: 10,
+    fontWeight: '500',
+    position: 'absolute',
+  },
+  labelRight: {
+    left: 6,
+  },
+  labelLeft: {
+    right: 6,
   },
 });
