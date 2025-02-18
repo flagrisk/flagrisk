@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Facebook, Instagram, Linkedin, Twitter } from 'lucide-react-native';
+import { Facebook, Instagram, Linkedin, Twitter, Pencil, ChevronDown } from 'lucide-react-native';
 import { useColorScheme } from 'nativewind';
 import React, { useEffect, useState } from 'react';
 import { View, Text, TextInput, StyleSheet, Pressable, ScrollView } from 'react-native';
@@ -79,64 +79,108 @@ export default function EditProfileScreen() {
 
   return (
     <ScrollView
-      style={[styles.container, { backgroundColor: theme.background }]}
+      style={[styles.container, { backgroundColor: '#0E0E10' }]}
       contentContainerStyle={styles.content}>
       <View style={styles.avatarContainer}>
-        <Avatar
-          size={120}
-          source={{ uri: user.avatar_url }}
-          fallback={user.email?.[0] || user.phone?.[0] || '?'}
-        />
+        <View style={styles.avatarWrapper}>
+          <Avatar
+            size={120}
+            source={{ uri: user.avatar_url }}
+            fallback={user.email?.[0] || user.phone?.[0] || '?'}
+          />
+          <View style={styles.editIconWrapper}>
+            <View style={styles.editIcon}>
+              <Pencil size={12} color="#0E0E10" />
+            </View>
+          </View>
+        </View>
       </View>
 
       <View style={styles.form}>
-        <View style={styles.inputGroup}>
-          <Text style={[styles.label, { color: theme.text }]}>Full Name</Text>
-          <TextInput
-            style={[styles.input, { color: theme.text, borderColor: theme.border }]}
-            value={fullName}
-            onChangeText={setFullName}
-            placeholder="Enter your full name"
-            placeholderTextColor={theme.text}
-          />
+        <View style={styles.inputWrapper}>
+          <View style={styles.inputContent}>
+            <Text style={styles.label} numberOfLines={1}>
+              FULL NAME
+            </Text>
+            <TextInput
+              style={styles.input}
+              value={fullName}
+              onChangeText={setFullName}
+              placeholder="Enter your full name"
+              placeholderTextColor="#ffffff77"
+            />
+          </View>
+        </View>
+
+        <View style={styles.inputWrapper}>
+          <View style={styles.inputContent}>
+            <Text style={styles.label} numberOfLines={1}>
+              PHONE
+            </Text>
+            <TextInput
+              style={styles.input}
+              value={phone}
+              onChangeText={setPhone}
+              placeholder="Enter your phone number"
+              placeholderTextColor="#ffffff77"
+              keyboardType="phone-pad"
+            />
+          </View>
+        </View>
+
+        <View style={styles.inputWrapper}>
+          <View style={styles.inputContent}>
+            <Text style={styles.label} numberOfLines={1}>
+              EMAIL
+            </Text>
+            <TextInput
+              style={styles.input}
+              value={user?.email || ''}
+              editable={false}
+              placeholder="Enter your email"
+              placeholderTextColor="#ffffff77"
+            />
+          </View>
+        </View>
+
+        <View style={styles.inputWrapper}>
+          <View style={styles.inputContent}>
+            <Text style={styles.label} numberOfLines={1}>
+              COUNTRY
+            </Text>
+            <View style={styles.inputWithIcon}>
+              <TextInput
+                style={styles.input}
+                value={country}
+                onChangeText={setCountry}
+                placeholder="Enter your country"
+                placeholderTextColor="#ffffff77"
+              />
+              <ChevronDown size={16} color="#BAC848" />
+            </View>
+          </View>
+        </View>
+
+        <View style={styles.inputWrapper}>
+          <View style={styles.inputContent}>
+            <Text style={styles.label} numberOfLines={1}>
+              CURRENCY
+            </Text>
+            <View style={styles.inputWithIcon}>
+              <TextInput
+                style={styles.input}
+                value={currency}
+                onChangeText={setCurrency}
+                placeholder="Enter your currency"
+                placeholderTextColor="#ffffff77"
+              />
+              <ChevronDown size={16} color="#BAC848" />
+            </View>
+          </View>
         </View>
 
         <View style={styles.inputGroup}>
-          <Text style={[styles.label, { color: theme.text }]}>Phone</Text>
-          <TextInput
-            style={[styles.input, { color: theme.text, borderColor: theme.border }]}
-            value={phone}
-            onChangeText={setPhone}
-            placeholder="Enter your phone number"
-            placeholderTextColor={theme.text}
-            keyboardType="phone-pad"
-          />
-        </View>
-
-        <View style={styles.inputGroup}>
-          <Text style={[styles.label, { color: theme.text }]}>Country</Text>
-          <TextInput
-            style={[styles.input, { color: theme.text, borderColor: theme.border }]}
-            value={country}
-            onChangeText={setCountry}
-            placeholder="Enter your country"
-            placeholderTextColor={theme.text}
-          />
-        </View>
-
-        <View style={styles.inputGroup}>
-          <Text style={[styles.label, { color: theme.text }]}>Currency</Text>
-          <TextInput
-            style={[styles.input, { color: theme.text, borderColor: theme.border }]}
-            value={currency}
-            onChangeText={setCurrency}
-            placeholder="Enter your currency"
-            placeholderTextColor={theme.text}
-          />
-        </View>
-
-        <View style={styles.inputGroup}>
-          <Text style={[styles.label, { color: theme.text }]}>Social Networks</Text>
+          <Text style={styles.socialsLabel}>Social Networks</Text>
 
           <View style={styles.socialInput}>
             <View style={styles.socialIcon}>
@@ -225,43 +269,65 @@ const styles = StyleSheet.create({
   content: {
     padding: 16,
   },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 32,
-  },
-  backButton: {
-    padding: 8,
-  },
-  backText: {
-    fontSize: 16,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: '600',
-    marginLeft: 16,
-  },
   avatarContainer: {
     alignItems: 'center',
-    marginBottom: 32,
+    marginVertical: 32,
+  },
+  avatarWrapper: {
+    position: 'relative',
+  },
+  editIconWrapper: {
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+  },
+  editIcon: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: '#BAE8E6',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   form: {
-    gap: 20,
+    gap: 16,
   },
-  inputGroup: {
-    gap: 8,
+  inputWrapper: {
+    backgroundColor: '#171A1F',
+    borderRadius: 12,
+    height: 48,
+  },
+  inputContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    height: '100%',
+    gap: 12,
   },
   label: {
-    fontSize: 16,
-    opacity: 0.7,
+    fontSize: 14,
+    color: '#ffffff77',
+    width: 90,
+    textTransform: 'uppercase',
+  },
+  socialsLabel: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#fff',
+    marginBottom: 8,
   },
   input: {
-    height: 48,
-    borderWidth: 1,
-    borderRadius: 12,
-    paddingHorizontal: 16,
+    flex: 1,
+    color: '#fff',
     fontSize: 16,
-    backgroundColor: '#171A1F',
+    height: '100%',
+    minWidth: 100,
+  },
+  inputWithIcon: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   saveButton: {
     backgroundColor: '#BAC848',
@@ -269,7 +335,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 16,
+    marginVertical: 32,
   },
   saveButtonDisabled: {
     opacity: 0.7,
@@ -283,6 +349,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+    backgroundColor: '#171A1F',
+    borderRadius: 12,
+    height: 48,
+    paddingHorizontal: 16,
   },
   socialIcon: {
     width: 24,
@@ -294,5 +364,11 @@ const styles = StyleSheet.create({
   },
   socialTextInput: {
     flex: 1,
+    height: '100%',
+    color: '#fff',
+  },
+  inputGroup: {
+    gap: 16,
+    paddingVertical: 16,
   },
 });
