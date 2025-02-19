@@ -1,29 +1,27 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Switch } from 'components/ui/switch';
-import { useRouter } from 'expo-router';
 import { ExternalLink, Moon, Sun } from 'lucide-react-native';
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, useColorScheme } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
-import { supabaseClient } from '~/lib/utils/supabaseClient';
+import { MuteNotification } from './components/MuteNotification';
+import { useSettingsScreen } from './hooks/useSettingsScreen';
 
 export const SettingsScreen = () => {
-  const colorScheme = useColorScheme();
-  const router = useRouter();
-  const [notificationsMuted, setNotificationsMuted] = React.useState(false);
-  const [darkMode, setDarkMode] = React.useState(colorScheme === 'dark');
-  const [isSupportExpanded, setIsSupportExpanded] = React.useState(false);
-  const [isLanguageExpanded, setIsLanguageExpanded] = React.useState(false);
-  const [selectedLanguage, setSelectedLanguage] = React.useState('EN');
-
-  // Update darkMode when system theme changes
-  React.useEffect(() => {
-    setDarkMode(colorScheme === 'dark');
-  }, [colorScheme]);
-
-  const handleLogout = () => {
-    supabaseClient.auth.signOut();
-  };
+  const {
+    notificationsMuted,
+    setNotificationsMuted,
+    darkMode,
+    setDarkMode,
+    isSupportExpanded,
+    setIsSupportExpanded,
+    isLanguageExpanded,
+    setIsLanguageExpanded,
+    selectedLanguage,
+    setSelectedLanguage,
+    handleLogout,
+    router,
+  } = useSettingsScreen();
 
   return (
     <View style={styles.container}>
