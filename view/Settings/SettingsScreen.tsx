@@ -38,10 +38,7 @@ export const SettingsScreen = () => {
         </TouchableOpacity>
 
         {/* Mute Notifications */}
-        <View style={styles.settingItem}>
-          <Text style={styles.settingText}>Mute Notifications</Text>
-          <Switch value={notificationsMuted} onValueChange={setNotificationsMuted} showLabels />
-        </View>
+        <MuteNotification value={notificationsMuted} onValueChange={setNotificationsMuted} />
 
         {/* Switch Mode */}
         <View style={styles.settingItem}>
