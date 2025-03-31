@@ -101,12 +101,12 @@ export const PhoneBook = () => {
     // Already in phonebook
   };
 
-  const handleAddContact = (name: string, phone: string) => {
+  const handleAddContact = (name: string, phone: string, isInvite?: boolean) => {
     // Handle adding contact
     router.push({
       pathname: '/network/success',
       params: {
-        type: selectedContact?.status === 'invite' ? 'invite' : 'add',
+        type: isInvite ? 'invite' : 'add',
         name: selectedContact?.name || name,
       },
     });

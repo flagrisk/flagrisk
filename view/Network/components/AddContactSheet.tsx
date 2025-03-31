@@ -21,21 +21,227 @@ import {
 interface AddContactSheetProps {
   onAddManually: () => void;
   onPhonebookPress: () => void;
-  onAddContact: (name: string, phone: string) => void;
+  onAddContact: (name: string, phone: string, isInvite?: boolean) => void;
   isInvite?: boolean;
 }
 
 export interface AddContactSheetRef {
   expand: () => void;
   prefillContact: (name: string, phone: string) => void;
+  isEmailInvite: boolean;
 }
 
+// Mock function to check if user exists (replace with actual API call)
+const checkUserExists = (email: string): boolean => {
+  // For demo purposes, return true if email contains "existing"
+  return email.toLowerCase().includes('existing');
+};
+
+type FormMode = 'options' | 'add' | 'invite' | 'email';
+
+const OptionsView = ({
+  onEmailPress,
+  onPhonebookPress,
+  onAddManually,
+}: {
+  onEmailPress: () => void;
+  onPhonebookPress: () => void;
+  onAddManually: () => void;
+}) => (
+  <>
+    <Text style={styles.modalTitle}>Add From</Text>
+    <View style={styles.optionsContainer}>
+      <TouchableOpacity style={styles.optionItem} onPress={onEmailPress}>
+        <Mail size={20} color="#686B72" />
+        <Text style={styles.optionText}>Email</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.optionItem} onPress={onPhonebookPress}>
+        <Phone size={20} color="#686B72" />
+        <Text style={styles.optionText}>Phonebook</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.optionItem} onPress={onAddManually}>
+        <Edit size={20} color="#686B72" />
+        <Text style={styles.optionText}>Add Manually</Text>
+      </TouchableOpacity>
+    </View>
+  </>
+);
+
+const InviteForm = ({
+  name,
+  setName,
+  phone,
+  onAddContact,
+  isEmailInvite = false,
+}: {
+  name: string;
+  setName: (name: string) => void;
+  phone: string;
+  onAddContact: () => void;
+  isEmailInvite?: boolean;
+}) => (
+  <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+    <View>
+      <Text style={styles.modalTitle}>Send Invite</Text>
+      <View style={styles.formContainer}>
+        <View style={styles.inputContainer}>
+          <User size={20} color="#686B72" />
+          <TextInput
+            style={styles.input}
+            placeholder="Name"
+            placeholderTextColor="#686B72"
+            value={name}
+            onChangeText={setName}
+            returnKeyType="next"
+          />
+        </View>
+
+        <View style={styles.inputContainer}>
+          {isEmailInvite ? <Mail size={20} color="#686B72" /> : <Phone size={20} color="#686B72" />}
+          <TextInput
+            style={[styles.input, styles.disabledInput]}
+            placeholder={isEmailInvite ? 'Email' : 'Phone'}
+            placeholderTextColor="#686B72"
+            value={phone}
+            onChangeText={() => {}}
+            keyboardType={isEmailInvite ? 'email-address' : 'phone-pad'}
+            autoCapitalize={isEmailInvite ? 'none' : undefined}
+            returnKeyType="done"
+            onSubmitEditing={Keyboard.dismiss}
+            editable={false}
+          />
+        </View>
+
+        <TouchableOpacity
+          style={[styles.addContactButton, (!name || !phone) && styles.addContactButtonDisabled]}
+          onPress={onAddContact}
+          disabled={!name || !phone}>
+          <Text style={styles.addContactButtonText}>Send Invite</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  </TouchableWithoutFeedback>
+);
+
+const EmailForm = ({
+  name,
+  setName,
+  email,
+  setEmail,
+  onAddContact,
+}: {
+  name: string;
+  setName: (name: string) => void;
+  email: string;
+  setEmail: (email: string) => void;
+  onAddContact: () => void;
+}) => (
+  <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+    <View>
+      <Text style={styles.modalTitle}>Add Contact</Text>
+      <View style={styles.formContainer}>
+        <View style={styles.inputContainer}>
+          <User size={20} color="#686B72" />
+          <TextInput
+            style={styles.input}
+            placeholder="Name"
+            placeholderTextColor="#686B72"
+            value={name}
+            onChangeText={setName}
+            returnKeyType="next"
+          />
+        </View>
+
+        <View style={styles.inputContainer}>
+          <Mail size={20} color="#686B72" />
+          <TextInput
+            style={styles.input}
+            placeholder="Email"
+            placeholderTextColor="#686B72"
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            returnKeyType="done"
+            onSubmitEditing={Keyboard.dismiss}
+          />
+        </View>
+
+        <TouchableOpacity
+          style={[styles.addContactButton, (!name || !email) && styles.addContactButtonDisabled]}
+          onPress={onAddContact}
+          disabled={!name || !email}>
+          <Text style={styles.addContactButtonText}>Add to Network</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  </TouchableWithoutFeedback>
+);
+
+const AddForm = ({
+  name,
+  setName,
+  phone,
+  setPhone,
+  onAddContact,
+}: {
+  name: string;
+  setName: (name: string) => void;
+  phone: string;
+  setPhone: (phone: string) => void;
+  onAddContact: () => void;
+}) => (
+  <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+    <View>
+      <Text style={styles.modalTitle}>Add Contact</Text>
+      <View style={styles.formContainer}>
+        <View style={styles.inputContainer}>
+          <User size={20} color="#686B72" />
+          <TextInput
+            style={styles.input}
+            placeholder="Name"
+            placeholderTextColor="#686B72"
+            value={name}
+            onChangeText={setName}
+            returnKeyType="next"
+          />
+        </View>
+
+        <View style={styles.inputContainer}>
+          <Phone size={20} color="#686B72" />
+          <TextInput
+            style={styles.input}
+            placeholder="Phone"
+            placeholderTextColor="#686B72"
+            value={phone}
+            onChangeText={setPhone}
+            keyboardType="phone-pad"
+            returnKeyType="done"
+            onSubmitEditing={Keyboard.dismiss}
+          />
+        </View>
+
+        <TouchableOpacity
+          style={[styles.addContactButton, (!name || !phone) && styles.addContactButtonDisabled]}
+          onPress={onAddContact}
+          disabled={!name || !phone}>
+          <Text style={styles.addContactButtonText}>Add to Network</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  </TouchableWithoutFeedback>
+);
+
 export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetProps>(
-  ({ onAddManually, onPhonebookPress, onAddContact, isInvite = false }, ref) => {
+  ({ onAddManually, onPhonebookPress, onAddContact, isInvite: initialIsInvite = false }, ref) => {
     const bottomSheetRef = useRef<BottomSheet>(null);
-    const [showAddForm, setShowAddForm] = useState(false);
+    const [formMode, setFormMode] = useState<FormMode>(initialIsInvite ? 'invite' : 'options');
     const [name, setName] = useState('');
     const [phone, setPhone] = useState('');
+    const [email, setEmail] = useState('');
+    const [isEmailInvite, setIsEmailInvite] = useState(false);
     const snapPoints = useMemo(() => ['45%'], []);
 
     useImperativeHandle(ref, () => ({
@@ -45,31 +251,103 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
       prefillContact: (contactName: string, contactPhone: string) => {
         setName(contactName);
         setPhone(contactPhone);
-        setShowAddForm(true);
+        setFormMode('add');
         bottomSheetRef.current?.expand();
       },
+      isEmailInvite,
     }));
 
     const handleSheetChanges = useCallback((index: number) => {
       if (index === -1) {
-        setShowAddForm(false);
+        setFormMode('options');
         setName('');
         setPhone('');
+        setEmail('');
         Keyboard.dismiss();
       }
     }, []);
 
     const handleAddManually = useCallback(() => {
-      setShowAddForm(true);
+      setFormMode('add');
+    }, []);
+
+    const handleEmailPress = useCallback(() => {
+      setFormMode('email');
     }, []);
 
     const handleAddContact = useCallback(() => {
-      if (name && phone) {
-        Keyboard.dismiss();
-        bottomSheetRef.current?.close();
-        onAddContact(name, phone);
+      if (formMode === 'email') {
+        if (name && email) {
+          const userExists = checkUserExists(email);
+          if (userExists) {
+            onAddContact(name, email);
+            Keyboard.dismiss();
+            bottomSheetRef.current?.close();
+          } else {
+            setPhone(email);
+            setIsEmailInvite(true);
+            setFormMode('invite');
+          }
+        }
+      } else if (formMode === 'invite') {
+        if (name && phone) {
+          onAddContact(name, phone, true);
+          Keyboard.dismiss();
+          bottomSheetRef.current?.close();
+        }
+      } else {
+        if (name && phone) {
+          onAddContact(name, phone);
+          Keyboard.dismiss();
+          bottomSheetRef.current?.close();
+        }
       }
-    }, [name, phone, onAddContact]);
+    }, [name, phone, email, onAddContact, formMode, isEmailInvite]);
+
+    const renderContent = () => {
+      switch (formMode) {
+        case 'options':
+          return (
+            <OptionsView
+              onEmailPress={handleEmailPress}
+              onPhonebookPress={onPhonebookPress}
+              onAddManually={handleAddManually}
+            />
+          );
+        case 'invite':
+          return (
+            <InviteForm
+              name={name}
+              setName={setName}
+              phone={phone}
+              onAddContact={handleAddContact}
+              isEmailInvite={isEmailInvite}
+            />
+          );
+        case 'email':
+          return (
+            <EmailForm
+              name={name}
+              setName={setName}
+              email={email}
+              setEmail={setEmail}
+              onAddContact={handleAddContact}
+            />
+          );
+        case 'add':
+          return (
+            <AddForm
+              name={name}
+              setName={setName}
+              phone={phone}
+              setPhone={setPhone}
+              onAddContact={handleAddContact}
+            />
+          );
+        default:
+          return null;
+      }
+    };
 
     return (
       <BottomSheet
@@ -80,116 +358,7 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
         enablePanDownToClose
         backgroundStyle={styles.modalContent}
         handleIndicatorStyle={styles.modalIndicator}>
-        <BottomSheetView style={styles.bottomSheetContent}>
-          {!showAddForm ? (
-            <>
-              <Text style={styles.modalTitle}>Add From</Text>
-              <View style={styles.optionsContainer}>
-                <TouchableOpacity style={styles.optionItem}>
-                  <Mail size={20} color="#686B72" />
-                  <Text style={styles.optionText}>Email</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity style={styles.optionItem} onPress={onPhonebookPress}>
-                  <Phone size={20} color="#686B72" />
-                  <Text style={styles.optionText}>Phonebook</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity style={styles.optionItem} onPress={handleAddManually}>
-                  <Edit size={20} color="#686B72" />
-                  <Text style={styles.optionText}>Add Manually</Text>
-                </TouchableOpacity>
-              </View>
-            </>
-          ) : isInvite ? (
-            <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-              <View>
-                <Text style={styles.modalTitle}>Send Invite</Text>
-                <View style={styles.formContainer}>
-                  <View style={styles.inputContainer}>
-                    <User size={20} color="#686B72" />
-                    <TextInput
-                      style={styles.input}
-                      placeholder="Name"
-                      placeholderTextColor="#686B72"
-                      value={name}
-                      onChangeText={setName}
-                      returnKeyType="next"
-                    />
-                  </View>
-
-                  <View style={styles.inputContainer}>
-                    <Phone size={20} color="#686B72" />
-                    <TextInput
-                      style={[styles.input, styles.disabledInput]}
-                      placeholder="Phone"
-                      placeholderTextColor="#686B72"
-                      value={phone}
-                      onChangeText={setPhone}
-                      keyboardType="phone-pad"
-                      returnKeyType="done"
-                      onSubmitEditing={Keyboard.dismiss}
-                      editable={false}
-                    />
-                  </View>
-
-                  <TouchableOpacity
-                    style={[
-                      styles.addContactButton,
-                      (!name || !phone) && styles.addContactButtonDisabled,
-                    ]}
-                    onPress={handleAddContact}
-                    disabled={!name || !phone}>
-                    <Text style={styles.addContactButtonText}>Send Invite</Text>
-                  </TouchableOpacity>
-                </View>
-              </View>
-            </TouchableWithoutFeedback>
-          ) : (
-            <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-              <View>
-                <Text style={styles.modalTitle}>Add Contact</Text>
-                <View style={styles.formContainer}>
-                  <View style={styles.inputContainer}>
-                    <User size={20} color="#686B72" />
-                    <TextInput
-                      style={styles.input}
-                      placeholder="Name"
-                      placeholderTextColor="#686B72"
-                      value={name}
-                      onChangeText={setName}
-                      returnKeyType="next"
-                    />
-                  </View>
-
-                  <View style={styles.inputContainer}>
-                    <Phone size={20} color="#686B72" />
-                    <TextInput
-                      style={styles.input}
-                      placeholder="Phone"
-                      placeholderTextColor="#686B72"
-                      value={phone}
-                      onChangeText={setPhone}
-                      keyboardType="phone-pad"
-                      returnKeyType="done"
-                      onSubmitEditing={Keyboard.dismiss}
-                    />
-                  </View>
-
-                  <TouchableOpacity
-                    style={[
-                      styles.addContactButton,
-                      (!name || !phone) && styles.addContactButtonDisabled,
-                    ]}
-                    onPress={handleAddContact}
-                    disabled={!name || !phone}>
-                    <Text style={styles.addContactButtonText}>Add to Network</Text>
-                  </TouchableOpacity>
-                </View>
-              </View>
-            </TouchableWithoutFeedback>
-          )}
-        </BottomSheetView>
+        <BottomSheetView style={styles.bottomSheetContent}>{renderContent()}</BottomSheetView>
       </BottomSheet>
     );
   }
