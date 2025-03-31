@@ -185,6 +185,9 @@ dependencies:
   react-native-svg:
     specifier: 15.8.0
     version: 15.8.0(react-native@0.76.6)(react@18.3.1)
+  react-native-svg-uri:
+    specifier: ^1.2.3
+    version: 1.2.3(react-native-svg@15.8.0)
   react-native-swiper-flatlist:
     specifier: ^3.2.5
     version: 3.2.5(react-native@0.76.6)
@@ -9960,6 +9963,15 @@ packages:
       warn-once: 0.1.1
     dev: false
 
+  /react-native-svg-uri@1.2.3(react-native-svg@15.8.0):
+    resolution: {integrity: sha512-yECSYs6KgX8XZj0IV3Z2fTOkldmtnG1dEDNoRXvJjPnQPTEzQ2VS1NXIgxukuGSN2jourVOvKLhhRo75QmRTaw==}
+    peerDependencies:
+      react-native-svg: ^5.3.0
+    dependencies:
+      react-native-svg: 15.8.0(react-native@0.76.6)(react@18.3.1)
+      xmldom: 0.1.31
+    dev: false
+
   /react-native-svg@15.8.0(react-native@0.76.6)(react@18.3.1):
     resolution: {integrity: sha512-KHJzKpgOjwj1qeZzsBjxNdoIgv2zNCO9fVcoq2TEhTRsVV5DGTZ9JzUZwybd7q4giT/H3RdtqC3u44dWdO0Ffw==}
     peerDependencies:
@@ -11644,6 +11656,12 @@ packages:
   /xmlbuilder@15.1.1:
     resolution: {integrity: sha512-yMqGBqtXyeN1e3TGYvgNgDVZ3j84W4cwkOXQswghol6APgZWaff9lnbvN7MHYJOiXsvGPXtjTYJEiC9J2wv9Eg==}
     engines: {node: '>=8.0'}
+    dev: false
+
+  /xmldom@0.1.31:
+    resolution: {integrity: sha512-yS2uJflVQs6n+CyjHoaBmVSqIDevTAWrzMmjG1Gc7h1qQ7uVozNhEPJAwZXWyGQ/Gafo3fCwrcaokezLPupVyQ==}
+    engines: {node: '>=0.1'}
+    deprecated: Deprecated due to CVE-2021-21366 resolved in 0.5.0
     dev: false
 
   /xtend@4.0.2:

@@ -4,6 +4,8 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { DashboardOptions } from '~/view/Dashboard/DashboardOptions/DashboardOptions';
+
 export default function DashboardScreen() {
   const router = useRouter();
 
@@ -47,6 +49,7 @@ export default function DashboardScreen() {
           </TouchableOpacity>
         </View>
       </View>
+      <DashboardOptions />
     </View>
   );
 }

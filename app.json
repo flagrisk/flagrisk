@@ -42,7 +42,8 @@
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
-      "userInterfaceStyle": "automatic"
+      "userInterfaceStyle": "automatic",
+      "bundleIdentifier": "com.flagrisk.app"
     },
     "android": {
       "userInterfaceStyle": "automatic",
