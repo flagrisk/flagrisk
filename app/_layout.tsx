@@ -152,6 +152,12 @@ export default function RootLayout() {
             },
           }}
         />
+        <Stack.Screen
+          name="network"
+          options={{
+            headerShown: false,
+          }}
+        />
       </Stack>
 
       <Toast />

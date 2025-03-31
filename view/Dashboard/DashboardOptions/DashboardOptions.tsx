@@ -1,4 +1,5 @@
 import { useNavigation } from '@react-navigation/native';
+import { useRouter } from 'expo-router';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import SvgUri from 'react-native-svg-uri';
 
@@ -9,7 +10,7 @@ const trackerStyle = {
 };
 
 export const DashboardOptions = () => {
-  const navigation = useNavigation();
+  const router = useRouter();
 
   return (
     <View style={styles.container}>
@@ -18,13 +19,13 @@ export const DashboardOptions = () => {
         <View style={styles.column}>
           <TouchableOpacity
             style={[styles.card, styles.trackerCard]}
-            onPress={() => navigation.navigate('Tracker' as never)}>
+            onPress={() => router.navigate('Tracker' as never)}>
             <SvgUri source={require('assets/tracker.svg')} {...trackerStyle} />
             <Text style={styles.cardText}>Tracker</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.card, styles.inboxCard]}
-            onPress={() => navigation.navigate('Inbox' as never)}>
+            onPress={() => router.navigate('Inbox' as never)}>
             <SvgUri source={require('assets/inbox.svg')} {...trackerStyle} />
             <Text style={styles.cardText}>Inbox</Text>
           </TouchableOpacity>
@@ -34,19 +35,19 @@ export const DashboardOptions = () => {
         <View style={styles.column}>
           <TouchableOpacity
             style={[styles.card, styles.alarmCard]}
-            onPress={() => navigation.navigate('Alarm' as never)}>
+            onPress={() => router.navigate('Alarm' as never)}>
             <SvgUri source={require('assets/alarm.svg')} {...trackerStyle} />
             <Text style={styles.cardText}>Alarm</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.card, styles.networkCard]}
-            onPress={() => navigation.navigate('Network' as never)}>
+            onPress={() => router.navigate('/network' as never)}>
             <SvgUri source={require('assets/network.svg')} {...trackerStyle} />
             <Text style={styles.cardText}>Network</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.card, styles.subscriptionCard]}
-            onPress={() => navigation.navigate('Subscription' as never)}>
+            onPress={() => router.navigate('Subscription' as never)}>
             <SvgUri source={require('assets/subscription.svg')} {...trackerStyle} />
             <Text style={styles.cardText}>Subscription</Text>
           </TouchableOpacity>
