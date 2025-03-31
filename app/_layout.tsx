@@ -158,6 +158,12 @@ export default function RootLayout() {
             headerShown: false,
           }}
         />
+        <Stack.Screen
+          name="network/success"
+          options={{
+            headerShown: false,
+          }}
+        />
       </Stack>
 
       <Toast />

@@ -1,15 +1,27 @@
 import Ionicons from '@expo/vector-icons/build/Ionicons';
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 import { useRouter } from 'expo-router';
-import { ArrowLeft, Settings, Plus, Mail, Phone, Edit } from 'lucide-react-native';
-import React, { useCallback, useMemo, useRef } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-native';
+import { ArrowLeft, Settings, Plus, Mail, Phone, Edit, User } from 'lucide-react-native';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  SafeAreaView,
+  TextInput,
+  TouchableWithoutFeedback,
+  Keyboard,
+} from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import SvgUri from 'react-native-svg-uri';
 
 export const Network = () => {
   const router = useRouter();
   const bottomSheetRef = useRef<BottomSheet>(null);
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
   const snapPoints = useMemo(() => ['45%'], []);
 
   const handleOpenPress = useCallback(() => {
@@ -17,8 +29,25 @@ export const Network = () => {
   }, []);
 
   const handleSheetChanges = useCallback((index: number) => {
-    console.log('handleSheetChanges', index);
+    if (index === -1) {
+      setShowAddForm(false);
+      setName('');
+      setPhone('');
+      Keyboard.dismiss();
+    }
   }, []);
+
+  const handleAddManually = useCallback(() => {
+    setShowAddForm(true);
+  }, []);
+
+  const handleAddContact = useCallback(() => {
+    if (name && phone) {
+      Keyboard.dismiss();
+      bottomSheetRef.current?.close();
+      router.push('/network/success');
+    }
+  }, [name, phone, router]);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -61,24 +90,70 @@ export const Network = () => {
           backgroundStyle={styles.modalContent}
           handleIndicatorStyle={styles.modalIndicator}>
           <BottomSheetView style={styles.bottomSheetContent}>
-            <Text style={styles.modalTitle}>Add From</Text>
+            {!showAddForm ? (
+              <>
+                <Text style={styles.modalTitle}>Add From</Text>
+                <View style={styles.optionsContainer}>
+                  <TouchableOpacity style={styles.optionItem}>
+                    <Mail size={20} color="#686B72" />
+                    <Text style={styles.optionText}>Email</Text>
+                  </TouchableOpacity>
 
-            <View style={styles.optionsContainer}>
-              <TouchableOpacity style={styles.optionItem}>
-                <Mail size={20} color="#686B72" />
-                <Text style={styles.optionText}>Email</Text>
-              </TouchableOpacity>
+                  <TouchableOpacity style={styles.optionItem}>
+                    <Phone size={20} color="#686B72" />
+                    <Text style={styles.optionText}>Phonebook</Text>
+                  </TouchableOpacity>
 
-              <TouchableOpacity style={styles.optionItem}>
-                <Phone size={20} color="#686B72" />
-                <Text style={styles.optionText}>Phonebook</Text>
-              </TouchableOpacity>
+                  <TouchableOpacity style={styles.optionItem} onPress={handleAddManually}>
+                    <Edit size={20} color="#686B72" />
+                    <Text style={styles.optionText}>Add Manually</Text>
+                  </TouchableOpacity>
+                </View>
+              </>
+            ) : (
+              <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+                <View>
+                  <Text style={styles.modalTitle}>Add Contact</Text>
+                  <View style={styles.formContainer}>
+                    <View style={styles.inputContainer}>
+                      <User size={20} color="#686B72" />
+                      <TextInput
+                        style={styles.input}
+                        placeholder="Name"
+                        placeholderTextColor="#686B72"
+                        value={name}
+                        onChangeText={setName}
+                        returnKeyType="next"
+                      />
+                    </View>
 
-              <TouchableOpacity style={styles.optionItem}>
-                <Edit size={20} color="#686B72" />
-                <Text style={styles.optionText}>Add Manually</Text>
-              </TouchableOpacity>
-            </View>
+                    <View style={styles.inputContainer}>
+                      <Phone size={20} color="#686B72" />
+                      <TextInput
+                        style={styles.input}
+                        placeholder="Phone"
+                        placeholderTextColor="#686B72"
+                        value={phone}
+                        onChangeText={setPhone}
+                        keyboardType="phone-pad"
+                        returnKeyType="done"
+                        onSubmitEditing={Keyboard.dismiss}
+                      />
+                    </View>
+
+                    <TouchableOpacity
+                      style={[
+                        styles.addContactButton,
+                        (!name || !phone) && styles.addContactButtonDisabled,
+                      ]}
+                      onPress={handleAddContact}
+                      disabled={!name || !phone}>
+                      <Text style={styles.addContactButtonText}>Add to Network</Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              </TouchableWithoutFeedback>
+            )}
           </BottomSheetView>
         </BottomSheet>
       </SafeAreaView>
@@ -236,5 +311,39 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '500',
     marginLeft: 8,
+  },
+  formContainer: {
+    gap: 24,
+  },
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingHorizontal: 20,
+    height: 48,
+    backgroundColor: '#171819',
+    borderRadius: 8,
+  },
+  input: {
+    flex: 1,
+    color: '#686B72',
+    fontSize: 16,
+    fontWeight: '500',
+  },
+  addContactButton: {
+    height: 56,
+    backgroundColor: '#BAC84C',
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 24,
+  },
+  addContactButtonDisabled: {
+    opacity: 0.5,
+  },
+  addContactButtonText: {
+    color: '#0E0E10',
+    fontSize: 16,
+    fontWeight: '500',
   },
 });
