@@ -1,10 +1,10 @@
-import { User, UserResponse } from '@supabase/supabase-js';
+import { UserResponse } from '@supabase/supabase-js';
 import { router, usePathname } from 'expo-router';
 import { useEffect, useState } from 'react';
 
 import { supabaseClient } from '../../lib/utils/supabaseClient';
 
-const nonProtectedRoutes = ['/signin', '/signup', '/signup-success', '/welcome'];
+const nonProtectedRoutes = ['/signin', '/signup', '/signup-success', '/welcome', '/'];
 
 export function useUser() {
   const [user, setUser] = useState<UserResponse['data']['user'] | null>(null);
