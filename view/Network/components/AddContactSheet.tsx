@@ -115,14 +115,13 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
                       value={name}
                       onChangeText={setName}
                       returnKeyType="next"
-                      editable={false}
                     />
                   </View>
 
                   <View style={styles.inputContainer}>
                     <Phone size={20} color="#686B72" />
                     <TextInput
-                      style={styles.input}
+                      style={[styles.input, styles.disabledInput]}
                       placeholder="Phone"
                       placeholderTextColor="#686B72"
                       value={phone}
@@ -267,5 +266,8 @@ const styles = StyleSheet.create({
     color: '#0E0E10',
     fontSize: 16,
     fontWeight: '500',
+  },
+  disabledInput: {
+    opacity: 0.5,
   },
 });
