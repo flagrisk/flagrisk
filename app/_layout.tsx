@@ -164,8 +164,13 @@ export default function RootLayout() {
             headerShown: false,
           }}
         />
+        <Stack.Screen
+          name="network/phonebook"
+          options={{
+            headerShown: false,
+          }}
+        />
       </Stack>
-
       <Toast />
       <PortalHost />
     </>
