@@ -22,7 +22,13 @@ export const Network = () => {
 
   const handleAddContact = (name: string, phone: string) => {
     // Handle adding contact
-    router.push('/network/success');
+    router.push({
+      pathname: '/network/success',
+      params: {
+        type: 'add',
+        name,
+      },
+    });
   };
 
   return (

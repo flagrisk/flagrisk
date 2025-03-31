@@ -1,10 +1,18 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Check } from 'lucide-react-native';
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-native';
 
 export const Success = () => {
   const router = useRouter();
+  const { type, name } = useLocalSearchParams<{ type: 'add' | 'invite'; name: string }>();
+
+  const getMessage = () => {
+    if (type === 'invite') {
+      return `You have successfully sent an invite to ${name}`;
+    }
+    return 'You have successfully added contact to your network';
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -13,7 +21,7 @@ export const Success = () => {
           <Check size={96} color="#BAC84C" />
         </View>
 
-        <Text style={styles.message}>You have successfully added contact to your network</Text>
+        <Text style={styles.message}>{getMessage()}</Text>
 
         <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
           <Text style={styles.backButtonText}>Back to Networks</Text>

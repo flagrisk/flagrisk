@@ -22,6 +22,7 @@ interface AddContactSheetProps {
   onAddManually: () => void;
   onPhonebookPress: () => void;
   onAddContact: (name: string, phone: string) => void;
+  isInvite?: boolean;
 }
 
 export interface AddContactSheetRef {
@@ -30,7 +31,7 @@ export interface AddContactSheetRef {
 }
 
 export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetProps>(
-  ({ onAddManually, onPhonebookPress, onAddContact }, ref) => {
+  ({ onAddManually, onPhonebookPress, onAddContact, isInvite = false }, ref) => {
     const bottomSheetRef = useRef<BottomSheet>(null);
     const [showAddForm, setShowAddForm] = useState(false);
     const [name, setName] = useState('');
@@ -100,6 +101,51 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
                 </TouchableOpacity>
               </View>
             </>
+          ) : isInvite ? (
+            <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+              <View>
+                <Text style={styles.modalTitle}>Send Invite</Text>
+                <View style={styles.formContainer}>
+                  <View style={styles.inputContainer}>
+                    <User size={20} color="#686B72" />
+                    <TextInput
+                      style={styles.input}
+                      placeholder="Name"
+                      placeholderTextColor="#686B72"
+                      value={name}
+                      onChangeText={setName}
+                      returnKeyType="next"
+                      editable={false}
+                    />
+                  </View>
+
+                  <View style={styles.inputContainer}>
+                    <Phone size={20} color="#686B72" />
+                    <TextInput
+                      style={styles.input}
+                      placeholder="Phone"
+                      placeholderTextColor="#686B72"
+                      value={phone}
+                      onChangeText={setPhone}
+                      keyboardType="phone-pad"
+                      returnKeyType="done"
+                      onSubmitEditing={Keyboard.dismiss}
+                      editable={false}
+                    />
+                  </View>
+
+                  <TouchableOpacity
+                    style={[
+                      styles.addContactButton,
+                      (!name || !phone) && styles.addContactButtonDisabled,
+                    ]}
+                    onPress={handleAddContact}
+                    disabled={!name || !phone}>
+                    <Text style={styles.addContactButtonText}>Send Invite</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </TouchableWithoutFeedback>
           ) : (
             <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
               <View>

@@ -16,60 +16,70 @@ const SAMPLE_CONTACTS: Contact[] = [
     name: 'Ali Adai',
     phone: '123-456-7890',
     avatar: 'https://example.com/avatar1.jpg',
+    status: 'member',
   },
   {
     id: '102',
     name: 'Ada Brian',
     phone: '234-567-8901',
     avatar: 'https://example.com/avatar2.jpg',
+    status: 'member',
   },
   {
     id: '103',
     name: 'Arabb Odoi',
     phone: '345-678-9012',
     avatar: 'https://example.com/avatar3.jpg',
+    status: 'member',
   },
   {
     id: '104',
     name: 'Adiza Bramble',
     phone: '456-789-0123',
     avatar: 'https://example.com/avatar4.jpg',
+    status: 'invite',
   },
   {
     id: '105',
     name: 'Ameh Akua',
     phone: '567-890-1234',
     avatar: 'https://example.com/avatar5.jpg',
+    status: 'invite',
   },
   {
     id: '106',
     name: 'Bola Ahmed',
     phone: '678-901-2345',
     avatar: 'https://example.com/avatar6.jpg',
+    status: 'member',
   },
   {
     id: '107',
     name: 'Chika Nwosu',
     phone: '789-012-3456',
     avatar: 'https://example.com/avatar7.jpg',
+    status: 'member',
   },
   {
     id: '108',
     name: 'Dami Olaniyi',
     phone: '890-123-4567',
     avatar: 'https://example.com/avatar8.jpg',
+    status: 'member',
   },
   {
     id: '109',
     name: 'Efe Okwu',
     phone: '901-234-5678',
     avatar: 'https://example.com/avatar9.jpg',
+    status: 'member',
   },
   {
     id: '110',
     name: 'Fola Adebayo',
     phone: '012-345-6789',
     avatar: 'https://example.com/avatar10.jpg',
+    status: 'member',
   },
 ];
 
@@ -77,6 +87,7 @@ export const PhoneBook = () => {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const addContactSheetRef = useRef<AddContactSheetRef>(null);
+  const [selectedContact, setSelectedContact] = useState<Contact | null>(null);
 
   const filteredContacts = SAMPLE_CONTACTS.filter((contact) =>
     contact.name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -92,12 +103,23 @@ export const PhoneBook = () => {
 
   const handleAddContact = (name: string, phone: string) => {
     // Handle adding contact
-    router.push('/network/success');
+    router.push({
+      pathname: '/network/success',
+      params: {
+        type: selectedContact?.status === 'invite' ? 'invite' : 'add',
+        name: selectedContact?.name || name,
+      },
+    });
   };
 
   const handleContactSelect = (contact: Contact) => {
-    if (contact.phone) {
-      addContactSheetRef.current?.prefillContact(contact.name, contact.phone);
+    setSelectedContact(contact);
+    if (contact.status === 'invite') {
+      // Show invite sheet
+      addContactSheetRef.current?.prefillContact(contact.name, contact.phone || '');
+    } else {
+      // Show regular add contact sheet
+      addContactSheetRef.current?.prefillContact(contact.name, contact.phone || '');
     }
   };
 
@@ -124,6 +146,7 @@ export const PhoneBook = () => {
           onAddManually={handleAddManually}
           onPhonebookPress={handlePhonebookPress}
           onAddContact={handleAddContact}
+          isInvite={selectedContact?.status === 'invite'}
         />
       </SafeAreaView>
     </GestureHandlerRootView>
