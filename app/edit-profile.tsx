@@ -71,7 +71,7 @@ export default function EditProfileScreen() {
   const handleSave = async () => {
     try {
       setLoading(true);
-      console.log('country', country);
+
       const { error } = await supabaseClient.auth.updateUser({
         data: {
           fullName,

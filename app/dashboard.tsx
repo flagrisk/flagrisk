@@ -4,10 +4,12 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { useUser } from '~/lib/hooks/useUser';
 import { DashboardOptions } from '~/view/Dashboard/DashboardOptions/DashboardOptions';
 
 export default function DashboardScreen() {
   const router = useRouter();
+  const { user } = useUser();
 
   return (
     <View style={styles.container}>
@@ -27,7 +29,7 @@ export default function DashboardScreen() {
 
           <View style={styles.userInfo}>
             <Text style={styles.welcomeText}>Welcome back!</Text>
-            <Text style={styles.nameText}>John Doe</Text>
+            <Text style={styles.nameText}>{user?.user_metadata.fullName ?? ''}</Text>
             <View style={styles.planInfo}>
               <Text style={styles.planText}>Free Plan</Text>
             </View>
