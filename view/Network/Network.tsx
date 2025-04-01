@@ -83,7 +83,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 20,
     height: 59,
-    marginTop: 44,
   },
   title: {
     color: '#FFF',
