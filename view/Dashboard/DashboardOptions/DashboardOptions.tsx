@@ -35,7 +35,7 @@ export const DashboardOptions = () => {
         <View style={styles.column}>
           <TouchableOpacity
             style={[styles.card, styles.alarmCard]}
-            onPress={() => router.navigate('Alarm' as never)}>
+            onPress={() => router.navigate('/alert-profiling' as never)}>
             <SvgUri source={require('assets/alarm.svg')} {...trackerStyle} />
             <Text style={styles.cardText}>Alarm</Text>
           </TouchableOpacity>
@@ -102,6 +102,10 @@ const styles = StyleSheet.create({
   },
   subscriptionCard: {
     backgroundColor: '#7B68EE',
+    flex: 1,
+  },
+  alertProfilingCard: {
+    backgroundColor: '#FF6B6B',
     flex: 1,
   },
 });
