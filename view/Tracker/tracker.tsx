@@ -3,18 +3,10 @@ import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
 import React, { useState, useRef, useMemo } from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  StyleSheet,
-  Dimensions,
-  Platform,
-  Button,
-} from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Platform } from 'react-native';
 import MapView, { Marker, Polyline, Camera } from 'react-native-maps';
 
+import { RiskUpdateSheet } from './RiskUpdateSheet';
 import { getDistance } from './utils/getDistance';
 
 export const Tracker = () => {
@@ -42,6 +34,7 @@ export const Tracker = () => {
     longitude: number;
   } | null>(null);
   const [addresses] = useState(['144 Brought Ave, Broomfield', '800 E 180H St, The Brone']);
+  const updateSheetRef = useRef<BottomSheet>(null);
 
   // Get user location on mount
   React.useEffect(() => {
@@ -147,6 +140,22 @@ export const Tracker = () => {
     });
   };
 
+  const handleUpdate = () => {
+    // Close the current sheet and open the update sheet
+    bottomSheetRef.current?.close();
+    updateSheetRef.current?.expand();
+  };
+
+  const handleUpdateConfirm = () => {
+    updateSheetRef.current?.close();
+    // Add your update logic here
+  };
+
+  const handleUpdateCancel = () => {
+    updateSheetRef.current?.close();
+    bottomSheetRef.current?.expand();
+  };
+
   return (
     <View style={styles.wrapper}>
       {/* Header and Search Bar Container */}
@@ -245,7 +254,7 @@ export const Tracker = () => {
                   </View>
                 ))}
                 {addresses.length > 1 && <View style={styles.markerLine} />}
-                <TouchableOpacity style={styles.updateButton}>
+                <TouchableOpacity style={styles.updateButton} onPress={handleUpdate}>
                   <Text style={styles.updateText}>Update</Text>
                 </TouchableOpacity>
               </View>
@@ -270,6 +279,13 @@ export const Tracker = () => {
           )}
         </BottomSheetView>
       </BottomSheet>
+
+      <RiskUpdateSheet
+        bottomSheetRef={updateSheetRef}
+        onClose={() => updateSheetRef.current?.close()}
+        onUpdate={handleUpdateConfirm}
+        onCancel={handleUpdateCancel}
+      />
     </View>
   );
 };
