@@ -5,13 +5,26 @@ import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, ScrollView } fr
 
 import { NotificationDetailsSheet, NotificationDetailsSheetRef } from './NotificationDetailsSheet';
 
-const notifications = [
+type NotificationType = 'RISK_FLAG' | 'NETWORK_INVITATION';
+
+interface Notification {
+  id: number;
+  name: string;
+  message: string;
+  time: string;
+  color: string;
+  type: NotificationType;
+  networkName?: string;
+}
+
+const notifications: Notification[] = [
   {
     id: 1,
     name: 'Mary Joe',
     message: 'flagged a Risk situation',
     time: '5min',
     color: '#FF54C1',
+    type: 'RISK_FLAG',
   },
   {
     id: 2,
@@ -19,6 +32,8 @@ const notifications = [
     message: 'Invitation from',
     time: '5min',
     color: '#54FF8D',
+    type: 'NETWORK_INVITATION',
+    networkName: "Christoph John's Network",
   },
   {
     id: 3,
@@ -26,19 +41,28 @@ const notifications = [
     message: 'flagged a Risk situation',
     time: '5min',
     color: '#FF5454',
+    type: 'RISK_FLAG',
   },
 ];
 
 export const Notifications = () => {
   const router = useRouter();
   const detailsSheetRef = useRef<NotificationDetailsSheetRef>(null);
-  const [selectedNotification, setSelectedNotification] = React.useState<
-    (typeof notifications)[0] | null
-  >(null);
+  const [selectedNotification, setSelectedNotification] = React.useState<Notification | null>(null);
 
-  const handleNotificationPress = (notification: (typeof notifications)[0]) => {
+  const handleNotificationPress = (notification: Notification) => {
     setSelectedNotification(notification);
     detailsSheetRef.current?.expand();
+  };
+
+  const handleAcceptInvitation = () => {
+    // TODO: Implement network invitation acceptance
+    console.log('Accepting invitation from:', selectedNotification?.name);
+  };
+
+  const handleRejectInvitation = () => {
+    // TODO: Implement network invitation rejection
+    console.log('Rejecting invitation from:', selectedNotification?.name);
   };
 
   return (
@@ -82,7 +106,12 @@ export const Notifications = () => {
       </ScrollView>
 
       {selectedNotification && (
-        <NotificationDetailsSheet ref={detailsSheetRef} notification={selectedNotification} />
+        <NotificationDetailsSheet
+          ref={detailsSheetRef}
+          notification={selectedNotification}
+          onAccept={handleAcceptInvitation}
+          onReject={handleRejectInvitation}
+        />
       )}
     </SafeAreaView>
   );
@@ -134,7 +163,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: 16,
   },
-
   avatarText: {
     color: '#222',
     fontWeight: '700',

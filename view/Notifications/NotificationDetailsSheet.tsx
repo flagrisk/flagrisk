@@ -8,18 +8,26 @@ export type NotificationDetailsSheetRef = {
   collapse: () => void;
 };
 
+type NotificationType = 'RISK_FLAG' | 'NETWORK_INVITATION';
+
+interface Notification {
+  id: number;
+  name: string;
+  message: string;
+  time: string;
+  color: string;
+  type: NotificationType;
+  networkName?: string;
+}
+
 type Props = {
-  notification: {
-    id: number;
-    name: string;
-    message: string;
-    time: string;
-    color: string;
-  };
+  notification: Notification;
+  onAccept?: () => void;
+  onReject?: () => void;
 };
 
 export const NotificationDetailsSheet = forwardRef<NotificationDetailsSheetRef, Props>(
-  ({ notification }, ref) => {
+  ({ notification, onAccept, onReject }, ref) => {
     const bottomSheetRef = React.useRef<BottomSheet>(null);
     const snapPoints = useMemo(() => ['50%'], []);
 
@@ -32,19 +40,44 @@ export const NotificationDetailsSheet = forwardRef<NotificationDetailsSheetRef, 
       },
     }));
 
+    console.log('notification', notification);
     const handleSheetChanges = useCallback((index: number) => {
       console.log('handleSheetChanges', index);
     }, []);
 
-    return (
-      <BottomSheet
-        ref={bottomSheetRef}
-        snapPoints={snapPoints}
-        onChange={handleSheetChanges}
-        enablePanDownToClose
-        backgroundStyle={styles.bottomSheetBackground}
-        handleIndicatorStyle={styles.modalIndicator}>
-        <BottomSheetView style={styles.container}>
+    const renderContent = () => {
+      if (notification.type === 'NETWORK_INVITATION') {
+        return (
+          <>
+            <View style={styles.header}>
+              <View style={[styles.avatar, { backgroundColor: notification.color }]}>
+                <Text style={styles.avatarText}>
+                  {notification.name
+                    .split(' ')
+                    .map((w) => w[0])
+                    .join('')}
+                </Text>
+              </View>
+              <Text style={styles.title}>{notification.name}</Text>
+              <Text style={styles.subtitle}>
+                {notification.message} {notification.networkName}
+              </Text>
+            </View>
+
+            <View style={styles.content}>
+              <TouchableOpacity style={styles.acceptButton} onPress={onAccept}>
+                <Text style={styles.acceptButtonText}>Accept</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.rejectButton} onPress={onReject}>
+                <Text style={styles.rejectButtonText}>Reject</Text>
+              </TouchableOpacity>
+            </View>
+          </>
+        );
+      }
+
+      return (
+        <>
           <View style={styles.header}>
             <View style={[styles.avatar, { backgroundColor: notification.color }]}>
               <Text style={styles.avatarText}>
@@ -84,7 +117,19 @@ export const NotificationDetailsSheet = forwardRef<NotificationDetailsSheetRef, 
             <Phone size={20} color="#0E0E10" />
             <Text style={styles.callButtonText}>Call</Text>
           </TouchableOpacity>
-        </BottomSheetView>
+        </>
+      );
+    };
+
+    return (
+      <BottomSheet
+        ref={bottomSheetRef}
+        snapPoints={snapPoints}
+        onChange={handleSheetChanges}
+        enablePanDownToClose
+        backgroundStyle={styles.bottomSheetBackground}
+        handleIndicatorStyle={styles.modalIndicator}>
+        <BottomSheetView style={styles.container}>{renderContent()}</BottomSheetView>
       </BottomSheet>
     );
   }
@@ -163,6 +208,33 @@ const styles = StyleSheet.create({
   },
   callButtonText: {
     color: '#0E0E10',
+    fontSize: 16,
+    fontWeight: '500',
+  },
+  acceptButton: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#BAC84C',
+    height: 56,
+    borderRadius: 8,
+    marginTop: 24,
+  },
+  acceptButtonText: {
+    color: '#0E0E10',
+    fontSize: 16,
+    fontWeight: '500',
+  },
+  rejectButton: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 56,
+    borderRadius: 8,
+    marginTop: 16,
+    borderWidth: 1.5,
+    borderColor: '#BAC84C',
+  },
+  rejectButtonText: {
+    color: '#BAC84C',
     fontSize: 16,
     fontWeight: '500',
   },
