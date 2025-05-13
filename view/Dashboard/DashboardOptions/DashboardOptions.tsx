@@ -25,7 +25,7 @@ export const DashboardOptions = () => {
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.card, styles.inboxCard]}
-            onPress={() => router.navigate('Inbox' as never)}>
+            onPress={() => router.navigate('/notifications' as never)}>
             <SvgUri source={require('assets/inbox.svg')} {...trackerStyle} />
             <Text style={styles.cardText}>Inbox</Text>
           </TouchableOpacity>
@@ -106,6 +106,10 @@ const styles = StyleSheet.create({
   },
   alertProfilingCard: {
     backgroundColor: '#FF6B6B',
+    flex: 1,
+  },
+  notificationsCard: {
+    backgroundColor: '#BAC84C',
     flex: 1,
   },
 });
