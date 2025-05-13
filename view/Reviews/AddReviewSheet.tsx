@@ -1,15 +1,7 @@
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 import { BottomSheetMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
 import React, { useState, useMemo, useCallback } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TextInput,
-  TouchableOpacity,
-  KeyboardAvoidingView,
-  Platform,
-} from 'react-native';
+import { View, Text, StyleSheet, TextInput, TouchableOpacity, Keyboard } from 'react-native';
 
 interface AddReviewSheetProps {
   bottomSheetRef: React.RefObject<BottomSheetMethods | null>;
@@ -23,19 +15,28 @@ export const AddReviewSheet: React.FC<AddReviewSheetProps> = ({
   onSubmit,
 }) => {
   const [review, setReview] = useState('');
-  const snapPoints = useMemo(() => ['30%', '90%'], []);
+  const snapPoints = useMemo(() => ['40%', '90%'], []);
 
-  const handleFocus = () => {
+  const handleFocus = useCallback(() => {
     bottomSheetRef.current?.snapToIndex(1);
-  };
+  }, [bottomSheetRef]);
 
-  const handleBlur = () => {
+  const handleBlur = useCallback(() => {
     bottomSheetRef.current?.snapToIndex(0);
-  };
+  }, [bottomSheetRef]);
 
   const handleSubmit = () => {
-    onSubmit(review);
-    onClose();
+    if (!review.trim()) return;
+
+    // Dismiss keyboard and close sheet
+    Keyboard.dismiss();
+    bottomSheetRef.current?.close();
+
+    // Submit after sheet is closed
+    setTimeout(() => {
+      onSubmit(review);
+      setReview('');
+    }, 100);
   };
 
   return (
@@ -140,7 +141,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginHorizontal: 6,
-    marginBottom: Platform.OS === 'ios' ? 20 : 0,
   },
   submitButtonText: {
     color: '#0E0D10',

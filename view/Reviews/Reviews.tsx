@@ -3,9 +3,18 @@ import { BottomSheetMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
 import { useRouter } from 'expo-router';
 import { ArrowLeft } from 'lucide-react-native';
 import React, { useRef, useState, useCallback } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  SafeAreaView,
+  ScrollView,
+  Keyboard,
+} from 'react-native';
 
 import { AddReviewSheet } from './AddReviewSheet';
+import { ThankYouSheet } from './ThankYouSheet';
 
 type Review = {
   id: number;
@@ -45,14 +54,20 @@ const initialReviews: Review[] = [
 export const Reviews = () => {
   const router = useRouter();
   const [reviews, setReviews] = useState<Review[]>(initialReviews);
-  const bottomSheetRef = useRef<BottomSheetMethods>(null);
+  const addReviewSheetRef = useRef<BottomSheetMethods | null>(null);
+  const thankYouSheetRef = useRef<BottomSheetMethods | null>(null);
 
   const handleAddReview = useCallback(() => {
-    bottomSheetRef.current?.expand();
+    addReviewSheetRef.current?.expand();
   }, []);
 
-  const handleCloseReview = useCallback(() => {
-    bottomSheetRef.current?.close();
+  const handleCloseAddReview = useCallback(() => {
+    Keyboard.dismiss();
+    addReviewSheetRef.current?.close();
+  }, []);
+
+  const handleCloseThankYou = useCallback(() => {
+    thankYouSheetRef.current?.close();
   }, []);
 
   const handleSubmitReview = useCallback(
@@ -65,6 +80,18 @@ export const Reviews = () => {
         color: '#FF54C1',
       };
       setReviews([newReview, ...reviews]);
+
+      // Dismiss keyboard and close review sheet
+      Keyboard.dismiss();
+      addReviewSheetRef.current?.close();
+
+      // Show thank you sheet after a delay
+      setTimeout(() => {
+        thankYouSheetRef.current?.expand();
+        setTimeout(() => {
+          thankYouSheetRef.current?.close();
+        }, 10_000);
+      }, 500);
     },
     [reviews]
   );
@@ -116,10 +143,12 @@ export const Reviews = () => {
       </View>
 
       <AddReviewSheet
-        bottomSheetRef={bottomSheetRef}
-        onClose={handleCloseReview}
+        bottomSheetRef={addReviewSheetRef}
+        onClose={handleCloseAddReview}
         onSubmit={handleSubmitReview}
       />
+
+      <ThankYouSheet bottomSheetRef={thankYouSheetRef} onClose={handleCloseThankYou} />
     </SafeAreaView>
   );
 };
