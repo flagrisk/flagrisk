@@ -1,16 +1,18 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 import * as Location from 'expo-location';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { LucidePencil } from 'lucide-react-native';
 import React, { useState, useRef, useMemo } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Platform } from 'react-native';
 import MapView, { Marker, Polyline, Camera } from 'react-native-maps';
 
 import { RiskUpdateSheet } from './RiskUpdateSheet';
+import { AlertProfilingSheet, AlertProfilingSheetRef } from './components/AlertProfilingSheet';
 import { getDistance } from './utils/getDistance';
 
 export const Tracker = () => {
+  const { showAlertProfiling } = useLocalSearchParams<{ showAlertProfiling?: string }>();
   const [selectedLocation, setSelectedLocation] = useState<{
     latitude: number;
     longitude: number;
@@ -36,6 +38,7 @@ export const Tracker = () => {
   } | null>(null);
   const [addresses] = useState(['144 Brought Ave, Broomfield', '800 E 180H St, The Brone']);
   const updateSheetRef = useRef<BottomSheet>(null);
+  const alertProfilingRef = useRef<AlertProfilingSheetRef>(null);
 
   // Get user location on mount
   React.useEffect(() => {
@@ -57,6 +60,13 @@ export const Tracker = () => {
       });
     })();
   }, []);
+
+  // Show alert profiling sheet when navigated from Alarm card
+  React.useEffect(() => {
+    if (showAlertProfiling === 'true') {
+      alertProfilingRef.current?.expand();
+    }
+  }, [showAlertProfiling]);
 
   // When a location is selected on the map
   const handleMapPress = (event: any) => {
@@ -197,7 +207,7 @@ export const Tracker = () => {
       </MapView>
       {/* Floating Buttons */}
       <View style={styles.fabContainer}>
-        <TouchableOpacity style={styles.fab} onPress={() => router.push('/alert-profiling')}>
+        <TouchableOpacity style={styles.fab} onPress={() => alertProfilingRef.current?.expand()}>
           <LucidePencil size={24} color="#151516" />
         </TouchableOpacity>
         <TouchableOpacity style={styles.fab} onPress={handleGeolocate}>
@@ -290,6 +300,8 @@ export const Tracker = () => {
         onUpdate={handleUpdateConfirm}
         onCancel={handleUpdateCancel}
       />
+
+      <AlertProfilingSheet ref={alertProfilingRef} />
     </View>
   );
 };

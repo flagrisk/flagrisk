@@ -124,12 +124,6 @@ export default function RootLayout() {
             }}
           />
           <Stack.Screen
-            name="alert-profiling"
-            options={{
-              headerShown: false,
-            }}
-          />
-          <Stack.Screen
             name="settings"
             options={{
               headerShown: true,
