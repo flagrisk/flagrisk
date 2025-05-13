@@ -2,6 +2,7 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
+import { LucidePencil } from 'lucide-react-native';
 import React, { useState, useRef, useMemo } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Platform } from 'react-native';
 import MapView, { Marker, Polyline, Camera } from 'react-native-maps';
@@ -196,6 +197,9 @@ export const Tracker = () => {
       </MapView>
       {/* Floating Buttons */}
       <View style={styles.fabContainer}>
+        <TouchableOpacity style={styles.fab} onPress={() => router.push('/alert-profiling')}>
+          <LucidePencil size={24} color="#151516" />
+        </TouchableOpacity>
         <TouchableOpacity style={styles.fab} onPress={handleGeolocate}>
           <Ionicons name="locate" size={24} color="#151516" />
         </TouchableOpacity>
