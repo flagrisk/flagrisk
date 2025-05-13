@@ -191,6 +191,12 @@ export default function RootLayout() {
               headerShown: false,
             }}
           />
+          <Stack.Screen
+            name="reviews"
+            options={{
+              headerShown: false,
+            }}
+          />
         </Stack>
 
         <Toast />

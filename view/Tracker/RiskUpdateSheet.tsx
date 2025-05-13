@@ -22,7 +22,7 @@ export const RiskUpdateSheet: React.FC<RiskUpdateSheetProps> = ({
 
   const handleFeedbackPress = () => {
     onClose();
-    router.push('/feedback');
+    router.push('/reviews');
   };
 
   return (
