@@ -3,7 +3,6 @@ import { useRouter } from 'expo-router';
 import { ArrowLeft } from 'lucide-react-native';
 import React, { useRef, useState } from 'react';
 import { View, StyleSheet, TouchableOpacity, Text, SafeAreaView } from 'react-native';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AddContactSheet, AddContactSheetRef } from './components/AddContactSheet';
 import { ContactList } from './components/ContactList';
@@ -124,32 +123,30 @@ export const PhoneBook = () => {
   };
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <SafeAreaView style={styles.container}>
-        {/* Title Bar */}
-        <View style={styles.titleBar}>
-          <TouchableOpacity onPress={() => router.back()}>
-            <ArrowLeft size={24} color="white" />
+    <>
+      {/* Title Bar */}
+      <View style={styles.titleBar}>
+        <TouchableOpacity onPress={() => router.back()}>
+          <ArrowLeft size={24} color="white" />
+        </TouchableOpacity>
+        <Text style={styles.title}>PhoneBook</Text>
+        <View>
+          <TouchableOpacity style={[styles.iconCircle, { backgroundColor: '#BAC84C' }]}>
+            <Ionicons name="settings-outline" size={16} color="#0F1012" />
           </TouchableOpacity>
-          <Text style={styles.title}>PhoneBook</Text>
-          <View>
-            <TouchableOpacity style={[styles.iconCircle, { backgroundColor: '#BAC84C' }]}>
-              <Ionicons name="settings-outline" size={16} color="#0F1012" />
-            </TouchableOpacity>
-          </View>
         </View>
+      </View>
 
-        <SearchBar value={searchQuery} onChangeText={setSearchQuery} />
-        <ContactList contacts={filteredContacts} onContactSelect={handleContactSelect} />
-        <AddContactSheet
-          ref={addContactSheetRef}
-          onAddManually={handleAddManually}
-          onPhonebookPress={handlePhonebookPress}
-          onAddContact={handleAddContact}
-          isInvite={selectedContact?.status === 'invite'}
-        />
-      </SafeAreaView>
-    </GestureHandlerRootView>
+      <SearchBar value={searchQuery} onChangeText={setSearchQuery} />
+      <ContactList contacts={filteredContacts} onContactSelect={handleContactSelect} />
+      <AddContactSheet
+        ref={addContactSheetRef}
+        onAddManually={handleAddManually}
+        onPhonebookPress={handlePhonebookPress}
+        onAddContact={handleAddContact}
+        isInvite={selectedContact?.status === 'invite'}
+      />
+    </>
   );
 };
 

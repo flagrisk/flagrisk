@@ -3,7 +3,6 @@ import { useRouter } from 'expo-router';
 import { ArrowLeft, Plus } from 'lucide-react-native';
 import React, { useRef } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-native';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import SvgUri from 'react-native-svg-uri';
 
 import { AddContactSheet, AddContactSheetRef } from './components/AddContactSheet';
@@ -32,43 +31,41 @@ export const Network = () => {
   };
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <SafeAreaView style={styles.container}>
-        {/* Title Bar */}
-        <View style={styles.titleBar}>
-          <TouchableOpacity onPress={() => router.back()}>
-            <ArrowLeft size={24} color="white" />
-          </TouchableOpacity>
-          <Text style={styles.title}>Network</Text>
-          <View>
-            <TouchableOpacity style={[styles.iconCircle, { backgroundColor: '#BAC84C' }]}>
-              <Ionicons name="settings-outline" size={16} color="#0F1012" />
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        {/* Empty State */}
-        <View style={styles.emptyState}>
-          <View style={styles.emptyStateIcon}>
-            <SvgUri source={require('assets/network-empty.svg')} width={200} height={200} />
-          </View>
-          <Text style={styles.emptyStateText}>You have no contacts yet</Text>
-        </View>
-
-        {/* Add Button */}
-        <TouchableOpacity style={styles.addButton} onPress={handleAddManually}>
-          <Plus size={24} color="black" />
+    <>
+      {/* Title Bar */}
+      <View style={styles.titleBar}>
+        <TouchableOpacity onPress={() => router.back()}>
+          <ArrowLeft size={24} color="white" />
         </TouchableOpacity>
+        <Text style={styles.title}>Network</Text>
+        <View>
+          <TouchableOpacity style={[styles.iconCircle, { backgroundColor: '#BAC84C' }]}>
+            <Ionicons name="settings-outline" size={16} color="#0F1012" />
+          </TouchableOpacity>
+        </View>
+      </View>
 
-        {/* Add Contact Sheet */}
-        <AddContactSheet
-          ref={addContactSheetRef}
-          onAddManually={handleAddManually}
-          onPhonebookPress={handlePhonebookPress}
-          onAddContact={handleAddContact}
-        />
-      </SafeAreaView>
-    </GestureHandlerRootView>
+      {/* Empty State */}
+      <View style={styles.emptyState}>
+        <View style={styles.emptyStateIcon}>
+          <SvgUri source={require('assets/network-empty.svg')} width={200} height={200} />
+        </View>
+        <Text style={styles.emptyStateText}>You have no contacts yet</Text>
+      </View>
+
+      {/* Add Button */}
+      <TouchableOpacity style={styles.addButton} onPress={handleAddManually}>
+        <Plus size={24} color="black" />
+      </TouchableOpacity>
+
+      {/* Add Contact Sheet */}
+      <AddContactSheet
+        ref={addContactSheetRef}
+        onAddManually={handleAddManually}
+        onPhonebookPress={handlePhonebookPress}
+        onAddContact={handleAddContact}
+      />
+    </>
   );
 };
 

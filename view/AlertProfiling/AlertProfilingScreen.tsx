@@ -1,9 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { BottomSheetModal, BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { useRouter } from 'expo-router';
 import React, { useRef, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View, SafeAreaView } from 'react-native';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { RiskSelectionSheet, RiskSelectionSheetRef } from './components/RiskSelectionSheet';
 
@@ -23,92 +21,84 @@ export const AlertProfilingScreen = () => {
   };
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <BottomSheetModalProvider>
-        <SafeAreaView style={styles.container}>
-          {/* Title Bar */}
-          <View style={styles.titleBar}>
-            <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
-              <Ionicons name="arrow-back" size={24} color="white" />
-            </TouchableOpacity>
-            <Text style={styles.title}>Alert Profiling</Text>
-            <TouchableOpacity style={styles.infoButton}>
-              <Ionicons name="information-circle-outline" size={24} color="#BAC84C" />
-            </TouchableOpacity>
+    <SafeAreaView style={styles.container}>
+      {/* Title Bar */}
+      <View style={styles.titleBar}>
+        <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+          <Ionicons name="arrow-back" size={24} color="white" />
+        </TouchableOpacity>
+        <Text style={styles.title}>Alert Profiling</Text>
+        <TouchableOpacity style={styles.infoButton}>
+          <Ionicons name="information-circle-outline" size={24} color="#BAC84C" />
+        </TouchableOpacity>
+      </View>
+
+      {/* Content */}
+      <View style={styles.content}>
+        {/* Risk Situation */}
+        <View style={styles.section}>
+          <View style={styles.labelContainer}>
+            <Text style={styles.label}>Risk Situation</Text>
+            <Text style={styles.subLabel}>The Risk Flagged Will Be Seen Publicly</Text>
           </View>
+          <TouchableOpacity
+            style={[styles.selectButton, selectedRisk && styles.selectedButton]}
+            onPress={() => riskSelectionRef.current?.expand()}>
+            <Text style={[styles.selectButtonText, selectedRisk && styles.selectedButtonText]}>
+              {selectedRisk ? selectedRisk.label : 'Select risk'}
+            </Text>
+            <Ionicons name="chevron-down" size={16} color={selectedRisk ? '#BAC84C' : '#3D3D3D'} />
+          </TouchableOpacity>
+        </View>
 
-          {/* Content */}
-          <View style={styles.content}>
-            {/* Risk Situation */}
-            <View style={styles.section}>
-              <View style={styles.labelContainer}>
-                <Text style={styles.label}>Risk Situation</Text>
-                <Text style={styles.subLabel}>The Risk Flagged Will Be Seen Publicly</Text>
-              </View>
-              <TouchableOpacity
-                style={[styles.selectButton, selectedRisk && styles.selectedButton]}
-                onPress={() => riskSelectionRef.current?.expand()}>
-                <Text style={[styles.selectButtonText, selectedRisk && styles.selectedButtonText]}>
-                  {selectedRisk ? selectedRisk.label : 'Select risk'}
-                </Text>
-                <Ionicons
-                  name="chevron-down"
-                  size={16}
-                  color={selectedRisk ? '#BAC84C' : '#3D3D3D'}
-                />
-              </TouchableOpacity>
-            </View>
+        {/* Risk Severity */}
+        <View style={styles.section}>
+          <Text style={styles.label}>Risk Severity</Text>
+          <TouchableOpacity style={styles.selectButton}>
+            <Text style={styles.selectButtonText}>Select severity</Text>
+            <Ionicons name="chevron-down" size={16} color="#3D3D3D" />
+          </TouchableOpacity>
+        </View>
 
-            {/* Risk Severity */}
-            <View style={styles.section}>
-              <Text style={styles.label}>Risk Severity</Text>
-              <TouchableOpacity style={styles.selectButton}>
-                <Text style={styles.selectButtonText}>Select severity</Text>
-                <Ionicons name="chevron-down" size={16} color="#3D3D3D" />
-              </TouchableOpacity>
-            </View>
-
-            {/* Select Recipient */}
-            <View style={styles.section}>
-              <View style={styles.labelContainer}>
-                <Text style={styles.label}>Select Recipient</Text>
-                <Text style={styles.subLabel}>Want to send to your network (Optional)?</Text>
-              </View>
-              <TouchableOpacity style={styles.selectButton}>
-                <Text style={styles.selectButtonText}>Select Member to Alert</Text>
-                <Ionicons name="chevron-down" size={16} color="#3D3D3D" />
-              </TouchableOpacity>
-            </View>
-
-            {/* Attach Live Capture */}
-            <View style={styles.section}>
-              <View style={styles.labelContainer}>
-                <Text style={styles.label}>Attach Live Capture</Text>
-              </View>
-              <TouchableOpacity style={styles.attachButton}>
-                <Ionicons name="videocam-outline" size={24} color="#BAC84C" />
-              </TouchableOpacity>
-            </View>
-
-            {/* Upload Images */}
-            <View style={styles.uploadSection}>
-              <View style={styles.uploadIconContainer}>
-                <Ionicons name="images-outline" size={16} color="#3D3D3D" />
-              </View>
-              <Text style={styles.uploadText}>Start uploading images</Text>
-            </View>
-
-            {/* Send Alert Button */}
-            <TouchableOpacity style={styles.sendButton}>
-              <Text style={styles.sendButtonText}>Send Alert</Text>
-            </TouchableOpacity>
+        {/* Select Recipient */}
+        <View style={styles.section}>
+          <View style={styles.labelContainer}>
+            <Text style={styles.label}>Select Recipient</Text>
+            <Text style={styles.subLabel}>Want to send to your network (Optional)?</Text>
           </View>
+          <TouchableOpacity style={styles.selectButton}>
+            <Text style={styles.selectButtonText}>Select Member to Alert</Text>
+            <Ionicons name="chevron-down" size={16} color="#3D3D3D" />
+          </TouchableOpacity>
+        </View>
 
-          {/* Bottom Sheets */}
-          <RiskSelectionSheet ref={riskSelectionRef} onSelectRisk={handleRiskSelect} />
-        </SafeAreaView>
-      </BottomSheetModalProvider>
-    </GestureHandlerRootView>
+        {/* Attach Live Capture */}
+        <View style={styles.section}>
+          <View style={styles.labelContainer}>
+            <Text style={styles.label}>Attach Live Capture</Text>
+          </View>
+          <TouchableOpacity style={styles.attachButton}>
+            <Ionicons name="videocam-outline" size={24} color="#BAC84C" />
+          </TouchableOpacity>
+        </View>
+
+        {/* Upload Images */}
+        <View style={styles.uploadSection}>
+          <View style={styles.uploadIconContainer}>
+            <Ionicons name="images-outline" size={16} color="#3D3D3D" />
+          </View>
+          <Text style={styles.uploadText}>Start uploading images</Text>
+        </View>
+
+        {/* Send Alert Button */}
+        <TouchableOpacity style={styles.sendButton}>
+          <Text style={styles.sendButtonText}>Send Alert</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* Bottom Sheets */}
+      <RiskSelectionSheet ref={riskSelectionRef} onSelectRisk={handleRiskSelect} />
+    </SafeAreaView>
   );
 };
 
