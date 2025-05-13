@@ -40,7 +40,6 @@ export const NotificationDetailsSheet = forwardRef<NotificationDetailsSheetRef, 
       },
     }));
 
-    console.log('notification', notification);
     const handleSheetChanges = useCallback((index: number) => {
       console.log('handleSheetChanges', index);
     }, []);

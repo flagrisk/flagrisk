@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { ArrowLeft } from 'lucide-react-native';
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
 
 import { NotificationDetailsSheet, NotificationDetailsSheetRef } from './NotificationDetailsSheet';
@@ -16,6 +16,8 @@ interface Notification {
   type: NotificationType;
   networkName?: string;
 }
+
+type InvitationState = 'PENDING' | 'ACCEPTED' | 'REJECTED';
 
 const notifications: Notification[] = [
   {
@@ -49,20 +51,51 @@ export const Notifications = () => {
   const router = useRouter();
   const detailsSheetRef = useRef<NotificationDetailsSheetRef>(null);
   const [selectedNotification, setSelectedNotification] = React.useState<Notification | null>(null);
+  const [invitationState, setInvitationState] = useState<InvitationState>('PENDING');
 
   const handleNotificationPress = (notification: Notification) => {
     setSelectedNotification(notification);
+    setInvitationState('PENDING');
     detailsSheetRef.current?.expand();
   };
 
   const handleAcceptInvitation = () => {
+    setInvitationState('ACCEPTED');
     // TODO: Implement network invitation acceptance
     console.log('Accepting invitation from:', selectedNotification?.name);
   };
 
   const handleRejectInvitation = () => {
+    setInvitationState('REJECTED');
     // TODO: Implement network invitation rejection
     console.log('Rejecting invitation from:', selectedNotification?.name);
+  };
+
+  const handleBackToNotifications = () => {
+    setInvitationState('PENDING');
+    detailsSheetRef.current?.collapse();
+  };
+
+  const renderInvitationResult = () => {
+    if (invitationState === 'PENDING') return null;
+
+    return (
+      <View style={styles.resultContainer}>
+        <View style={styles.checkCircle}>
+          <Text style={styles.checkCircleText}>✓</Text>
+        </View>
+        <Text style={styles.resultText}>
+          {invitationState === 'ACCEPTED'
+            ? `You are now part of ${selectedNotification?.networkName}`
+            : 'You have declined this invite'}
+        </Text>
+        <TouchableOpacity style={styles.resultBackButton} onPress={handleBackToNotifications}>
+          <Text style={styles.backButtonText}>
+            {invitationState === 'ACCEPTED' ? 'Back to Notifications' : 'Back to Networks'}
+          </Text>
+        </TouchableOpacity>
+      </View>
+    );
   };
 
   return (
@@ -95,7 +128,8 @@ export const Notifications = () => {
             <View style={styles.notificationTextContainer}>
               <Text style={styles.notificationText}>
                 <Text style={styles.bold}>{n.name} </Text>
-                {n.message} <Text style={styles.time}>{n.time}</Text>
+                {n.message} {n.networkName && <Text style={styles.bold}>{n.networkName}</Text>}{' '}
+                <Text style={styles.time}>{n.time}</Text>
               </Text>
             </View>
             <TouchableOpacity style={styles.menuButton}>
@@ -113,6 +147,8 @@ export const Notifications = () => {
           onReject={handleRejectInvitation}
         />
       )}
+
+      {renderInvitationResult()}
     </SafeAreaView>
   );
 };
@@ -189,5 +225,48 @@ const styles = StyleSheet.create({
   menuDots: {
     color: '#CCC',
     fontSize: 18,
+  },
+  resultContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: '#0E0E10',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+  },
+  checkCircle: {
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+    backgroundColor: '#BAC84C',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 40,
+  },
+  checkCircleText: {
+    color: '#0E0E10',
+    fontSize: 60,
+    fontWeight: 'bold',
+  },
+  resultText: {
+    color: '#E0E0E0',
+    fontSize: 16,
+    textAlign: 'center',
+    marginBottom: 24,
+  },
+  resultBackButton: {
+    borderWidth: 1.5,
+    borderColor: '#BAC84C',
+    borderRadius: 19,
+    paddingVertical: 9,
+    paddingHorizontal: 25.5,
+  },
+  backButtonText: {
+    color: '#BAC84C',
+    fontSize: 16,
+    fontWeight: '500',
   },
 });
