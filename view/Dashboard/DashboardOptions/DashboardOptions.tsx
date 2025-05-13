@@ -19,7 +19,7 @@ export const DashboardOptions = () => {
         <View style={styles.column}>
           <TouchableOpacity
             style={[styles.card, styles.trackerCard]}
-            onPress={() => router.navigate('Tracker' as never)}>
+            onPress={() => router.navigate('tracker' as never)}>
             <SvgUri source={require('assets/tracker.svg')} {...trackerStyle} />
             <Text style={styles.cardText}>Tracker</Text>
           </TouchableOpacity>

@@ -185,7 +185,14 @@ export default function RootLayout() {
               headerShown: false,
             }}
           />
+          <Stack.Screen
+            name="tracker"
+            options={{
+              headerShown: false,
+            }}
+          />
         </Stack>
+
         <Toast />
         <PortalHost />
       </BottomSheetModalProvider>

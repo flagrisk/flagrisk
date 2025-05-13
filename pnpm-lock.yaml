@@ -134,6 +134,9 @@ dependencies:
   expo-linking:
     specifier: ~7.1.5
     version: 7.1.5(expo@53.0.9)(react-native@0.79.2)(react@19.0.0)
+  expo-location:
+    specifier: ^18.1.5
+    version: 18.1.5(expo@53.0.9)
   expo-navigation-bar:
     specifier: ~4.2.4
     version: 4.2.4(expo@53.0.9)(react-native@0.79.2)(react@19.0.0)
@@ -173,6 +176,9 @@ dependencies:
   react-native-gesture-handler:
     specifier: ~2.24.0
     version: 2.24.0(react-native@0.79.2)(react@19.0.0)
+  react-native-maps:
+    specifier: ^1.15.6
+    version: 1.15.6(react-native-web@0.20.0)(react-native@0.79.2)(react@19.0.0)
   react-native-reanimated:
     specifier: 3.17.5
     version: 3.17.5(@babel/core@7.26.0)(react-native@0.79.2)(react@19.0.0)
@@ -4058,6 +4064,10 @@ packages:
       '@babel/types': 7.26.5
     dev: false
 
+  /@types/geojson@7946.0.16:
+    resolution: {integrity: sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg==}
+    dev: false
+
   /@types/graceful-fs@4.1.9:
     resolution: {integrity: sha512-olP3sd1qOEe5dXTSaFvQG+02VdRXcdytWLAZsAq1PecU8uqQAhkrnbli7DagjtXKW/Bl7YJbUsa8MPcuc8LHEQ==}
     dependencies:
@@ -6287,6 +6297,14 @@ packages:
     transitivePeerDependencies:
       - expo
       - supports-color
+    dev: false
+
+  /expo-location@18.1.5(expo@53.0.9):
+    resolution: {integrity: sha512-/ugxS4Ort9DbKD0Do6xn4TjeHaA/by5vv0p0PrY5Zbcez1S0AfrQn/4JG/8PLT2imngMwZU9TDKrgxqJQ4RuPQ==}
+    peerDependencies:
+      expo: '*'
+    dependencies:
+      expo: 53.0.9(@babel/core@7.26.0)(react-native@0.79.2)(react@19.0.0)
     dev: false
 
   /expo-manifests@0.15.5(expo@53.0.9):
@@ -8884,6 +8902,23 @@ packages:
     dependencies:
       react: 19.0.0
       react-native: 0.79.2(@babel/core@7.26.0)(@types/react@19.0.14)(react@19.0.0)
+    dev: false
+
+  /react-native-maps@1.15.6(react-native-web@0.20.0)(react-native@0.79.2)(react@19.0.0):
+    resolution: {integrity: sha512-RRyjMvpMoV3249kJ9PA1JjZE/8FmYYHrHuloI/Vzkg/DjxFtJAbFnCnhg5AyS/LI5/n2riulbVl4qpiKpuO22Q==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      react: '>= 17.0.1'
+      react-native: '>= 0.64.3'
+      react-native-web: '>= 0.11'
+    peerDependenciesMeta:
+      react-native-web:
+        optional: true
+    dependencies:
+      '@types/geojson': 7946.0.16
+      react: 19.0.0
+      react-native: 0.79.2(@babel/core@7.26.0)(@types/react@19.0.14)(react@19.0.0)
+      react-native-web: 0.20.0(react-dom@19.0.0)(react@19.0.0)
     dev: false
 
   /react-native-reanimated-carousel@4.0.2(react-native-gesture-handler@2.24.0)(react-native-reanimated@3.17.5)(react-native@0.79.2)(react@19.0.0):
