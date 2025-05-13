@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { ArrowLeft } from 'lucide-react-native';
+import { ArrowLeft, Bell } from 'lucide-react-native';
 import React, { useRef, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
 
@@ -52,6 +52,7 @@ export const Notifications = () => {
   const detailsSheetRef = useRef<NotificationDetailsSheetRef>(null);
   const [selectedNotification, setSelectedNotification] = React.useState<Notification | null>(null);
   const [invitationState, setInvitationState] = useState<InvitationState>('PENDING');
+  const [showEmpty, setShowEmpty] = useState(false);
 
   const handleNotificationPress = (notification: Notification) => {
     setSelectedNotification(notification);
@@ -98,6 +99,20 @@ export const Notifications = () => {
     );
   };
 
+  const renderEmptyState = () => {
+    return (
+      <View style={styles.emptyContainer}>
+        <View style={styles.bellContainer}>
+          <Bell size={66} color="#A3A3A3" />
+        </View>
+        <View style={styles.emptyTextContainer}>
+          <Text style={styles.emptyTitle}>No activity</Text>
+          <Text style={styles.emptySubtitle}>Likes, comments and replies will appear here</Text>
+        </View>
+      </View>
+    );
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       {/* Title Bar */}
@@ -106,38 +121,47 @@ export const Notifications = () => {
           <ArrowLeft size={24} color="white" />
         </TouchableOpacity>
         <Text style={styles.title}>Notifications</Text>
-        <View style={{ width: 24 }} />
+        <TouchableOpacity onPress={() => setShowEmpty(!showEmpty)} style={styles.settingsButton}>
+          <View style={styles.settingsIcon}>
+            <Text style={styles.settingsIconText}>⚙️</Text>
+          </View>
+        </TouchableOpacity>
       </View>
-      <ScrollView contentContainerStyle={styles.body}>
-        {/* Section Header */}
-        <Text style={styles.sectionHeader}>Today</Text>
-        {/* Notification Rows */}
-        {notifications.map((n) => (
-          <TouchableOpacity
-            key={n.id}
-            style={styles.notificationRow}
-            onPress={() => handleNotificationPress(n)}>
-            <View style={[styles.avatar, { backgroundColor: n.color }]}>
-              <Text style={styles.avatarText}>
-                {n.name
-                  .split(' ')
-                  .map((w) => w[0])
-                  .join('')}
-              </Text>
-            </View>
-            <View style={styles.notificationTextContainer}>
-              <Text style={styles.notificationText}>
-                <Text style={styles.bold}>{n.name} </Text>
-                {n.message} {n.networkName && <Text style={styles.bold}>{n.networkName}</Text>}{' '}
-                <Text style={styles.time}>{n.time}</Text>
-              </Text>
-            </View>
-            <TouchableOpacity style={styles.menuButton}>
-              <Text style={styles.menuDots}>⋮</Text>
+
+      {showEmpty ? (
+        renderEmptyState()
+      ) : (
+        <ScrollView contentContainerStyle={styles.body}>
+          {/* Section Header */}
+          <Text style={styles.sectionHeader}>Today</Text>
+          {/* Notification Rows */}
+          {notifications.map((n) => (
+            <TouchableOpacity
+              key={n.id}
+              style={styles.notificationRow}
+              onPress={() => handleNotificationPress(n)}>
+              <View style={[styles.avatar, { backgroundColor: n.color }]}>
+                <Text style={styles.avatarText}>
+                  {n.name
+                    .split(' ')
+                    .map((w) => w[0])
+                    .join('')}
+                </Text>
+              </View>
+              <View style={styles.notificationTextContainer}>
+                <Text style={styles.notificationText}>
+                  <Text style={styles.bold}>{n.name} </Text>
+                  {n.message} {n.networkName && <Text style={styles.bold}>{n.networkName}</Text>}{' '}
+                  <Text style={styles.time}>{n.time}</Text>
+                </Text>
+              </View>
+              <TouchableOpacity style={styles.menuButton}>
+                <Text style={styles.menuDots}>⋮</Text>
+              </TouchableOpacity>
             </TouchableOpacity>
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
+          ))}
+        </ScrollView>
+      )}
 
       {selectedNotification && (
         <NotificationDetailsSheet
@@ -172,6 +196,20 @@ const styles = StyleSheet.create({
     color: '#FFF',
     fontSize: 17,
     fontWeight: '600',
+  },
+  settingsButton: {
+    padding: 8,
+  },
+  settingsIcon: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: '#BAC84C',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  settingsIconText: {
+    fontSize: 12,
   },
   body: {
     paddingHorizontal: 16,
@@ -268,5 +306,28 @@ const styles = StyleSheet.create({
     color: '#BAC84C',
     fontSize: 16,
     fontWeight: '500',
+  },
+  emptyContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 50,
+  },
+  bellContainer: {
+    marginBottom: 24,
+  },
+  emptyTextContainer: {
+    alignItems: 'center',
+  },
+  emptyTitle: {
+    color: '#A3A3A3',
+    fontSize: 24,
+    fontWeight: '600',
+    marginBottom: 8,
+  },
+  emptySubtitle: {
+    color: '#A3A3A3',
+    fontSize: 16,
+    textAlign: 'center',
   },
 });
