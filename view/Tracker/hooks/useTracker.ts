@@ -5,7 +5,7 @@ import React, { useState, useRef, useMemo } from 'react';
 import { Platform } from 'react-native';
 import MapView, { Camera } from 'react-native-maps';
 
-import { AlertProfilingSheetRef } from '../components/AlertProfilingSheet';
+import { AlertProfilingSheetRef } from '../components/AlertProfilingSheet/AlertProfilingSheet';
 import { getDistance } from '../utils/getDistance';
 
 export const useTracker = () => {

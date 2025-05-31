@@ -6,7 +6,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import MapView, { Marker, Polyline } from 'react-native-maps';
 
 import { RiskUpdateSheet } from './RiskUpdateSheet';
-import { AlertProfilingSheet } from './components/AlertProfilingSheet';
+import { AlertProfilingSheet } from './components/AlertProfilingSheet/AlertProfilingSheet';
 import { SearchBar } from './components/SearchBar';
 import { useTracker } from './hooks/useTracker';
 import { styles } from './styles';

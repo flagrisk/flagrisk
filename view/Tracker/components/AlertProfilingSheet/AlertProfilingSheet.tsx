@@ -1,131 +1,41 @@
 import { Ionicons } from '@expo/vector-icons';
-import { BottomSheetModal, BottomSheetBackdrop, BottomSheetView } from '@gorhom/bottom-sheet';
-import React, {
-  useCallback,
-  useMemo,
-  forwardRef,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from 'react';
+import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import React, { forwardRef } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert, Modal, ScrollView } from 'react-native';
 
-import { CameraView } from './CameraView';
-import {
-  RiskSelectionSheet,
-  RiskSelectionSheetRef,
-} from '../../AlertProfiling/components/RiskSelectionSheet';
-
-interface RiskOption {
-  id: string;
-  label: string;
-  description: string;
-}
-
-interface SeverityOption {
-  id: string;
-  label: string;
-  color: string;
-}
-
-interface RecipientOption {
-  id: string;
-  name: string;
-  phone: string;
-}
+import { RiskSelectionSheet } from '../../../AlertProfiling/components/RiskSelectionSheet';
+import { CameraView } from '../CameraView';
+import { riskOptions, severityOptions } from './constants';
+import { useAlertProfilingSheet } from './hooks/useAlertProfilingSheet';
 
 export interface AlertProfilingSheetRef {
   expand: () => void;
   collapse: () => void;
 }
 
-const riskOptions: RiskOption[] = [
-  { id: 'theft', label: 'Theft', description: 'Report theft or robbery incidents' },
-  { id: 'assault', label: 'Assault', description: 'Report physical assault or violence' },
-  { id: 'suspicious', label: 'Suspicious Activity', description: 'Report suspicious behavior' },
-  { id: 'vandalism', label: 'Vandalism', description: 'Report property damage or vandalism' },
-  {
-    id: 'harassment',
-    label: 'Harassment',
-    description: 'Report harassment or threatening behavior',
-  },
-];
-
-const severityOptions: SeverityOption[] = [
-  { id: 'high', label: 'High', color: '#FF4A4A' },
-  { id: 'medium', label: 'Medium', color: '#FFA64A' },
-  { id: 'low', label: 'Low', color: '#4AFF4A' },
-];
-
 export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef>((_, ref) => {
-  const bottomSheetRef = React.useRef<BottomSheetModal>(null);
-  const riskSelectionRef = useRef<RiskSelectionSheetRef>(null);
-  const [selectedRisk, setSelectedRisk] = React.useState<RiskOption | null>(null);
-  const [selectedSeverity, setSelectedSeverity] = useState<SeverityOption | null>(null);
-  const [selectedRecipient, setSelectedRecipient] = useState<RecipientOption | null>(null);
-  const [images, setImages] = useState<string[]>([]);
-  const [videoUri, setVideoUri] = useState<string | null>(null);
-  const [showRiskModal, setShowRiskModal] = useState(false);
-  const [showCamera, setShowCamera] = useState(false);
-  const snapPoints = useMemo(() => ['90%'], []);
-
-  useImperativeHandle(ref, () => ({
-    expand: () => {
-      bottomSheetRef.current?.present();
-    },
-    collapse: () => {
-      bottomSheetRef.current?.dismiss();
-    },
-  }));
-
-  const renderBackdrop = useCallback(
-    (props: any) => <BottomSheetBackdrop {...props} appearsOnIndex={0} disappearsOnIndex={-1} />,
-    []
-  );
-
-  const handleRiskSelect = (risk: RiskOption) => {
-    setSelectedRisk(risk);
-    setShowRiskModal(false);
-  };
-
-  const handleSeveritySelect = (severity: SeverityOption) => {
-    setSelectedSeverity(severity);
-  };
-
-  const handleCameraCapture = () => {
-    setShowCamera(true);
-  };
-
-  const handleCameraClose = () => {
-    setShowCamera(false);
-  };
-
-  const handleMediaCapture = (uri: string) => {
-    // Assuming video files end with common video extensions
-    const isVideo = /\.(mp4|mov|avi|wmv)$/i.test(uri);
-    if (isVideo) {
-      setVideoUri(uri);
-    } else {
-      setImages((prev) => [...prev, uri]);
-    }
-  };
-
-  const handleSendAlert = () => {
-    if (!selectedRisk) {
-      Alert.alert('Error', 'Please select a risk situation');
-      return;
-    }
-
-    if (!selectedSeverity) {
-      Alert.alert('Error', 'Please select risk severity');
-      return;
-    }
-
-    // TODO: Implement send alert functionality
-    Alert.alert('Success', 'Alert sent successfully');
-    bottomSheetRef.current?.dismiss();
-  };
-
+  const {
+    bottomSheetRef,
+    riskSelectionRef,
+    selectedRisk,
+    selectedSeverity,
+    selectedRecipient,
+    snapPoints,
+    renderBackdrop,
+    showRiskModal,
+    showCamera,
+    handleRiskSelect,
+    handleSeveritySelect,
+    handleCameraCapture,
+    handleCameraClose,
+    handleMediaCapture,
+    handleSendAlert,
+    setShowRiskModal,
+    videoUri,
+    images,
+  } = useAlertProfilingSheet({
+    ref,
+  });
   return (
     <>
       <BottomSheetModal
