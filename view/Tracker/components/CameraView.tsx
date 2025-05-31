@@ -1,19 +1,26 @@
 import { Ionicons } from '@expo/vector-icons';
-import { CameraView as ExpoCamera, CameraType, useCameraPermissions } from 'expo-camera';
+import {
+  CameraView as ExpoCamera,
+  CameraType,
+  useCameraPermissions,
+  CameraView as ExpoCameraView,
+} from 'expo-camera';
 import React, { useState, useRef } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View, Modal } from 'react-native';
+
+import { AlertProfilingMedia } from './AlertProfilingSheet/hooks/useAlertProfilingForm';
 
 interface CameraViewProps {
   visible: boolean;
   onClose: () => void;
-  onCapture: (uri: string) => void;
+  onCapture: (media: AlertProfilingMedia) => void;
 }
 
 export const CameraView: React.FC<CameraViewProps> = ({ visible, onClose, onCapture }) => {
   const [facing, setFacing] = useState<CameraType>('back');
   const [permission, requestPermission] = useCameraPermissions();
   const [isRecording, setIsRecording] = useState(false);
-  const cameraRef = useRef<any>(null);
+  const cameraRef = useRef<ExpoCameraView>(null);
 
   if (!permission) {
     // Camera permissions are still loading
@@ -46,7 +53,10 @@ export const CameraView: React.FC<CameraViewProps> = ({ visible, onClose, onCapt
       setIsRecording(true);
       try {
         const video = await cameraRef.current.recordAsync();
-        onCapture(video.uri);
+        const videoUri = video?.uri;
+        if (videoUri) {
+          onCapture({ uri: videoUri });
+        }
       } catch (error) {
         console.error('Failed to record video:', error);
       }
@@ -64,7 +74,7 @@ export const CameraView: React.FC<CameraViewProps> = ({ visible, onClose, onCapt
     if (cameraRef.current) {
       try {
         const photo = await cameraRef.current.takePictureAsync();
-        onCapture(photo.uri);
+        onCapture(photo);
         onClose();
       } catch (error) {
         console.error('Failed to take picture:', error);

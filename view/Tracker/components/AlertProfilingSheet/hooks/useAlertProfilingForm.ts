@@ -1,13 +1,17 @@
+import { CameraCapturedPicture } from 'expo-camera';
+import { ImagePickerAsset } from 'expo-image-picker';
 import { useState } from 'react';
 
 import { RiskType, SeverityType } from '../constants';
 import { RecipientOption } from '../types';
 
+export type AlertProfilingMedia = ImagePickerAsset | CameraCapturedPicture | { uri: string };
+
 type AlertProfilingForm = {
   risk?: RiskType;
   severity?: SeverityType;
   recipients: RecipientOption[];
-  medias: string[];
+  medias: AlertProfilingMedia[];
 };
 
 export const useAlertProfilingForm = () => {
@@ -18,7 +22,7 @@ export const useAlertProfilingForm = () => {
     medias: [],
   });
 
-  const handleFormChange = (field: keyof AlertProfilingForm, value: any) => {
+  const handleFormChange = (field: keyof AlertProfilingForm, value: unknown) => {
     setForm({ ...form, [field]: value });
   };
 

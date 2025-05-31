@@ -6,7 +6,7 @@ import { Alert } from 'react-native';
 import { AlertProfilingSheetRef } from '../AlertProfilingSheet';
 import { RiskSelectionSheetRef } from '../RiskSelectionSheet';
 import { RiskType, SeverityType } from '../constants';
-import { useAlertProfilingForm } from './useAlertProfilingForm';
+import { AlertProfilingMedia, useAlertProfilingForm } from './useAlertProfilingForm';
 
 export const useAlertProfilingSheet = ({
   ref,
@@ -18,7 +18,7 @@ export const useAlertProfilingSheet = ({
   const { form, handleFormChange, onSubmit } = useAlertProfilingForm();
   const [showRiskModal, setShowRiskModal] = useState(false);
   const [showCamera, setShowCamera] = useState(false);
-  const [showUploadImages, setShowUploadImages] = useState(false);
+
   const snapPoints = useMemo(() => ['90%'], []);
 
   useImperativeHandle(ref, () => ({
@@ -58,28 +58,27 @@ export const useAlertProfilingSheet = ({
       });
 
       if (!result.canceled) {
-        const newMedia = result.assets.map((asset) => asset.uri);
-        const videos = newMedia.filter((uri) => /\.(mp4|mov|avi|wmv)$/i.test(uri));
-        const images = newMedia.filter((uri) => !/\.(mp4|mov|avi|wmv)$/i.test(uri));
-
-        if (videos.length > 0) {
-          handleFormChange('medias', [...(form.medias || []), ...videos]);
-        }
-        if (images.length > 0) {
-          handleFormChange('medias', [...(form.medias || []), ...images]);
-        }
+        const newMedias = result.assets.map((asset) => asset);
+        handleFormChange('medias', [...(form.medias || []), ...newMedias]);
       }
     } catch (error) {
       Alert.alert('Error', 'Failed to upload media');
     }
   };
 
+  const handleRemoveMedia = (media: AlertProfilingMedia) => {
+    handleFormChange(
+      'medias',
+      form.medias?.filter((m) => m.uri !== media.uri)
+    );
+  };
+
   const handleCameraClose = () => {
     setShowCamera(false);
   };
 
-  const handleMediaCapture = (uri: string) => {
-    handleFormChange('medias', [...(form.medias || []), uri]);
+  const handleMediaCapture = (media: AlertProfilingMedia) => {
+    handleFormChange('medias', [...(form.medias || []), media]);
   };
 
   const handleSendAlert = () => {
@@ -105,7 +104,6 @@ export const useAlertProfilingSheet = ({
     form,
     showRiskModal,
     showCamera,
-    showUploadImages,
     snapPoints,
     renderBackdrop,
     handleRiskSelect,
@@ -116,5 +114,6 @@ export const useAlertProfilingSheet = ({
     handleSendAlert,
     setShowRiskModal,
     handleUploadImages,
+    handleRemoveMedia,
   };
 };

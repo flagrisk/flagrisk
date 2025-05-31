@@ -176,4 +176,76 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: '#8A8A8A',
   },
+  // Uploaded Media Styles
+  uploadedMediaContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 8,
+    marginBottom: 8,
+  },
+  uploadedMediaContent: {
+    flex: 1,
+    marginRight: 16,
+  },
+  uploadedMediaInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  uploadedMediaThumbnail: {
+    width: 36,
+    height: 36,
+    borderRadius: 3,
+    borderWidth: 0.3,
+    borderColor: '#D3D3D3',
+    overflow: 'hidden',
+    marginRight: 9,
+  },
+  thumbnailImage: {
+    width: '100%',
+    height: '100%',
+    resizeMode: 'cover',
+  },
+  uploadedMediaDetails: {
+    flex: 1,
+  },
+  uploadedMediaFilename: {
+    fontSize: 14,
+    color: '#363636',
+    marginBottom: 1,
+  },
+  uploadedMediaSize: {
+    fontSize: 12,
+    color: '#575757',
+  },
+  uploadedMediaProgress: {
+    display: 'flex',
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  progressBar: {
+    flex: 1,
+    height: 4,
+    backgroundColor: '#F6F6F6',
+    borderRadius: 10,
+    marginRight: 20,
+  },
+  progressFill: {
+    height: '100%',
+    backgroundColor: '#3F57FF',
+    borderRadius: 10,
+  },
+  progressText: {
+    fontSize: 12,
+    color: '#797979',
+  },
+  deleteButton: {
+    width: 16,
+    height: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 });

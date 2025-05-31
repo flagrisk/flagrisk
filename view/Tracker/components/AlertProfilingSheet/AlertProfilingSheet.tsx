@@ -5,6 +5,7 @@ import { View, Text, TouchableOpacity, Alert, Modal, ScrollView } from 'react-na
 
 import { RiskSelectionSheet } from './RiskSelectionSheet';
 import { CameraView } from '../CameraView';
+import { UploadedMedia } from './UploadedMedia';
 import {
   RiskTypeDescriptions,
   RiskTypeLabels,
@@ -38,6 +39,7 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef>((_, ref) =
     handleSendAlert,
     setShowRiskModal,
     handleUploadImages,
+    handleRemoveMedia,
   } = useAlertProfilingSheet({
     ref,
   });
@@ -156,6 +158,14 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef>((_, ref) =
                 Upload images or videos
               </Text>
             </TouchableOpacity>
+
+            {form.medias?.map((media) => (
+              <UploadedMedia
+                key={media.uri}
+                media={media}
+                handleRemoveMedia={() => handleRemoveMedia(media)}
+              />
+            ))}
 
             {/* Send Alert Button */}
             <TouchableOpacity
