@@ -1,7 +1,15 @@
 import { BottomSheetModal, BottomSheetBackdrop } from '@gorhom/bottom-sheet';
 import * as ImagePicker from 'expo-image-picker';
-import React, { useCallback, useMemo, useImperativeHandle, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useMemo,
+  useImperativeHandle,
+  useRef,
+  useState,
+  useEffect,
+} from 'react';
 import { Alert } from 'react-native';
+import { LatLng } from 'react-native-maps';
 
 import { AlertProfilingSheetRef } from '../AlertProfilingSheet';
 import { RiskSelectionSheetRef } from '../RiskSelectionSheet';
@@ -10,8 +18,10 @@ import { AlertProfilingMedia, useAlertProfilingForm } from './useAlertProfilingF
 
 export const useAlertProfilingSheet = ({
   ref,
+  coordinates,
 }: {
   ref: React.ForwardedRef<AlertProfilingSheetRef>;
+  coordinates?: LatLng;
 }) => {
   const bottomSheetRef = React.useRef<BottomSheetModal>(null);
   const riskSelectionRef = useRef<RiskSelectionSheetRef>(null);
@@ -20,6 +30,12 @@ export const useAlertProfilingSheet = ({
   const [showCamera, setShowCamera] = useState(false);
 
   const snapPoints = useMemo(() => ['90%'], []);
+
+  useEffect(() => {
+    if (coordinates) {
+      handleFormChange('coordinates', coordinates);
+    }
+  }, [coordinates]);
 
   useImperativeHandle(ref, () => ({
     expand: () => {

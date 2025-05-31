@@ -3,18 +3,14 @@ import * as Location from 'expo-location';
 import { useLocalSearchParams } from 'expo-router';
 import React, { useState, useRef, useMemo } from 'react';
 import { Platform } from 'react-native';
-import MapView, { Camera } from 'react-native-maps';
+import MapView, { Camera, LatLng, MapPressEvent } from 'react-native-maps';
 
 import { AlertProfilingSheetRef } from '../components/AlertProfilingSheet/AlertProfilingSheet';
 import { getDistance } from '../utils/getDistance';
 
 export const useTracker = () => {
   const { showAlertProfiling } = useLocalSearchParams<{ showAlertProfiling?: string }>();
-  const [selectedLocation, setSelectedLocation] = useState<{
-    latitude: number;
-    longitude: number;
-    name?: string;
-  } | null>(null);
+  const [selectedLocation, setSelectedLocation] = useState<LatLng>();
   const [userLocation, setUserLocation] = useState<{
     latitude: number;
     longitude: number;
@@ -67,7 +63,7 @@ export const useTracker = () => {
   }, [showAlertProfiling]);
 
   // When a location is selected on the map
-  const handleMapPress = (event: any) => {
+  const handleMapPress = (event: MapPressEvent) => {
     const { coordinate } = event.nativeEvent;
     setSelectedLocation(coordinate);
 

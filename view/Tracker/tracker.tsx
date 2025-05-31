@@ -90,7 +90,7 @@ export const Tracker = () => {
           setDangerLocation(null);
           setDistance(null);
           setRiskInfo(null);
-          setSelectedLocation(null);
+          setSelectedLocation(undefined);
         }}
         style={{ zIndex: 4000 }}>
         <BottomSheetView style={styles.sheetContainer}>
@@ -156,7 +156,7 @@ export const Tracker = () => {
         onCancel={handleUpdateCancel}
       />
 
-      <AlertProfilingSheet ref={alertProfilingRef} />
+      <AlertProfilingSheet ref={alertProfilingRef} coordinates={selectedLocation} />
     </View>
   );
 };

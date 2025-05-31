@@ -1,6 +1,7 @@
 import { CameraCapturedPicture } from 'expo-camera';
 import { ImagePickerAsset } from 'expo-image-picker';
 import { useState } from 'react';
+import { LatLng } from 'react-native-maps';
 
 import { RiskType, SeverityType } from '../constants';
 import { RecipientOption } from '../types';
@@ -12,6 +13,7 @@ type AlertProfilingForm = {
   severity?: SeverityType;
   recipients: RecipientOption[];
   medias: AlertProfilingMedia[];
+  coordinates?: LatLng;
 };
 
 export const useAlertProfilingForm = () => {
@@ -20,6 +22,7 @@ export const useAlertProfilingForm = () => {
     severity: undefined,
     recipients: [],
     medias: [],
+    coordinates: undefined,
   });
 
   const handleFormChange = (field: keyof AlertProfilingForm, value: unknown) => {
