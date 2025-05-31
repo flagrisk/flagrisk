@@ -2,47 +2,20 @@ import { BottomSheetModal, BottomSheetBackdrop } from '@gorhom/bottom-sheet';
 import React, { useCallback, useMemo, forwardRef, useImperativeHandle } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 
+import {
+  RiskType,
+  RiskTypeDescriptions,
+  RiskTypeLabels,
+  riskTypes,
+} from '~/view/Tracker/components/AlertProfilingSheet/constants';
+
 export type RiskSelectionSheetRef = {
   expand: () => void;
   collapse: () => void;
 };
 
-type RiskOption = {
-  id: string;
-  label: string;
-  description: string;
-};
-
-const riskOptions: RiskOption[] = [
-  {
-    id: 'assault',
-    label: 'Assault',
-    description: 'Physical attack or threat of attack',
-  },
-  {
-    id: 'harassment',
-    label: 'Harassment',
-    description: 'Persistent unwanted behavior',
-  },
-  {
-    id: 'theft',
-    label: 'Theft',
-    description: 'Property theft or attempted theft',
-  },
-  {
-    id: 'suspicious',
-    label: 'Suspicious Activity',
-    description: 'Unusual or concerning behavior',
-  },
-  {
-    id: 'other',
-    label: 'Other',
-    description: 'Other safety concerns',
-  },
-];
-
 type Props = {
-  onSelectRisk: (risk: RiskOption) => void;
+  onSelectRisk: (risk: RiskType) => void;
 };
 
 export const RiskSelectionSheet = forwardRef<RiskSelectionSheetRef, Props>(
@@ -64,7 +37,7 @@ export const RiskSelectionSheet = forwardRef<RiskSelectionSheetRef, Props>(
       []
     );
 
-    const handleRiskSelect = (risk: RiskOption) => {
+    const handleRiskSelect = (risk: RiskType) => {
       onSelectRisk(risk);
       bottomSheetRef.current?.dismiss();
     };
@@ -80,13 +53,13 @@ export const RiskSelectionSheet = forwardRef<RiskSelectionSheetRef, Props>(
           <Text style={styles.subtitle}>Choose the type of risk you want to report</Text>
 
           <View style={styles.optionsContainer}>
-            {riskOptions.map((option) => (
+            {riskTypes.map((risk) => (
               <TouchableOpacity
-                key={option.id}
+                key={risk}
                 style={styles.optionButton}
-                onPress={() => handleRiskSelect(option)}>
-                <Text style={styles.optionLabel}>{option.label}</Text>
-                <Text style={styles.optionDescription}>{option.description}</Text>
+                onPress={() => handleRiskSelect(risk)}>
+                <Text style={styles.optionLabel}>{RiskTypeLabels[risk]}</Text>
+                <Text style={styles.optionDescription}>{RiskTypeDescriptions[risk]}</Text>
               </TouchableOpacity>
             ))}
           </View>

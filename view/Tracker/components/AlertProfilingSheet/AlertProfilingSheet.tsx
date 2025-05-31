@@ -3,23 +3,28 @@ import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import React, { forwardRef } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert, Modal, ScrollView } from 'react-native';
 
-import { RiskSelectionSheet } from '../../../AlertProfiling/components/RiskSelectionSheet';
+import { RiskSelectionSheet } from './RiskSelectionSheet';
 import { CameraView } from '../CameraView';
-import { riskOptions, severityOptions } from './constants';
+import {
+  RiskTypeDescriptions,
+  RiskTypeLabels,
+  riskTypes,
+  SeverityTypeColors,
+  SeverityTypeLabels,
+  severityTypes,
+} from './constants';
 import { useAlertProfilingSheet } from './hooks/useAlertProfilingSheet';
 
-export interface AlertProfilingSheetRef {
+export type AlertProfilingSheetRef = {
   expand: () => void;
   collapse: () => void;
-}
+};
 
 export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef>((_, ref) => {
   const {
     bottomSheetRef,
     riskSelectionRef,
-    selectedRisk,
-    selectedSeverity,
-    selectedRecipient,
+    form,
     snapPoints,
     renderBackdrop,
     showRiskModal,
@@ -31,8 +36,6 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef>((_, ref) =
     handleMediaCapture,
     handleSendAlert,
     setShowRiskModal,
-    videoUri,
-    images,
   } = useAlertProfilingSheet({
     ref,
   });
@@ -55,16 +58,12 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef>((_, ref) =
                 <Text style={styles.subLabel}>The Risk Flagged Will Be Seen Publicly</Text>
               </View>
               <TouchableOpacity
-                style={[styles.selectButton, selectedRisk && styles.selectedButton]}
+                style={[styles.selectButton, form.risk && styles.selectedButton]}
                 onPress={() => setShowRiskModal(true)}>
-                <Text style={[styles.selectButtonText, selectedRisk && styles.selectedButtonText]}>
-                  {selectedRisk ? selectedRisk.label : 'Select risk'}
+                <Text style={[styles.selectButtonText, form.risk && styles.selectedButtonText]}>
+                  {form.risk ? RiskTypeLabels[form.risk] : 'Select risk'}
                 </Text>
-                <Ionicons
-                  name="chevron-down"
-                  size={16}
-                  color={selectedRisk ? '#BAC84C' : '#3D3D3D'}
-                />
+                <Ionicons name="chevron-down" size={16} color={form.risk ? '#BAC84C' : '#3D3D3D'} />
               </TouchableOpacity>
             </View>
 
@@ -72,21 +71,26 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef>((_, ref) =
             <View style={styles.section}>
               <Text style={styles.label}>Risk Severity</Text>
               <View style={styles.severityContainer}>
-                {severityOptions.map((option) => (
+                {severityTypes.map((severity) => (
                   <TouchableOpacity
-                    key={option.id}
+                    key={severity}
                     style={[
                       styles.severityOption,
-                      selectedSeverity?.id === option.id && styles.selectedSeverityOption,
+                      form.severity === severity && styles.selectedSeverityOption,
                     ]}
-                    onPress={() => handleSeveritySelect(option)}>
-                    <View style={[styles.severityDot, { backgroundColor: option.color }]} />
+                    onPress={() => handleSeveritySelect(severity)}>
+                    <View
+                      style={[
+                        styles.severityDot,
+                        { backgroundColor: SeverityTypeColors[severity] },
+                      ]}
+                    />
                     <Text
                       style={[
                         styles.severityText,
-                        selectedSeverity?.id === option.id && styles.selectedSeverityText,
+                        form.severity === severity && styles.selectedSeverityText,
                       ]}>
-                      {option.label}
+                      {SeverityTypeLabels[severity]}
                     </Text>
                   </TouchableOpacity>
                 ))}
@@ -100,18 +104,18 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef>((_, ref) =
                 <Text style={styles.subLabel}>Want to send to your network (Optional)?</Text>
               </View>
               <TouchableOpacity
-                style={[styles.selectButton, selectedRecipient && styles.selectedButton]}
+                style={[styles.selectButton, form.recipient && styles.selectedButton]}
                 onPress={() =>
                   Alert.alert('Select Recipient', 'This will open recipient selection')
                 }>
                 <Text
-                  style={[styles.selectButtonText, selectedRecipient && styles.selectedButtonText]}>
-                  {selectedRecipient ? selectedRecipient.name : 'Select Member to Alert'}
+                  style={[styles.selectButtonText, form.recipient && styles.selectedButtonText]}>
+                  {form.recipient ? form.recipient.name : 'Select Member to Alert'}
                 </Text>
                 <Ionicons
                   name="chevron-down"
                   size={16}
-                  color={selectedRecipient ? '#BAC84C' : '#3D3D3D'}
+                  color={form.recipient ? '#BAC84C' : '#3D3D3D'}
                 />
               </TouchableOpacity>
             </View>
@@ -126,7 +130,7 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef>((_, ref) =
                 <Ionicons
                   name="videocam-outline"
                   size={24}
-                  color={videoUri ? '#BAC84C' : '#3D3D3D'}
+                  color={form.videoUri ? '#BAC84C' : '#3D3D3D'}
                 />
               </TouchableOpacity>
             </View>
@@ -137,22 +141,21 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef>((_, ref) =
                 <Ionicons
                   name="images-outline"
                   size={16}
-                  color={images.length > 0 ? '#BAC84C' : '#3D3D3D'}
+                  color={form.images?.length > 0 ? '#BAC84C' : '#3D3D3D'}
                 />
               </View>
-              <Text style={[styles.uploadText, images.length > 0 && styles.activeUploadText]}>
-                {images.length > 0 ? `${images.length} images selected` : 'Start uploading images'}
+              <Text style={[styles.uploadText, form.images?.length > 0 && styles.activeUploadText]}>
+                {form.images?.length > 0
+                  ? `${form.images.length} images selected`
+                  : 'Start uploading images'}
               </Text>
             </TouchableOpacity>
 
             {/* Send Alert Button */}
             <TouchableOpacity
-              style={[
-                styles.sendButton,
-                (!selectedRisk || !selectedSeverity) && styles.disabledButton,
-              ]}
+              style={[styles.sendButton, (!form.risk || !form.severity) && styles.disabledButton]}
               onPress={handleSendAlert}
-              disabled={!selectedRisk || !selectedSeverity}>
+              disabled={!form.risk || !form.severity}>
               <Text style={styles.sendButtonText}>Send Alert</Text>
             </TouchableOpacity>
           </View>
@@ -177,22 +180,19 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef>((_, ref) =
               </TouchableOpacity>
             </View>
             <ScrollView style={styles.modalScrollView}>
-              {riskOptions.map((risk) => (
+              {riskTypes.map((risk) => (
                 <TouchableOpacity
-                  key={risk.id}
-                  style={[
-                    styles.riskOption,
-                    selectedRisk?.id === risk.id && styles.selectedRiskOption,
-                  ]}
+                  key={risk}
+                  style={[styles.riskOption, form.risk === risk && styles.selectedRiskOption]}
                   onPress={() => handleRiskSelect(risk)}>
                   <Text
                     style={[
                       styles.riskOptionLabel,
-                      selectedRisk?.id === risk.id && styles.selectedRiskOptionLabel,
+                      form.risk === risk && styles.selectedRiskOptionLabel,
                     ]}>
-                    {risk.label}
+                    {RiskTypeLabels[risk]}
                   </Text>
-                  <Text style={styles.riskOptionDescription}>{risk.description}</Text>
+                  <Text style={styles.riskOptionDescription}>{RiskTypeDescriptions[risk]}</Text>
                 </TouchableOpacity>
               ))}
             </ScrollView>
