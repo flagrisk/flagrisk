@@ -36,6 +36,7 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef>((_, ref) =
     handleMediaCapture,
     handleSendAlert,
     setShowRiskModal,
+    handleUploadImages,
   } = useAlertProfilingSheet({
     ref,
   });
@@ -126,22 +127,23 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef>((_, ref) =
             </View>
 
             {/* Attach Live Capture */}
-            <View
+            <TouchableOpacity
+              onPress={handleCameraCapture}
               style={{ ...styles.section, flexDirection: 'row', justifyContent: 'space-between' }}>
               <View style={styles.labelContainer}>
                 <Text style={styles.label}>Attach Live Capture</Text>
               </View>
-              <TouchableOpacity style={styles.attachButton} onPress={handleCameraCapture}>
+              <View style={styles.attachButton}>
                 <Ionicons
                   name="videocam-outline"
                   size={24}
                   color={form.videoUri ? '#BAC84C' : '#3D3D3D'}
                 />
-              </TouchableOpacity>
-            </View>
+              </View>
+            </TouchableOpacity>
 
             {/* Upload Images */}
-            <TouchableOpacity style={styles.uploadSection} onPress={handleCameraCapture}>
+            <TouchableOpacity style={styles.uploadSection} onPress={handleUploadImages}>
               <View style={styles.uploadIconContainer}>
                 <Ionicons
                   name="images-outline"
@@ -150,9 +152,7 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef>((_, ref) =
                 />
               </View>
               <Text style={[styles.uploadText, form.images?.length > 0 && styles.activeUploadText]}>
-                {form.images?.length > 0
-                  ? `${form.images.length} images selected`
-                  : 'Start uploading images'}
+                Upload images or videos
               </Text>
             </TouchableOpacity>
 

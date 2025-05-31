@@ -1,4 +1,5 @@
 import { BottomSheetModal, BottomSheetBackdrop } from '@gorhom/bottom-sheet';
+import * as ImagePicker from 'expo-image-picker';
 import React, { useCallback, useMemo, useImperativeHandle, useRef, useState } from 'react';
 import { Alert } from 'react-native';
 
@@ -17,6 +18,7 @@ export const useAlertProfilingSheet = ({
   const { form, handleFormChange, onSubmit } = useAlertProfilingForm();
   const [showRiskModal, setShowRiskModal] = useState(false);
   const [showCamera, setShowCamera] = useState(false);
+  const [showUploadImages, setShowUploadImages] = useState(false);
   const snapPoints = useMemo(() => ['90%'], []);
 
   useImperativeHandle(ref, () => ({
@@ -44,6 +46,32 @@ export const useAlertProfilingSheet = ({
 
   const handleCameraCapture = () => {
     setShowCamera(true);
+  };
+
+  const handleUploadImages = async () => {
+    try {
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.All,
+        allowsEditing: true,
+        quality: 1,
+        allowsMultipleSelection: true,
+      });
+
+      if (!result.canceled) {
+        const newMedia = result.assets.map((asset) => asset.uri);
+        const videos = newMedia.filter((uri) => /\.(mp4|mov|avi|wmv)$/i.test(uri));
+        const images = newMedia.filter((uri) => !/\.(mp4|mov|avi|wmv)$/i.test(uri));
+
+        if (videos.length > 0) {
+          handleFormChange('videoUri', videos[0]); // Only take the first video
+        }
+        if (images.length > 0) {
+          handleFormChange('images', [...(form.images || []), ...images]);
+        }
+      }
+    } catch (error) {
+      Alert.alert('Error', 'Failed to upload media');
+    }
   };
 
   const handleCameraClose = () => {
@@ -83,6 +111,7 @@ export const useAlertProfilingSheet = ({
     form,
     showRiskModal,
     showCamera,
+    showUploadImages,
     snapPoints,
     renderBackdrop,
     handleRiskSelect,
@@ -92,5 +121,6 @@ export const useAlertProfilingSheet = ({
     handleMediaCapture,
     handleSendAlert,
     setShowRiskModal,
+    handleUploadImages,
   };
 };

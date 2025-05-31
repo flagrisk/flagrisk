@@ -29,6 +29,12 @@
         {
           "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera to capture photos and videos for risk alerts."
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos to attach them to risk alerts."
+        }
       ]
     ],
     "experiments": {
