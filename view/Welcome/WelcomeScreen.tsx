@@ -11,6 +11,8 @@ import {
 } from 'react-native';
 import Carousel, { ICarouselInstance } from 'react-native-reanimated-carousel';
 
+import { useWelcomeScreensStatus } from '~/lib/hooks/useWelcomeScreensStatus';
+
 const { width } = Dimensions.get('window');
 
 type Slide = {
@@ -40,6 +42,7 @@ const slides: Slide[] = [
 export const WelcomeScreen = () => {
   const [activeSlide, setActiveSlide] = useState(0);
   const carouselRef = useRef<ICarouselInstance>(null);
+  const { setWelcomeScreensAsSeen } = useWelcomeScreensStatus();
 
   const renderSlide = ({ item }: { item: Slide }) => (
     <ImageBackground source={item.image} style={styles.slide}>
@@ -54,13 +57,14 @@ export const WelcomeScreen = () => {
     </ImageBackground>
   );
 
-  const handleSkip = () => {
+  const closeWelcomeScreens = () => {
+    setWelcomeScreensAsSeen();
     router.push('/signup');
   };
 
   const handleNext = () => {
     if (activeSlide === slides.length - 1) {
-      router.replace('/signup');
+      closeWelcomeScreens();
     } else {
       carouselRef.current?.scrollTo?.({ index: activeSlide + 1, animated: true });
       setActiveSlide(activeSlide + 1);
@@ -92,7 +96,7 @@ export const WelcomeScreen = () => {
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={handleSkip}>
+        <TouchableOpacity onPress={closeWelcomeScreens}>
           <Text style={styles.skipText}>Skip</Text>
         </TouchableOpacity>
       </View>
