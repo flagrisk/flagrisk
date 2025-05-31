@@ -7,8 +7,7 @@ type AlertProfilingForm = {
   risk?: RiskType;
   severity?: SeverityType;
   recipients: RecipientOption[];
-  images: string[];
-  videoUri?: string;
+  medias: string[];
 };
 
 export const useAlertProfilingForm = () => {
@@ -16,8 +15,7 @@ export const useAlertProfilingForm = () => {
     risk: undefined,
     severity: undefined,
     recipients: [],
-    images: [],
-    videoUri: undefined,
+    medias: [],
   });
 
   const handleFormChange = (field: keyof AlertProfilingForm, value: any) => {

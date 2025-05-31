@@ -63,10 +63,10 @@ export const useAlertProfilingSheet = ({
         const images = newMedia.filter((uri) => !/\.(mp4|mov|avi|wmv)$/i.test(uri));
 
         if (videos.length > 0) {
-          handleFormChange('videoUri', videos[0]); // Only take the first video
+          handleFormChange('medias', [...(form.medias || []), ...videos]);
         }
         if (images.length > 0) {
-          handleFormChange('images', [...(form.images || []), ...images]);
+          handleFormChange('medias', [...(form.medias || []), ...images]);
         }
       }
     } catch (error) {
@@ -79,13 +79,7 @@ export const useAlertProfilingSheet = ({
   };
 
   const handleMediaCapture = (uri: string) => {
-    // Assuming video files end with common video extensions
-    const isVideo = /\.(mp4|mov|avi|wmv)$/i.test(uri);
-    if (isVideo) {
-      handleFormChange('videoUri', uri);
-    } else {
-      handleFormChange('images', [...(form.images || []), uri]);
-    }
+    handleFormChange('medias', [...(form.medias || []), uri]);
   };
 
   const handleSendAlert = () => {

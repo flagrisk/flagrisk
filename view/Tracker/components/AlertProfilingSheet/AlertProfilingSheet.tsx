@@ -138,7 +138,7 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef>((_, ref) =
                 <Ionicons
                   name="videocam-outline"
                   size={24}
-                  color={form.videoUri ? '#BAC84C' : '#3D3D3D'}
+                  color={form.medias.length > 0 ? '#BAC84C' : '#3D3D3D'}
                 />
               </View>
             </TouchableOpacity>
@@ -149,10 +149,10 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef>((_, ref) =
                 <Ionicons
                   name="images-outline"
                   size={16}
-                  color={form.images?.length > 0 ? '#BAC84C' : '#3D3D3D'}
+                  color={form.medias.length > 0 ? '#BAC84C' : '#3D3D3D'}
                 />
               </View>
-              <Text style={[styles.uploadText, form.images?.length > 0 && styles.activeUploadText]}>
+              <Text style={[styles.uploadText, form.medias.length > 0 && styles.activeUploadText]}>
                 Upload images or videos
               </Text>
             </TouchableOpacity>
