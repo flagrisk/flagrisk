@@ -2,9 +2,10 @@ import { UserResponse } from '@supabase/supabase-js';
 import { router, usePathname } from 'expo-router';
 import { useEffect, useState } from 'react';
 
-import { supabaseClient } from '../../lib/utils/supabaseClient';
+import { Routes } from '~/lib/enums/Routes';
+import { supabaseClient } from '~/lib/utils/supabaseClient';
 
-const nonProtectedRoutes = ['/signin', '/signup', '/signup-success', '/welcome', '/'];
+const nonProtectedRoutes = ['/signin', '/signup', '/signup-success', '/welcome'];
 
 export function useUser() {
   const [user, setUser] = useState<UserResponse['data']['user'] | null>(null);
@@ -16,11 +17,11 @@ export function useUser() {
     const { data: authListener } = supabaseClient.auth.onAuthStateChange(
       (event: string, session) => {
         if (session && nonProtectedRoutes.includes(pathname)) {
-          router.push('/dashboard');
+          router.push(Routes.TRACKER);
         }
 
         if (!session && !nonProtectedRoutes.includes(pathname)) {
-          router.push('/signin');
+          router.push(Routes.SIGN_IN);
         }
 
         if (event === 'SIGNED_IN') {
