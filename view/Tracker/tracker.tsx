@@ -37,6 +37,7 @@ export const Tracker = () => {
     mapRef,
     dangerLocation,
     snapPoints,
+    openRiskProfilingSheet,
   } = useTracker();
 
   return (
@@ -62,7 +63,7 @@ export const Tracker = () => {
       </MapView>
       {/* Floating Buttons */}
       <View style={styles.fabContainer}>
-        <TouchableOpacity style={styles.fab} onPress={() => alertProfilingRef.current?.expand()}>
+        <TouchableOpacity style={styles.fab} onPress={openRiskProfilingSheet}>
           <LucidePencil size={24} color="#151516" />
         </TouchableOpacity>
         <TouchableOpacity style={styles.fab} onPress={handleGeolocate}>

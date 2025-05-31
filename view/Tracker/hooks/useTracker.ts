@@ -2,7 +2,7 @@ import BottomSheet from '@gorhom/bottom-sheet';
 import * as Location from 'expo-location';
 import { useLocalSearchParams } from 'expo-router';
 import React, { useState, useRef, useMemo } from 'react';
-import { Platform } from 'react-native';
+import { Alert, Platform } from 'react-native';
 import MapView, { Camera, LatLng, MapPressEvent } from 'react-native-maps';
 
 import { AlertProfilingSheetRef } from '../components/AlertProfilingSheet/AlertProfilingSheet';
@@ -161,6 +161,14 @@ export const useTracker = () => {
     bottomSheetRef.current?.expand();
   };
 
+  const openRiskProfilingSheet = () => {
+    if (!selectedLocation) {
+      Alert.alert('Please select a location on the map');
+      return;
+    }
+    alertProfilingRef.current?.expand();
+  };
+
   return {
     selectedLocation,
     userLocation,
@@ -188,5 +196,6 @@ export const useTracker = () => {
     addresses,
     dangerLocation,
     snapPoints,
+    openRiskProfilingSheet,
   };
 };
