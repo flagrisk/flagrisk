@@ -100,22 +100,27 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef>((_, ref) =
             {/* Select Recipient */}
             <View style={styles.section}>
               <View style={styles.labelContainer}>
-                <Text style={styles.label}>Select Recipient</Text>
+                <Text style={styles.label}>Select Recipients</Text>
                 <Text style={styles.subLabel}>Want to send to your network (Optional)?</Text>
               </View>
               <TouchableOpacity
-                style={[styles.selectButton, form.recipient && styles.selectedButton]}
+                style={[styles.selectButton, form.recipients.length > 0 && styles.selectedButton]}
                 onPress={() =>
                   Alert.alert('Select Recipient', 'This will open recipient selection')
                 }>
                 <Text
-                  style={[styles.selectButtonText, form.recipient && styles.selectedButtonText]}>
-                  {form.recipient ? form.recipient.name : 'Select Member to Alert'}
+                  style={[
+                    styles.selectButtonText,
+                    form.recipients.length > 0 && styles.selectedButtonText,
+                  ]}>
+                  {form.recipients.length > 0
+                    ? `${form.recipients.length} members selected`
+                    : 'Select Members to Alert'}
                 </Text>
                 <Ionicons
                   name="chevron-down"
                   size={16}
-                  color={form.recipient ? '#BAC84C' : '#3D3D3D'}
+                  color={form.recipients.length > 0 ? '#BAC84C' : '#3D3D3D'}
                 />
               </TouchableOpacity>
             </View>
@@ -230,14 +235,15 @@ const styles = StyleSheet.create({
   labelContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: 6,
   },
   label: {
-    fontSize: 16,
+    fontSize: 15,
     color: '#A8A8A8',
   },
   subLabel: {
-    fontSize: 14,
+    fontSize: 12,
     color: '#9D9D9D',
   },
   selectButton: {

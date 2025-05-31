@@ -6,7 +6,7 @@ import { RecipientOption } from '../types';
 type AlertProfilingForm = {
   risk?: RiskType;
   severity?: SeverityType;
-  recipient?: RecipientOption;
+  recipients: RecipientOption[];
   images: string[];
   videoUri?: string;
 };
@@ -15,7 +15,7 @@ export const useAlertProfilingForm = () => {
   const [form, setForm] = useState<AlertProfilingForm>({
     risk: undefined,
     severity: undefined,
-    recipient: undefined,
+    recipients: [],
     images: [],
     videoUri: undefined,
   });
