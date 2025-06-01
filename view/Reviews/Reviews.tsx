@@ -1,8 +1,9 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { BottomSheetMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
-import { useRouter } from 'expo-router';
+import { format } from 'date-fns';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ArrowLeft } from 'lucide-react-native';
-import React, { useRef, useState, useCallback } from 'react';
+import React, { useRef, useCallback } from 'react';
 import {
   View,
   Text,
@@ -11,10 +12,14 @@ import {
   SafeAreaView,
   ScrollView,
   Keyboard,
+  ActivityIndicator,
 } from 'react-native';
 
 import { AddReviewSheet } from './AddReviewSheet';
 import { ThankYouSheet } from './ThankYouSheet';
+
+import { useCreateReview } from '~/services/database/reviewsRepository/useCreateReview';
+import { useReviews } from '~/services/database/reviewsRepository/useReviews';
 
 type Review = {
   id: number;
@@ -24,36 +29,15 @@ type Review = {
   color: string;
 };
 
-const initialReviews: Review[] = [
-  {
-    id: 1,
-    name: 'Courtney Henry',
-    message:
-      'Consequat velit qui adipisicing sunt do rependerit ad laborum tempor ullamco exercitation. Ullamco tempor adipisicing et voluptate duis sit esse aliqua',
-    time: '10 mins ago',
-    color: '#FF54C1',
-  },
-  {
-    id: 2,
-    name: 'Courtney Henry',
-    message:
-      'Consequat velit qui adipisicing sunt do rependerit ad laborum tempor ullamco exercitation. Ullamco tempor adipisicing et voluptate duis sit esse aliqua',
-    time: '5 mins ago',
-    color: '#FF54C1',
-  },
-  {
-    id: 3,
-    name: 'Courtney Henry',
-    message:
-      'Consequat velit qui adipisicing sunt do rependerit ad laborum tempor ullamco exercitation. Ullamco tempor adipisicing et voluptate duis sit esse aliqua',
-    time: '1 mins ago',
-    color: '#FF54C1',
-  },
-];
+const getRandomColor = () => {
+  return '#' + Math.floor(Math.random() * 16777215).toString(16);
+};
 
 export const Reviews = () => {
   const router = useRouter();
-  const [reviews, setReviews] = useState<Review[]>(initialReviews);
+  const { alertId } = useLocalSearchParams<{ alertId: string }>();
+  const { reviews, isLoading } = useReviews(alertId);
+  const { createReview } = useCreateReview();
   const addReviewSheetRef = useRef<BottomSheetMethods | null>(null);
   const thankYouSheetRef = useRef<BottomSheetMethods | null>(null);
 
@@ -72,14 +56,10 @@ export const Reviews = () => {
 
   const handleSubmitReview = useCallback(
     (message: string) => {
-      const newReview: Review = {
-        id: reviews.length + 1,
-        name: 'Courtney Henry', // This should come from the user's profile
+      createReview({
+        alert_id: alertId,
         message,
-        time: 'Just now',
-        color: '#FF54C1',
-      };
-      setReviews([newReview, ...reviews]);
+      });
 
       // Dismiss keyboard and close review sheet
       Keyboard.dismiss();
@@ -106,23 +86,22 @@ export const Reviews = () => {
         <Text style={styles.title}>Risk Reviews</Text>
       </View>
 
+      {isLoading && <ActivityIndicator size="large" color="#BAC84C" />}
+
+      {reviews?.length === 0 && <Text style={styles.noReviewsText}>No reviews yet</Text>}
+
       <ScrollView style={styles.scrollView}>
-        {reviews.map((review) => (
+        {reviews?.map((review) => (
           <View key={review.id} style={styles.reviewCard}>
             <View style={styles.reviewContent}>
               <View style={styles.reviewHeader}>
                 <View style={styles.avatarContainer}>
-                  <View style={[styles.avatar, { backgroundColor: review.color }]}>
-                    <Text style={styles.avatarText}>
-                      {review.name
-                        .split(' ')
-                        .map((w) => w[0])
-                        .join('')}
-                    </Text>
+                  <View style={[styles.avatar, { backgroundColor: getRandomColor() }]}>
+                    <Text style={styles.avatarText}>-</Text>
                   </View>
                   <View style={styles.userInfo}>
-                    <Text style={styles.userName}>{review.name}</Text>
-                    <Text style={styles.timeText}>{review.time}</Text>
+                    <Text style={styles.userName}>-</Text>
+                    <Text style={styles.timeText}>{format(review.created_at, 'MMM d, yyyy')}</Text>
                   </View>
                 </View>
                 <TouchableOpacity style={styles.moreButton}>
@@ -242,5 +221,11 @@ const styles = StyleSheet.create({
     color: '#0E0D10',
     fontSize: 16,
     fontWeight: '600',
+  },
+  noReviewsText: {
+    color: '#B2B2B3',
+    fontSize: 16,
+    fontWeight: '600',
+    textAlign: 'center',
   },
 });

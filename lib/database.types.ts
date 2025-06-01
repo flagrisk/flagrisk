@@ -39,6 +39,38 @@ export type Database = {
         };
         Relationships: [];
       };
+      feedback: {
+        Row: {
+          alert_id: string;
+          created_at: string;
+          id: number;
+          message: string;
+          user_id: string;
+        };
+        Insert: {
+          alert_id: string;
+          created_at?: string;
+          id?: number;
+          message: string;
+          user_id?: string;
+        };
+        Update: {
+          alert_id?: string;
+          created_at?: string;
+          id?: number;
+          message?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'feedback_alert_id_fkey';
+            columns: ['alert_id'];
+            isOneToOne: false;
+            referencedRelation: 'alert';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;

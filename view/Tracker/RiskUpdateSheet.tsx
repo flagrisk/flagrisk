@@ -31,7 +31,12 @@ export const RiskUpdateSheet: React.FC<RiskUpdateSheetProps> = ({
 
   const handleFeedbackPress = () => {
     onClose();
-    router.push('/reviews');
+    router.push({
+      pathname: '/reviews',
+      params: {
+        alertId: alert.id,
+      },
+    });
   };
 
   const onRiskResolved = () => {
