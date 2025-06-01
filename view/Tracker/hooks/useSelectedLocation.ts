@@ -4,6 +4,8 @@ import { LatLng } from 'react-native-maps';
 import { useAlerts } from './useAlerts';
 import { Alert } from '../types';
 
+const DANGER_ZONE_RADIUS = 2;
+
 const getDistance = (point1: LatLng, point2: LatLng) => {
   const R = 6371; // Radius of the earth in km
   const dLat = (point2.latitude - point1.latitude) * (Math.PI / 180);
@@ -37,7 +39,11 @@ export const useSelectedLocation = () => {
     return alertsWithDistance.sort((a, b) => a.distance - b.distance);
   }, [alertsWithDistance]);
 
-  const nearestDangerZone = sortedAlerts[0];
+  const dangerZonesNearMe = useMemo(() => {
+    return sortedAlerts.filter((alert) => alert.distance < DANGER_ZONE_RADIUS);
+  }, [sortedAlerts]);
+
+  const nearestDangerZone = dangerZonesNearMe[0];
   const distanceFromDangerZone = nearestDangerZone?.distance;
 
   const dangerLocation: Alert | undefined = useMemo(() => {
