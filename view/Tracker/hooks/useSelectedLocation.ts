@@ -2,8 +2,7 @@ import { useMemo, useState } from 'react';
 import { LatLng } from 'react-native-maps';
 
 import { useAlerts } from './useAlerts';
-
-import { Tables } from '~/lib/database.types';
+import { Alert } from '../types';
 
 const getDistance = (point1: LatLng, point2: LatLng) => {
   const R = 6371; // Radius of the earth in km
@@ -18,8 +17,6 @@ const getDistance = (point1: LatLng, point2: LatLng) => {
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   return R * c;
 };
-
-type Alert = Tables<'alert'> & { coordinates: LatLng };
 
 export const useSelectedLocation = () => {
   const [selectedLocation, setSelectedLocation] = useState<LatLng>();

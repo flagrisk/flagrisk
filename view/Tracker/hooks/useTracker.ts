@@ -19,7 +19,6 @@ export const useTracker = ({ ref }: { ref: React.RefObject<MapView | null> }) =>
   const bottomSheetRef = useRef<BottomSheet>(null);
   const snapPoints = useMemo(() => ['30%'], []);
 
-  const [addresses] = useState(['144 Brought Ave, Broomfield', '800 E 180H St, The Brone']);
   const updateSheetRef = useRef<BottomSheet>(null);
   const alertProfilingRef = useRef<AlertProfilingSheetRef>(null);
 
@@ -78,7 +77,6 @@ export const useTracker = ({ ref }: { ref: React.RefObject<MapView | null> }) =>
     bottomSheetRef,
     updateSheetRef,
     alertProfilingRef,
-    addresses,
     snapPoints,
     setSearchValue,
     setSelectedLocation,

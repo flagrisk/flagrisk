@@ -6,6 +6,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import MapView, { LatLng, Marker, Polyline } from 'react-native-maps';
 
 import { RiskUpdateSheet } from './RiskUpdateSheet';
+import { AddressesCard } from './components/AddressesCard';
 import { AlertProfilingSheet } from './components/AlertProfilingSheet/AlertProfilingSheet';
 import { SeverityTypeLabels } from './components/AlertProfilingSheet/constants';
 import { getDistanceLabel } from './components/AlertProfilingSheet/utils/getDistanceLabel';
@@ -33,7 +34,6 @@ export const Tracker = () => {
     bottomSheetRef,
     updateSheetRef,
     alertProfilingRef,
-    addresses,
     snapPoints,
     dangerLocation,
     openRiskProfilingSheet,
@@ -133,15 +133,11 @@ export const Tracker = () => {
                 </View>
               </View>
               <View style={styles.addressesContainer}>
-                {addresses.map((address, index) => (
-                  <View key={index} style={styles.addressRow}>
-                    <View style={styles.locationMarker}>
-                      <View style={[styles.markerDot, index === 1 && styles.selectedMarkerDot]} />
-                    </View>
-                    <Text style={styles.addressText}>{address}</Text>
-                  </View>
-                ))}
-                {addresses.length > 1 && <View style={styles.markerLine} />}
+                <AddressesCard
+                  selectedLocation={selectedLocation}
+                  dangerLocation={dangerLocation}
+                />
+
                 <TouchableOpacity style={styles.updateButton} onPress={handleUpdate}>
                   <Text style={styles.updateText}>Update</Text>
                 </TouchableOpacity>
@@ -153,15 +149,10 @@ export const Tracker = () => {
                 <Text style={styles.noRiskText}>No risk flagged</Text>
               </View>
               <View style={styles.addressesContainer}>
-                {addresses.map((address, index) => (
-                  <View key={index} style={styles.addressRow}>
-                    <View style={styles.locationMarker}>
-                      <View style={[styles.markerDot, index === 1 && styles.selectedMarkerDot]} />
-                    </View>
-                    <Text style={styles.addressText}>{address}</Text>
-                  </View>
-                ))}
-                {addresses.length > 1 && <View style={styles.markerLine} />}
+                <AddressesCard
+                  selectedLocation={selectedLocation}
+                  dangerLocation={dangerLocation}
+                />
               </View>
             </>
           )}
