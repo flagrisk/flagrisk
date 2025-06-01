@@ -108,7 +108,6 @@ export const useAlertProfilingSheet = ({
       return;
     }
 
-    // TODO: Implement send alert functionality
     onSubmit();
 
     bottomSheetRef.current?.dismiss();

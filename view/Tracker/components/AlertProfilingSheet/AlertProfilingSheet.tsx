@@ -18,6 +18,8 @@ import {
 import { useAlertProfilingSheet } from './hooks/useAlertProfilingSheet';
 import { styles } from './styles';
 
+import { useCreateAlert } from '~/services/database/alertRepository/useCreateAlert';
+
 export type AlertProfilingSheetRef = {
   expand: () => void;
   collapse: () => void;
@@ -50,6 +52,9 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef, AlertProfi
       ref,
       coordinates,
     });
+
+    const { isPending } = useCreateAlert();
+
     return (
       <>
         <BottomSheetModal
@@ -187,7 +192,7 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef, AlertProfi
               <TouchableOpacity
                 style={[styles.sendButton, (!form.risk || !form.severity) && styles.disabledButton]}
                 onPress={handleSendAlert}
-                disabled={!form.risk || !form.severity}>
+                disabled={!form.risk || !form.severity || isPending}>
                 <Text style={styles.sendButtonText}>Send Alert</Text>
               </TouchableOpacity>
             </View>

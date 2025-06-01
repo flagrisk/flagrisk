@@ -1,31 +1,31 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 import { LucidePencil } from 'lucide-react-native';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
-import MapView, { Marker, Polyline } from 'react-native-maps';
+import MapView, { LatLng, Marker, Polyline } from 'react-native-maps';
 
 import { RiskUpdateSheet } from './RiskUpdateSheet';
 import { AlertProfilingSheet } from './components/AlertProfilingSheet/AlertProfilingSheet';
+import { SeverityTypeLabels } from './components/AlertProfilingSheet/constants';
+import { getDistanceLabel } from './components/AlertProfilingSheet/utils/getDistanceLabel';
 import { SearchBar } from './components/SearchBar';
+import { useAlerts } from './hooks/useAlerts';
 import { useTracker } from './hooks/useTracker';
+import { useZoom } from './hooks/useZoom';
 import { styles } from './styles';
 
 export const Tracker = () => {
+  const mapRef = useRef<MapView>(null);
+
   const {
     selectedLocation,
-    riskInfo,
-    distance,
+    distanceFromDangerZone,
     searchValue,
     setSearchValue,
-    setDangerLocation,
-    setDistance,
-    setRiskInfo,
     setSelectedLocation,
     handleMapPress,
     handleGeolocate,
-    handleZoomIn,
-    handleZoomOut,
     handleUpdate,
     handleUpdateConfirm,
     handleUpdateCancel,
@@ -34,11 +34,20 @@ export const Tracker = () => {
     updateSheetRef,
     alertProfilingRef,
     addresses,
-    mapRef,
-    dangerLocation,
     snapPoints,
+    dangerLocation,
     openRiskProfilingSheet,
-  } = useTracker();
+  } = useTracker({
+    ref: mapRef,
+  });
+
+  const { handleZoomIn, handleZoomOut } = useZoom({ ref: mapRef });
+
+  const { alerts } = useAlerts();
+
+  useEffect(() => {
+    handleGeolocate();
+  }, [alerts]);
 
   return (
     <View style={styles.wrapper}>
@@ -59,7 +68,19 @@ export const Tracker = () => {
           <Polyline coordinates={selectedRoute} strokeColor="#cba" strokeWidth={5} />
         )}
         {selectedLocation && <Marker coordinate={selectedLocation} pinColor="blue" />}
-        {dangerLocation && <Marker coordinate={dangerLocation} pinColor="red" />}
+        {dangerLocation?.coordinates && (
+          <Marker coordinate={dangerLocation.coordinates} pinColor="red" />
+        )}
+        {alerts.map((alert) => (
+          <Marker
+            onPress={() => {
+              setSelectedLocation(alert.coordinates as LatLng);
+            }}
+            key={alert.id}
+            coordinate={alert.coordinates as LatLng}
+            pinColor="orange"
+          />
+        ))}
       </MapView>
       {/* Floating Buttons */}
       <View style={styles.fabContainer}>
@@ -88,26 +109,23 @@ export const Tracker = () => {
         handleIndicatorStyle={styles.modalIndicator}
         onClose={() => {
           bottomSheetRef.current?.close();
-          setDangerLocation(null);
-          setDistance(null);
-          setRiskInfo(null);
           setSelectedLocation(undefined);
         }}
         style={{ zIndex: 4000 }}>
         <BottomSheetView style={styles.sheetContainer}>
           <View style={styles.backgroundGradient} />
-          {riskInfo?.risk ? (
+          {dangerLocation?.risk ? (
             <>
               <View style={styles.riskContainer}>
                 <View style={styles.riskInfoContainer}>
-                  <Text style={styles.riskTitle}>
-                    You are {distance ? distance.toFixed(2) : '--'} km from a risk situation
-                  </Text>
+                  <Text style={styles.riskTitle}>{getDistanceLabel(distanceFromDangerZone)}</Text>
                   <View style={styles.severityRow}>
                     <View style={styles.severityIconContainer}>
                       <Ionicons name="videocam" size={13} color="#BAC84C" />
                     </View>
-                    <Text style={styles.severityText}>Severity: High</Text>
+                    <Text style={styles.severityText}>
+                      Severity: {SeverityTypeLabels[dangerLocation.severity]}
+                    </Text>
                   </View>
                 </View>
                 <View style={styles.expandButton}>

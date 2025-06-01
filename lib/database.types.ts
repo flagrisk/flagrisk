@@ -10,17 +10,17 @@ export type Database = {
           creator_id: string;
           id: string;
           medias: string[];
-          recipients: string;
+          recipients: string[];
           risk: string;
           severity: string;
         };
         Insert: {
           coordinates: Json;
           created_at?: string;
-          creator_id: string;
+          creator_id?: string;
           id?: string;
           medias: string[];
-          recipients: string;
+          recipients: string[];
           risk: string;
           severity: string;
         };
@@ -30,7 +30,7 @@ export type Database = {
           creator_id?: string;
           id?: string;
           medias?: string[];
-          recipients?: string;
+          recipients?: string[];
           risk?: string;
           severity?: string;
         };

@@ -104,6 +104,9 @@ dependencies:
   '@supabase/supabase-js':
     specifier: ^2.48.0
     version: 2.48.0
+  '@tanstack/react-query':
+    specifier: ^5.79.0
+    version: 5.79.0(react@19.0.0)
   class-variance-authority:
     specifier: ^0.7.1
     version: 0.7.1
@@ -4084,6 +4087,19 @@ packages:
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
+    dev: false
+
+  /@tanstack/query-core@5.79.0:
+    resolution: {integrity: sha512-s+epTqqLM0/TbJzMAK7OEhZIzh63P9sWz5HEFc5XHL4FvKQXQkcjI8F3nee+H/xVVn7mrP610nVXwOytTSYd0w==}
+    dev: false
+
+  /@tanstack/react-query@5.79.0(react@19.0.0):
+    resolution: {integrity: sha512-DjC4JIYZnYzxaTzbg3osOU63VNLP67dOrWet2cZvXgmgwAXNxfS52AMq86M5++ILuzW+BqTUEVMTjhrZ7/XBuA==}
+    peerDependencies:
+      react: ^18 || ^19
+    dependencies:
+      '@tanstack/query-core': 5.79.0
+      react: 19.0.0
     dev: false
 
   /@tybys/wasm-util@0.9.0:

@@ -20,7 +20,6 @@ export const UploadedMedia = ({
   media: AlertProfilingMedia;
   handleRemoveMedia: () => void;
 }) => {
-  console.log({ media });
   const filename = media.uri.split('/').pop() || '';
   const fileSize = getFileSize(media);
 
