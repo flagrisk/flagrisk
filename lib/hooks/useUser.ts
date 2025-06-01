@@ -56,5 +56,5 @@ export function useUser() {
     await fetchUser();
   };
 
-  return { user, loading, refreshUser };
+  return { user, loading, refreshUser, isConnected: !!user };
 }

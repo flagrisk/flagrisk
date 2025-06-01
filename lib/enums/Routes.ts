@@ -1,6 +1,6 @@
 import { Route } from 'expo-router';
 
-export const Routes: Record<string, Route> = {
+export const Routes = {
   SIGN_IN: '/signin',
   SIGN_UP: '/signup',
   SIGN_UP_SUCCESS: '/signup-success',
@@ -12,4 +12,4 @@ export const Routes: Record<string, Route> = {
   NOTIFICATIONS: '/notifications',
   TERMS_OF_USE: '/terms-of-use',
   PRIVACY_POLICY: '/privacy-policy',
-};
+} as const satisfies Record<string, Route>;
