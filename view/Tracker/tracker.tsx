@@ -8,7 +8,10 @@ import MapView, { LatLng, Marker, Polyline } from 'react-native-maps';
 import { RiskUpdateSheet } from './RiskUpdateSheet';
 import { AddressesCard } from './components/AddressesCard';
 import { AlertProfilingSheet } from './components/AlertProfilingSheet/AlertProfilingSheet';
-import { SeverityTypeLabels } from './components/AlertProfilingSheet/constants';
+import {
+  RiskTypeDescriptions,
+  SeverityTypeLabels,
+} from './components/AlertProfilingSheet/constants';
 import { getDistanceLabel } from './components/AlertProfilingSheet/utils/getDistanceLabel';
 import { SearchBar } from './components/SearchBar';
 import { useAlerts } from './hooks/useAlerts';
@@ -132,14 +135,17 @@ export const Tracker = () => {
                 </View>
               </View>
               <View style={styles.addressesContainer}>
+                <TouchableOpacity style={styles.updateButton} onPress={openUpdateSheet}>
+                  <Text style={styles.updateText}>Update</Text>
+                </TouchableOpacity>
+
                 <AddressesCard
                   selectedLocation={selectedLocation}
                   dangerLocation={dangerLocation}
                 />
-
-                <TouchableOpacity style={styles.updateButton} onPress={openUpdateSheet}>
-                  <Text style={styles.updateText}>Update</Text>
-                </TouchableOpacity>
+                <Text style={styles.riskDescription}>
+                  {RiskTypeDescriptions[dangerLocation?.risk]}
+                </Text>
               </View>
             </>
           ) : (

@@ -210,7 +210,7 @@ export const styles = StyleSheet.create({
   },
   updateText: {
     color: '#000',
-    fontSize: 16,
+    fontSize: 14,
   },
   zoomButton: {
     width: 30,
@@ -224,6 +224,11 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     opacity: 0.38,
-    backgroundColor: 'rgba(35, 42, 58, 0.72)',
+  },
+  riskDescription: {
+    color: '#fff',
+    fontSize: 16,
+    marginTop: 10,
+    textAlign: 'center',
   },
 });

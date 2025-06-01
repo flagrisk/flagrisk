@@ -17,7 +17,7 @@ export const useTracker = ({ ref }: { ref: React.RefObject<MapView | null> }) =>
 
   const [searchValue, setSearchValue] = useState('');
   const bottomSheetRef = useRef<BottomSheet>(null);
-  const snapPoints = useMemo(() => ['30%'], []);
+  const snapPoints = useMemo(() => ['40%'], []);
 
   const updateSheetRef = useRef<BottomSheet>(null);
   const alertProfilingRef = useRef<AlertProfilingSheetRef>(null);
