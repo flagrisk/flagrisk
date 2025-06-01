@@ -1,6 +1,7 @@
 import { Route } from 'expo-router';
 
 export const Routes = {
+  HOME: '/',
   SIGN_IN: '/signin',
   SIGN_UP: '/signup',
   SIGN_UP_SUCCESS: '/signup-success',

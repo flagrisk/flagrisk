@@ -12,7 +12,7 @@ import Toast from 'react-native-toast-message';
 import { useUser } from '~/lib/hooks/useUser';
 
 export default function RootLayout() {
-  useUser();
+  const { isConnected } = useUser();
   const [queryClient] = React.useState(() => new QueryClient());
 
   return (
@@ -146,12 +146,14 @@ export default function RootLayout() {
                 },
               }}
             />
-            <Stack.Screen
-              name="dashboard"
-              options={{
-                headerShown: false,
-              }}
-            />
+            <Stack.Protected guard={!isConnected}>
+              <Stack.Screen
+                name="dashboard"
+                options={{
+                  headerShown: false,
+                }}
+              />
+            </Stack.Protected>
             <Stack.Screen
               name="settings"
               options={{

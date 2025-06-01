@@ -5,7 +5,14 @@ import { useEffect, useState } from 'react';
 import { Routes } from '~/lib/enums/Routes';
 import { supabaseClient } from '~/lib/utils/supabaseClient';
 
-const nonProtectedRoutes = ['/signin', '/signup', '/signup-success', '/welcome'];
+const nonProtectedRoutes: string[] = [
+  Routes.HOME,
+  Routes.SIGN_IN,
+  Routes.SIGN_UP,
+  Routes.SIGN_UP_SUCCESS,
+  Routes.WELCOME,
+  Routes.TRACKER,
+];
 
 export function useUser() {
   const [user, setUser] = useState<UserResponse['data']['user'] | null>(null);
