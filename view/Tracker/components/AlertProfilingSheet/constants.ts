@@ -1,9 +1,16 @@
 export const RiskTypes: Record<string, string> = {
-  Theft: 'THEFT',
-  Assault: 'ASSAULT',
-  Suspicious: 'SUSPICIOUS',
+  Flood: 'FLOOD',
+  FireOutbreak: 'FIRE_OUTBREAK',
+  Kidnapping: 'KIDNAPPING',
+  TrafficJam: 'TRAFFIC_JAM',
+  Robbery: 'ROBBERY',
   Vandalism: 'VANDALISM',
-  Harassment: 'HARASSMENT',
+  Earthquakes: 'EARTHQUAKES',
+  Storms: 'STORMS',
+  Protest: 'PROTEST',
+  AnimalThreat: 'ANIMAL_THREAT',
+  Terrorism: 'TERRORISM',
+  ElectricalHazard: 'ELECTRICAL_HAZARD',
 };
 
 export const riskTypes = Object.values(RiskTypes) as RiskType[];
@@ -11,19 +18,33 @@ export const riskTypes = Object.values(RiskTypes) as RiskType[];
 export type RiskType = keyof typeof RiskTypes;
 
 export const RiskTypeLabels: Record<string, string> = {
-  [RiskTypes.Theft]: 'Theft',
-  [RiskTypes.Assault]: 'Assault',
-  [RiskTypes.Suspicious]: 'Suspicious Activity',
+  [RiskTypes.Flood]: 'Flood',
+  [RiskTypes.FireOutbreak]: 'Fire Outbreak',
+  [RiskTypes.Kidnapping]: 'Kidnapping',
+  [RiskTypes.TrafficJam]: 'Traffic Jam',
+  [RiskTypes.Robbery]: 'Robbery',
   [RiskTypes.Vandalism]: 'Vandalism',
-  [RiskTypes.Harassment]: 'Harassment',
+  [RiskTypes.Earthquakes]: 'Earthquakes',
+  [RiskTypes.Storms]: 'Storms',
+  [RiskTypes.Protest]: 'Protest',
+  [RiskTypes.AnimalThreat]: 'Animal Threat',
+  [RiskTypes.Terrorism]: 'Terrorism',
+  [RiskTypes.ElectricalHazard]: 'Electrical Hazard',
 };
 
 export const RiskTypeDescriptions: Record<string, string> = {
-  [RiskTypes.Theft]: 'Report theft or robbery incidents',
-  [RiskTypes.Assault]: 'Report physical assault or violence',
-  [RiskTypes.Suspicious]: 'Report suspicious behavior',
+  [RiskTypes.Flood]: 'Report flooding incidents or water-related emergencies',
+  [RiskTypes.FireOutbreak]: 'Report fire incidents or fire-related emergencies',
+  [RiskTypes.Kidnapping]: 'Report kidnapping or abduction incidents',
+  [RiskTypes.TrafficJam]: 'Report traffic congestion or road blockages',
+  [RiskTypes.Robbery]: 'Report robbery or theft incidents',
   [RiskTypes.Vandalism]: 'Report property damage or vandalism',
-  [RiskTypes.Harassment]: 'Report harassment or threatening behavior',
+  [RiskTypes.Earthquakes]: 'Report earthquake incidents or seismic activity',
+  [RiskTypes.Storms]: 'Report severe weather conditions or storms',
+  [RiskTypes.Protest]: 'Report protests or civil unrest',
+  [RiskTypes.AnimalThreat]: 'Report dangerous animal encounters or wildlife threats',
+  [RiskTypes.Terrorism]: 'Report suspected terrorist activities or threats',
+  [RiskTypes.ElectricalHazard]: 'Report electrical hazards or power-related emergencies',
 };
 
 export const SeverityTypes: Record<string, string> = {
