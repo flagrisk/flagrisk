@@ -83,7 +83,7 @@ export const Reviews = () => {
         <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
           <ArrowLeft size={24} color="white" />
         </TouchableOpacity>
-        <Text style={styles.title}>Risk Reviews</Text>
+        <Text style={styles.title}>Updates</Text>
       </View>
 
       {isLoading && <ActivityIndicator size="large" color="#BAC84C" />}
@@ -142,14 +142,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 20,
     paddingVertical: 16,
+    textAlign: 'center',
+    width: '100%',
   },
   backButton: {
-    marginRight: 16,
+    marginHorizontal: 16,
+    position: 'absolute',
   },
   title: {
     fontSize: 20,
     fontWeight: '600',
     color: '#FFFFFF',
+    textAlign: 'center',
+    width: '100%',
   },
   scrollView: {
     flex: 1,
