@@ -27,15 +27,14 @@ export const Tracker = () => {
     setSelectedLocation,
     handleMapPress,
     handleGeolocate,
-    handleUpdate,
-    handleUpdateConfirm,
-    handleUpdateCancel,
+    openUpdateSheet,
     selectedRoute,
     bottomSheetRef,
     updateSheetRef,
     alertProfilingRef,
     snapPoints,
     dangerLocation,
+    closeUpdateSheet,
     openRiskProfilingSheet,
   } = useTracker({
     ref: mapRef,
@@ -67,10 +66,10 @@ export const Tracker = () => {
         {selectedRoute.length === 2 && (
           <Polyline coordinates={selectedRoute} strokeColor="#cba" strokeWidth={5} />
         )}
-        {selectedLocation && <Marker coordinate={selectedLocation} pinColor="blue" />}
         {dangerLocation?.coordinates && (
-          <Marker coordinate={dangerLocation.coordinates} pinColor="red" />
+          <Marker key={dangerLocation.id} coordinate={dangerLocation.coordinates} pinColor="red" />
         )}
+        {selectedLocation && <Marker coordinate={selectedLocation} pinColor="blue" />}
         {alerts.map((alert) => (
           <Marker
             onPress={() => {
@@ -138,7 +137,7 @@ export const Tracker = () => {
                   dangerLocation={dangerLocation}
                 />
 
-                <TouchableOpacity style={styles.updateButton} onPress={handleUpdate}>
+                <TouchableOpacity style={styles.updateButton} onPress={openUpdateSheet}>
                   <Text style={styles.updateText}>Update</Text>
                 </TouchableOpacity>
               </View>
@@ -161,9 +160,8 @@ export const Tracker = () => {
 
       <RiskUpdateSheet
         bottomSheetRef={updateSheetRef}
-        onClose={() => updateSheetRef.current?.close()}
-        onUpdate={handleUpdateConfirm}
-        onCancel={handleUpdateCancel}
+        onClose={closeUpdateSheet}
+        alert={dangerLocation}
       />
 
       <AlertProfilingSheet ref={alertProfilingRef} coordinates={selectedLocation} />

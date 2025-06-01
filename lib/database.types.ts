@@ -12,6 +12,7 @@ export type Database = {
           medias: string[];
           recipients: string[];
           risk: string;
+          riskState: string;
           severity: string;
         };
         Insert: {
@@ -22,6 +23,7 @@ export type Database = {
           medias: string[];
           recipients: string[];
           risk: string;
+          riskState?: string;
           severity: string;
         };
         Update: {
@@ -32,6 +34,7 @@ export type Database = {
           medias?: string[];
           recipients?: string[];
           risk?: string;
+          riskState?: string;
           severity?: string;
         };
         Relationships: [];

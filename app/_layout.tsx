@@ -13,7 +13,8 @@ import { useUser } from '~/lib/hooks/useUser';
 
 export default function RootLayout() {
   useUser();
-  const queryClient = new QueryClient();
+  const [queryClient] = React.useState(() => new QueryClient());
+
   return (
     <QueryClientProvider client={queryClient}>
       <GestureHandlerRootView style={{ flex: 1 }}>

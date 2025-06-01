@@ -47,3 +47,10 @@ export const SeverityTypeColors: Record<string, string> = {
   [SeverityTypes.Medium]: '#FFA64A',
   [SeverityTypes.Low]: '#4AFF4A',
 };
+
+export const RiskState = {
+  Pending: 'PENDING',
+  Resolved: 'RESOLVED',
+} as const;
+
+export type RiskStateType = keyof typeof RiskState;

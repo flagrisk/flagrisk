@@ -43,20 +43,12 @@ export const useTracker = ({ ref }: { ref: React.RefObject<MapView | null> }) =>
 
   // Center map on user location
 
-  const handleUpdate = () => {
-    // Close the current sheet and open the update sheet
-    bottomSheetRef.current?.close();
+  const closeUpdateSheet = () => {
+    updateSheetRef.current?.close();
+  };
+
+  const openUpdateSheet = () => {
     updateSheetRef.current?.expand();
-  };
-
-  const handleUpdateConfirm = () => {
-    updateSheetRef.current?.close();
-    // Add your update logic here
-  };
-
-  const handleUpdateCancel = () => {
-    updateSheetRef.current?.close();
-    bottomSheetRef.current?.expand();
   };
 
   const openRiskProfilingSheet = () => {
@@ -83,9 +75,8 @@ export const useTracker = ({ ref }: { ref: React.RefObject<MapView | null> }) =>
     setUserLocation,
     handleMapPress,
     handleGeolocate,
-    handleUpdate,
-    handleUpdateConfirm,
-    handleUpdateCancel,
+    openUpdateSheet,
+    closeUpdateSheet,
     openRiskProfilingSheet,
   };
 };

@@ -1,28 +1,45 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import BottomSheet, { BottomSheetView, BottomSheetModal } from '@gorhom/bottom-sheet';
+import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 import { BottomSheetMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
+import { RiskState } from './components/AlertProfilingSheet/constants';
+import { Alert } from './types';
+
+import { useUpdateRisk } from '~/services/database/alertRepository/useUpdateRisk';
+
 interface RiskUpdateSheetProps {
   bottomSheetRef: React.RefObject<BottomSheetMethods | null>;
   onClose: () => void;
-  onUpdate: () => void;
-  onCancel: () => void;
+  alert?: Alert;
 }
 
 export const RiskUpdateSheet: React.FC<RiskUpdateSheetProps> = ({
   bottomSheetRef,
   onClose,
-  onUpdate,
-  onCancel,
+  alert,
 }) => {
   const router = useRouter();
+
+  const { updateRisk, isPending } = useUpdateRisk();
+
+  if (!alert) {
+    return null;
+  }
 
   const handleFeedbackPress = () => {
     onClose();
     router.push('/reviews');
+  };
+
+  const onRiskResolved = () => {
+    updateRisk({
+      id: alert.id,
+      riskState: RiskState.Resolved,
+    });
+    onClose();
   };
 
   return (
@@ -50,10 +67,13 @@ export const RiskUpdateSheet: React.FC<RiskUpdateSheetProps> = ({
             </View>
 
             <View style={styles.buttonContainer}>
-              <TouchableOpacity style={styles.noButton} onPress={onCancel}>
+              <TouchableOpacity
+                disabled={isPending}
+                style={styles.noButton}
+                onPress={onRiskResolved}>
                 <Text style={styles.noButtonText}>No</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={styles.yesButton} onPress={onUpdate}>
+              <TouchableOpacity disabled={isPending} style={styles.yesButton} onPress={onClose}>
                 <Text style={styles.yesButtonText}>Yes</Text>
               </TouchableOpacity>
             </View>

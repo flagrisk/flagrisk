@@ -19,18 +19,26 @@ type AlertProfilingForm = {
   coordinates?: LatLng;
 };
 
+const formInitialState: AlertProfilingForm = {
+  risk: undefined,
+  severity: undefined,
+  recipients: [],
+  medias: [],
+  coordinates: undefined,
+};
+
 export const useAlertProfilingForm = () => {
   const { createAlert } = useCreateAlert();
   const [form, setForm] = useState<AlertProfilingForm>({
-    risk: undefined,
-    severity: undefined,
-    recipients: [],
-    medias: [],
-    coordinates: undefined,
+    ...formInitialState,
   });
 
   const handleFormChange = (field: keyof AlertProfilingForm, value: unknown) => {
     setForm({ ...form, [field]: value });
+  };
+
+  const resetForm = () => {
+    setForm(formInitialState);
   };
 
   const onSubmit = () => {
@@ -46,6 +54,8 @@ export const useAlertProfilingForm = () => {
       medias: [],
       coordinates: form.coordinates,
     });
+
+    resetForm();
   };
 
   return { form, handleFormChange, onSubmit };
