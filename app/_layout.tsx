@@ -146,14 +146,12 @@ export default function RootLayout() {
                 },
               }}
             />
-            <Stack.Protected guard={!isConnected}>
-              <Stack.Screen
-                name="dashboard"
-                options={{
-                  headerShown: false,
-                }}
-              />
-            </Stack.Protected>
+            <Stack.Screen
+              name="dashboard"
+              options={{
+                headerShown: false,
+              }}
+            />
             <Stack.Screen
               name="settings"
               options={{

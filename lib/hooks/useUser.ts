@@ -24,7 +24,9 @@ export function useUser() {
     const { data: authListener } = supabaseClient.auth.onAuthStateChange(
       (event: string, session) => {
         if (session && nonProtectedRoutes.includes(pathname)) {
-          router.push(Routes.TRACKER);
+          if (pathname !== Routes.HOME) {
+            router.push(Routes.TRACKER);
+          }
         }
 
         if (!session && !nonProtectedRoutes.includes(pathname)) {
