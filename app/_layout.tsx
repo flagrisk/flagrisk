@@ -227,6 +227,12 @@ export default function RootLayout() {
                 headerShown: false,
               }}
             />
+            <Stack.Screen
+              name="subscription"
+              options={{
+                headerShown: false,
+              }}
+            />
           </Stack>
 
           <Toast />
