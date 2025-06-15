@@ -1,5 +1,7 @@
-import { Redirect } from 'expo-router';
+import React from 'react';
 
-export default function Home() {
-  return <Redirect href="/tracker" />;
+import { Tracker } from '~/view/Tracker/tracker';
+
+export default function TrackerPage() {
+  return <Tracker />;
 }

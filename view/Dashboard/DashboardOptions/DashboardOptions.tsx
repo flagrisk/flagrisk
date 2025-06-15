@@ -2,6 +2,8 @@ import { useRouter } from 'expo-router';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import SvgUri from 'react-native-svg-uri';
 
+import { Routes } from '~/lib/enums/Routes';
+
 const trackerStyle = {
   width: 50,
   height: 50,
@@ -18,7 +20,7 @@ export const DashboardOptions = () => {
         <View style={styles.column}>
           <TouchableOpacity
             style={[styles.card, styles.trackerCard]}
-            onPress={() => router.navigate('/tracker')}>
+            onPress={() => router.navigate(Routes.TRACKER)}>
             <SvgUri source={require('assets/tracker.svg')} {...trackerStyle} />
             <Text style={styles.cardText}>Tracker</Text>
           </TouchableOpacity>
@@ -34,7 +36,7 @@ export const DashboardOptions = () => {
         <View style={styles.column}>
           <TouchableOpacity
             style={[styles.card, styles.alarmCard]}
-            onPress={() => router.navigate('/tracker?showAlertProfiling=true')}>
+            onPress={() => router.navigate(`${Routes.TRACKER}?showAlertProfiling=true`)}>
             <SvgUri source={require('assets/alarm.svg')} {...trackerStyle} />
             <Text style={styles.cardText}>Alarm</Text>
           </TouchableOpacity>

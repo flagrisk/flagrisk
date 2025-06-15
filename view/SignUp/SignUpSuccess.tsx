@@ -4,6 +4,7 @@ import { View, StyleSheet, Image } from 'react-native';
 
 import { Button } from '~/components/ui/button';
 import { Text } from '~/components/ui/text';
+import { Routes } from '~/lib/enums/Routes';
 
 interface SignUpSuccessScreenProps {
   style?: object;
@@ -31,7 +32,7 @@ export const SignUpSuccessScreen = ({ style }: SignUpSuccessScreenProps) => {
       <View style={styles.footer}>
         <Button
           onPress={() => {
-            router.push('/signin');
+            router.replace(Routes.SIGN_IN);
           }}
           style={styles.signInButton}>
           <Text style={styles.buttonText}>Sign In</Text>

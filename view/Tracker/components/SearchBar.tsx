@@ -6,6 +6,7 @@ import { View, TextInput, TouchableOpacity } from 'react-native';
 import { styles } from '../styles';
 
 import { Routes } from '~/lib/enums/Routes';
+import { useUser } from '~/lib/hooks/useUser';
 
 export const SearchBar = ({
   searchValue,
@@ -15,13 +16,18 @@ export const SearchBar = ({
   setSearchValue: (value: string) => void;
 }) => {
   const router = useRouter();
+  const { isConnected } = useUser();
 
   const onGoBack = () => {
     if (router.canGoBack()) {
       router.back();
-    } else {
-      router.navigate(Routes.DASHBOARD);
+      return;
     }
+    if (isConnected) {
+      router.navigate(Routes.DASHBOARD);
+      return;
+    }
+    router.navigate(Routes.SIGN_IN);
   };
 
   return (

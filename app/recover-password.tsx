@@ -1,5 +1,5 @@
 import { RecoverPasswordScreen } from '~/view/RecoverPassword/RecoverPasswordScreen';
 
-export default function CreateAccount() {
+export default function RecoverPassword() {
   return <RecoverPasswordScreen />;
 }

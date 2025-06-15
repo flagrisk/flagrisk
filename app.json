@@ -3,7 +3,6 @@
     "name": "flagrisk",
     "slug": "flagrisk",
     "version": "1.0.0",
-
     "scheme": "flagrisk",
     "web": {
       "bundler": "metro",
@@ -62,6 +61,7 @@
       }
     },
     "android": {
+      "package": "com.flagrisk.app",
       "userInterfaceStyle": "automatic",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",

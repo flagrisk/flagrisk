@@ -128,6 +128,9 @@ dependencies:
   expo-asset:
     specifier: ~11.1.5
     version: 11.1.5(expo@53.0.9)(react-native@0.79.2)(react@19.0.0)
+  expo-auth-session:
+    specifier: ^6.2.0
+    version: 6.2.0(expo@53.0.9)(react-native@0.79.2)(react@19.0.0)
   expo-camera:
     specifier: ^16.1.6
     version: 16.1.6(expo@53.0.9)(react-native-web@0.20.0)(react-native@0.79.2)(react@19.0.0)
@@ -6580,6 +6583,14 @@ packages:
     resolution: {integrity: sha512-87OpwcEiMia/DeiKFzaQNBNFeN3XkkpYIh9FyOqq5mS2oKv3CBE67PXoEKcr6nodWdXNogTiQ0jE2NGuoffXPw==}
     dev: false
 
+  /expo-application@6.1.4(expo@53.0.9):
+    resolution: {integrity: sha512-jXVZb3llTQ5j4C/I03GxKjujmhKex9Xo5JDZo/pRjScHSr4NoeMjPKWThyWVlWDM1v5YSEcsRJebVfTvq9SR5Q==}
+    peerDependencies:
+      expo: '*'
+    dependencies:
+      expo: 53.0.9(@babel/core@7.26.0)(react-native@0.79.2)(react@19.0.0)
+    dev: false
+
   /expo-asset@11.1.5(expo@53.0.9)(react-native@0.79.2)(react@19.0.0):
     resolution: {integrity: sha512-GEQDCqC25uDBoXHEnXeBuwpeXvI+3fRGvtzwwt0ZKKzWaN+TgeF8H7c76p3Zi4DfBMFDcduM0CmOvJX+yCCLUQ==}
     peerDependencies:
@@ -6593,6 +6604,25 @@ packages:
       react: 19.0.0
       react-native: 0.79.2(@babel/core@7.26.0)(@types/react@19.0.14)(react@19.0.0)
     transitivePeerDependencies:
+      - supports-color
+    dev: false
+
+  /expo-auth-session@6.2.0(expo@53.0.9)(react-native@0.79.2)(react@19.0.0):
+    resolution: {integrity: sha512-oxeyct1gYFtkP6IajckbNAXcNq3F4+9trmr7tAGMQXjX7ghilmOWVizBONDXA7BWZQ/UTJoBYnKgvZyMB/54cg==}
+    peerDependencies:
+      react: '*'
+      react-native: '*'
+    dependencies:
+      expo-application: 6.1.4(expo@53.0.9)
+      expo-constants: 17.1.6(expo@53.0.9)(react-native@0.79.2)
+      expo-crypto: 14.1.5(expo@53.0.9)
+      expo-linking: 7.1.5(expo@53.0.9)(react-native@0.79.2)(react@19.0.0)
+      expo-web-browser: 14.1.6(expo@53.0.9)(react-native@0.79.2)
+      invariant: 2.2.4
+      react: 19.0.0
+      react-native: 0.79.2(@babel/core@7.26.0)(@types/react@19.0.14)(react@19.0.0)
+    transitivePeerDependencies:
+      - expo
       - supports-color
     dev: false
 
@@ -6626,6 +6656,15 @@ packages:
       react-native: 0.79.2(@babel/core@7.26.0)(@types/react@19.0.14)(react@19.0.0)
     transitivePeerDependencies:
       - supports-color
+    dev: false
+
+  /expo-crypto@14.1.5(expo@53.0.9):
+    resolution: {integrity: sha512-ZXJoUMoUeiMNEoSD4itItFFz3cKrit6YJ/BR0hjuwNC+NczbV9rorvhvmeJmrU9O2cFQHhJQQR1fjQnt45Vu4Q==}
+    peerDependencies:
+      expo: '*'
+    dependencies:
+      base64-js: 1.5.1
+      expo: 53.0.9(@babel/core@7.26.0)(react-native@0.79.2)(react@19.0.0)
     dev: false
 
   /expo-dev-client@5.1.8(expo@53.0.9):

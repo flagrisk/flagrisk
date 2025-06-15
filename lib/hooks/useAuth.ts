@@ -1,3 +1,5 @@
+import { makeRedirectUri } from 'expo-auth-session';
+import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
@@ -5,6 +7,15 @@ import { showMessage } from '../utils/showMessage';
 import { supabaseClient } from '../utils/supabaseClient';
 
 import { LoginMethod } from '~/types/types';
+
+const getRedirectUrl = (path: string) => {
+  const redirectUri = makeRedirectUri({
+    scheme: Constants.expoConfig?.scheme as string,
+    path,
+  });
+
+  return redirectUri;
+};
 
 export function useAuth() {
   const [loading, setLoading] = useState(false);
@@ -31,6 +42,7 @@ export function useAuth() {
           data: {
             fullName,
           },
+          emailRedirectTo: getRedirectUrl(''),
         },
       });
 
@@ -145,7 +157,9 @@ export function useAuth() {
 
   const forgotPassword = async (identifier: string, method: LoginMethod) => {
     try {
-      const { error } = await supabaseClient.auth.resetPasswordForEmail(identifier);
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(identifier, {
+        redirectTo: getRedirectUrl('recover-password'),
+      });
 
       if (error) {
         showMessage({
