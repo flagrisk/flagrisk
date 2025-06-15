@@ -1,12 +1,5 @@
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
-import React, {
-  forwardRef,
-  useCallback,
-  useImperativeHandle,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import React, { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { EmailForm } from './EmailForm';
@@ -34,6 +27,8 @@ const checkUserExists = (email: string): boolean => {
 
 type FormMode = 'options' | 'add' | 'invite' | 'email';
 
+const snapPoints = ['50%', '90%'];
+
 export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetProps>(
   ({ onPhonebookPress, onAddContact, isInvite: initialIsInvite = false }, ref) => {
     const bottomSheetRef = useRef<BottomSheet>(null);
@@ -42,17 +37,20 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
     const [phone, setPhone] = useState('');
     const [email, setEmail] = useState('');
     const [isEmailInvite, setIsEmailInvite] = useState(false);
-    const snapPoints = useMemo(() => ['45%'], []);
+
+    const handleFocus = useCallback(() => {
+      bottomSheetRef.current?.snapToIndex(1);
+    }, [bottomSheetRef]);
 
     useImperativeHandle(ref, () => ({
       expand: () => {
-        bottomSheetRef.current?.expand();
+        bottomSheetRef.current?.snapToIndex(0);
       },
       prefillContact: (contactName: string, contactPhone: string) => {
         setName(contactName);
         setPhone(contactPhone);
         setFormMode('add');
-        bottomSheetRef.current?.expand();
+        bottomSheetRef.current?.snapToIndex(0);
       },
       isEmailInvite,
     }));
@@ -68,6 +66,7 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
 
     const handleEmailPress = useCallback(() => {
       setFormMode('email');
+      bottomSheetRef.current?.snapToIndex(0);
     }, []);
 
     const handleAddContact = useCallback(() => {
@@ -120,6 +119,7 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
               email={email}
               setEmail={setEmail}
               onAddContact={handleAddContact}
+              onFocus={handleFocus}
             />
           );
         case 'add':
@@ -130,6 +130,7 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
               phone={phone}
               setPhone={setPhone}
               onAddContact={handleAddContact}
+              onFocus={handleFocus}
             />
           );
         default:
@@ -145,7 +146,9 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
         onChange={handleSheetChanges}
         enablePanDownToClose
         backgroundStyle={styles.modalContent}
-        handleIndicatorStyle={styles.modalIndicator}>
+        handleIndicatorStyle={styles.modalIndicator}
+        keyboardBehavior="interactive"
+        android_keyboardInputMode="adjustPan">
         <BottomSheetView style={styles.bottomSheetContent}>{renderContent()}</BottomSheetView>
       </BottomSheet>
     );

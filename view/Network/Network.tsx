@@ -115,7 +115,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.2,
     shadowRadius: 50,
     elevation: 5,
-    zIndex: 50,
   },
   iconCircle: {
     width: 24,

@@ -16,9 +16,17 @@ interface PhoneFormProps {
   phone: string;
   setPhone: (phone: string) => void;
   onAddContact: () => void;
+  onFocus: () => void;
 }
 
-export const PhoneForm = ({ name, setName, phone, setPhone, onAddContact }: PhoneFormProps) => (
+export const PhoneForm = ({
+  name,
+  setName,
+  phone,
+  setPhone,
+  onAddContact,
+  onFocus,
+}: PhoneFormProps) => (
   <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
     <View>
       <Text style={styles.modalTitle}>Add Contact</Text>
@@ -32,6 +40,7 @@ export const PhoneForm = ({ name, setName, phone, setPhone, onAddContact }: Phon
             value={name}
             onChangeText={setName}
             returnKeyType="next"
+            onFocus={onFocus}
           />
         </View>
 
@@ -46,6 +55,7 @@ export const PhoneForm = ({ name, setName, phone, setPhone, onAddContact }: Phon
             keyboardType="phone-pad"
             returnKeyType="done"
             onSubmitEditing={Keyboard.dismiss}
+            onFocus={onFocus}
           />
         </View>
 

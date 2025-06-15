@@ -16,9 +16,17 @@ interface EmailFormProps {
   email: string;
   setEmail: (email: string) => void;
   onAddContact: () => void;
+  onFocus: () => void;
 }
 
-export const EmailForm = ({ name, setName, email, setEmail, onAddContact }: EmailFormProps) => (
+export const EmailForm = ({
+  name,
+  setName,
+  email,
+  setEmail,
+  onAddContact,
+  onFocus,
+}: EmailFormProps) => (
   <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
     <View>
       <Text style={styles.modalTitle}>Add Contact</Text>
@@ -32,6 +40,7 @@ export const EmailForm = ({ name, setName, email, setEmail, onAddContact }: Emai
             value={name}
             onChangeText={setName}
             returnKeyType="next"
+            onFocus={onFocus}
           />
         </View>
 
@@ -47,6 +56,7 @@ export const EmailForm = ({ name, setName, email, setEmail, onAddContact }: Emai
             autoCapitalize="none"
             returnKeyType="done"
             onSubmitEditing={Keyboard.dismiss}
+            onFocus={onFocus}
           />
         </View>
 
