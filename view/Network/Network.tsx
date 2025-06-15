@@ -9,7 +9,7 @@ import { AddContactSheet, AddContactSheetRef } from './components/AddContactShee
 import { ContactList } from './components/ContactList';
 import { useNetwork } from './hooks/useNetwork';
 import { NetworkTypeWithAvatar } from './types';
-import { generateAvatarUrl } from './utils/generateAvartar';
+import { generateAvatarUrl } from '../../lib/utils/generateAvartar';
 
 export const Network = () => {
   const router = useRouter();

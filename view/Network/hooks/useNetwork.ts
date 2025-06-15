@@ -2,12 +2,17 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { NetworkTypeWithAvatar } from '../types';
 
+import { NetworkInvitationStatus } from '~/lib/enums/NetworkInvitationStatus';
 import { useUser } from '~/lib/hooks/useUser';
 import { supabaseClient } from '~/lib/utils/supabaseClient';
 
 export const NETWORK_QUERY_KEY = ['network'];
 
-export const useNetwork = () => {
+type UseNetworkParams = {
+  status?: NetworkInvitationStatus;
+};
+
+export const useNetwork = (params: UseNetworkParams = {}) => {
   const { user } = useUser();
   const userId = user?.id;
   const { data: contacts = [], isLoading } = useQuery({
@@ -19,10 +24,15 @@ export const useNetwork = () => {
         return [];
       }
 
-      const { data, error } = await supabaseClient
-        .from('networks')
-        .select('*')
-        .eq('sender_id', userId);
+      const query = supabaseClient.from('networks').select('*');
+
+      if (params.status) {
+        query.eq('status', params.status);
+      } else {
+        query.or(`sender_id.eq.${userId},status.eq.${NetworkInvitationStatus.ACCEPTED}`);
+      }
+
+      const { data, error } = await query;
 
       if (error) {
         throw error;

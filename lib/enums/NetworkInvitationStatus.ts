@@ -12,3 +12,9 @@ export const NetworkInvitationStatusToMessage = {
   [NetworkInvitationStatus.ACCEPTED]: 'Connected',
   [NetworkInvitationStatus.REJECTED]: 'Rejected',
 } as const;
+
+export const NetworkInvitationStatusToLabel = {
+  [NetworkInvitationStatus.PENDING]: 'Pending',
+  [NetworkInvitationStatus.ACCEPTED]: 'Accepted',
+  [NetworkInvitationStatus.REJECTED]: 'Rejected',
+} as const;

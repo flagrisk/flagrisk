@@ -1,7 +1,9 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 
 import { NetworkInvitationStatus } from '~/lib/enums/NetworkInvitationStatus';
 import { supabaseClient } from '~/lib/utils/supabaseClient';
+import { useInvalidateNetwork } from '~/view/Network/hooks/useNetwork';
+import { useInvalidateNotifications } from '~/view/Notifications/hooks/useNotifications';
 
 type UpdateNetworkStatusParams = {
   senderId: string;
@@ -9,7 +11,8 @@ type UpdateNetworkStatusParams = {
 };
 
 export const useUpdateNetworkStatus = () => {
-  const queryClient = useQueryClient();
+  const { invalidateNetwork } = useInvalidateNetwork();
+  const { invalidateNotifications } = useInvalidateNotifications();
 
   return useMutation({
     mutationFn: async ({ senderId, status }: UpdateNetworkStatusParams) => {
@@ -27,9 +30,8 @@ export const useUpdateNetworkStatus = () => {
       return data;
     },
     onSuccess: () => {
-      // Invalidate both networks and notifications queries
-      queryClient.invalidateQueries({ queryKey: ['networks'] });
-      queryClient.invalidateQueries({ queryKey: ['notifications'] });
+      invalidateNetwork();
+      invalidateNotifications();
     },
   });
 };

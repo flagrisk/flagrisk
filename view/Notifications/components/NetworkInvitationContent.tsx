@@ -1,5 +1,6 @@
+import { router } from 'expo-router';
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 
 import { Notification } from '../types';
 
@@ -9,25 +10,16 @@ import {
   NotificationTypeColor,
   NotificationTypeToMessage,
 } from '~/lib/enums/NotificationType';
+import { Routes } from '~/lib/enums/Routes';
 import { useUpdateNetworkStatus } from '~/services/database/networkRepository/useUpdateNetworkStatus';
 
 type Props = {
   notification: Notification;
-  onAccept?: () => void;
-  onReject?: () => void;
   onBackToNotifications?: () => void;
 };
 
-export const NetworkInvitationContent = ({
-  notification,
-  onAccept,
-  onReject,
-  onBackToNotifications,
-}: Props) => {
+export const NetworkInvitationContent = ({ notification, onBackToNotifications }: Props) => {
   const { mutate: updateNetworkStatus } = useUpdateNetworkStatus();
-  const [invitationState, setInvitationState] = React.useState<NetworkInvitationStatus>(
-    NetworkInvitationStatus.PENDING
-  );
 
   const riskType = notification.risk_type as NotificationType;
 
@@ -36,8 +28,8 @@ export const NetworkInvitationContent = ({
       { senderId: notification.sender_id, status: NetworkInvitationStatus.ACCEPTED },
       {
         onSuccess: () => {
-          setInvitationState(NetworkInvitationStatus.ACCEPTED);
-          onAccept?.();
+          Alert.alert('Invitation status updated', 'You have accepted the invitation');
+          router.navigate(Routes.NETWORK);
         },
       }
     );
@@ -48,36 +40,14 @@ export const NetworkInvitationContent = ({
       { senderId: notification.sender_id, status: NetworkInvitationStatus.REJECTED },
       {
         onSuccess: () => {
-          setInvitationState(NetworkInvitationStatus.REJECTED);
-          onReject?.();
+          Alert.alert('Invitation status updated', 'You have rejected the invitation');
+          router.navigate(Routes.NETWORK);
         },
       }
     );
   };
 
   const senderName = notification.sender_id;
-
-  if (invitationState && invitationState !== NetworkInvitationStatus.PENDING) {
-    return (
-      <View style={styles.resultContainer}>
-        <View style={styles.checkCircle}>
-          <Text style={styles.checkCircleText}>✓</Text>
-        </View>
-        <Text style={styles.resultText}>
-          {invitationState === NetworkInvitationStatus.ACCEPTED
-            ? `You are now part of ${senderName}'s network`
-            : 'You have declined this invite'}
-        </Text>
-        <TouchableOpacity style={styles.resultBackButton} onPress={onBackToNotifications}>
-          <Text style={styles.backButtonText}>
-            {invitationState === NetworkInvitationStatus.ACCEPTED
-              ? 'Back to Notifications'
-              : 'Back to Networks'}
-          </Text>
-        </TouchableOpacity>
-      </View>
-    );
-  }
 
   return (
     <>

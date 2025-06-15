@@ -12,4 +12,5 @@ export const Routes = {
   NOTIFICATIONS: '/notifications',
   TERMS_OF_USE: '/terms-of-use',
   PRIVACY_POLICY: '/privacy-policy',
+  NETWORK: '/network',
 } as const satisfies Record<string, Route>;

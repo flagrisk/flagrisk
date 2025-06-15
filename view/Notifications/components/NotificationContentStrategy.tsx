@@ -8,8 +8,6 @@ import { NotificationType } from '~/lib/enums/NotificationType';
 
 type NotificationContentProps = {
   notification: Notification;
-  onAccept?: () => void;
-  onReject?: () => void;
   onCall?: () => void;
   onBackToNotifications?: () => void;
 };
@@ -18,8 +16,6 @@ const notificationContentMap = {
   [NotificationType.NETWORK_INVITATION]: (props: NotificationContentProps) => (
     <NetworkInvitationContent
       notification={props.notification}
-      onAccept={props.onAccept}
-      onReject={props.onReject}
       onBackToNotifications={props.onBackToNotifications}
     />
   ),

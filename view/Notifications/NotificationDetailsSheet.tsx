@@ -12,14 +12,12 @@ export type NotificationDetailsSheetRef = {
 
 type Props = {
   notification: Notification;
-  onAccept?: () => void;
-  onReject?: () => void;
   onCall?: () => void;
   onBackToNotifications?: () => void;
 };
 
 export const NotificationDetailsSheet = forwardRef<NotificationDetailsSheetRef, Props>(
-  ({ notification, onAccept, onReject, onCall, onBackToNotifications }, ref) => {
+  ({ notification, onCall, onBackToNotifications }, ref) => {
     const bottomSheetRef = React.useRef<BottomSheet>(null);
     const snapPoints = useMemo(() => ['50%'], []);
 
@@ -47,8 +45,6 @@ export const NotificationDetailsSheet = forwardRef<NotificationDetailsSheetRef, 
         <BottomSheetView style={styles.container}>
           {getNotificationContent({
             notification,
-            onAccept,
-            onReject,
             onCall,
             onBackToNotifications,
           })}
