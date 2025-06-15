@@ -3,22 +3,18 @@ import { Phone } from 'lucide-react-native';
 import React, { useCallback, useMemo, forwardRef, useImperativeHandle } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 
+import { Notification } from './types';
+
+import {
+  NotificationType,
+  NotificationTypeColor,
+  NotificationTypeToMessage,
+} from '~/lib/enums/NotificationType';
+
 export type NotificationDetailsSheetRef = {
   expand: () => void;
   collapse: () => void;
 };
-
-type NotificationType = 'RISK_FLAG' | 'NETWORK_INVITATION';
-
-interface Notification {
-  id: number;
-  name: string;
-  message: string;
-  time: string;
-  color: string;
-  type: NotificationType;
-  networkName?: string;
-}
 
 type Props = {
   notification: Notification;
@@ -30,6 +26,8 @@ export const NotificationDetailsSheet = forwardRef<NotificationDetailsSheetRef, 
   ({ notification, onAccept, onReject }, ref) => {
     const bottomSheetRef = React.useRef<BottomSheet>(null);
     const snapPoints = useMemo(() => ['50%'], []);
+
+    const senderName = notification.sender_id;
 
     useImperativeHandle(ref, () => ({
       expand: () => {
@@ -45,21 +43,25 @@ export const NotificationDetailsSheet = forwardRef<NotificationDetailsSheetRef, 
     }, []);
 
     const renderContent = () => {
-      if (notification.type === 'NETWORK_INVITATION') {
+      if (notification.risk_type === NotificationType.NETWORK_INVITATION) {
         return (
           <>
             <View style={styles.header}>
-              <View style={[styles.avatar, { backgroundColor: notification.color }]}>
+              <View
+                style={[
+                  styles.avatar,
+                  { backgroundColor: NotificationTypeColor[notification.risk_type] },
+                ]}>
                 <Text style={styles.avatarText}>
-                  {notification.name
+                  {senderName
                     .split(' ')
                     .map((w) => w[0])
                     .join('')}
                 </Text>
               </View>
-              <Text style={styles.title}>{notification.name}</Text>
+              <Text style={styles.title}>{senderName}</Text>
               <Text style={styles.subtitle}>
-                {notification.message} {notification.networkName}
+                {NotificationTypeToMessage[notification.risk_type]} {senderName}
               </Text>
             </View>
 
@@ -78,16 +80,20 @@ export const NotificationDetailsSheet = forwardRef<NotificationDetailsSheetRef, 
       return (
         <>
           <View style={styles.header}>
-            <View style={[styles.avatar, { backgroundColor: notification.color }]}>
+            <View
+              style={[
+                styles.avatar,
+                { backgroundColor: NotificationTypeColor[notification.risk_type] },
+              ]}>
               <Text style={styles.avatarText}>
-                {notification.name
+                {senderName
                   .split(' ')
                   .map((w) => w[0])
                   .join('')}
               </Text>
             </View>
-            <Text style={styles.title}>{notification.name}</Text>
-            <Text style={styles.subtitle}>{notification.message}</Text>
+            <Text style={styles.title}>{senderName}</Text>
+            <Text style={styles.subtitle}>{NotificationTypeToMessage[notification.risk_type]}</Text>
           </View>
 
           <View style={styles.content}>

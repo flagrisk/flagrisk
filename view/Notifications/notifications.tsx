@@ -1,49 +1,37 @@
+import { formatDistanceToNow } from 'date-fns';
 import { useRouter } from 'expo-router';
 import { ArrowLeft, Bell } from 'lucide-react-native';
 import React, { useRef, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
 
 import { NotificationDetailsSheet, NotificationDetailsSheetRef } from './NotificationDetailsSheet';
+import { Notification } from './types';
 
-type NotificationType = 'RISK_FLAG' | 'NETWORK_INVITATION';
+import { NetworkInvitationStatus } from '~/lib/enums/NetworkInvitationStatus';
+import {
+  NotificationType,
+  NotificationTypeColor,
+  NotificationTypeToMessage,
+} from '~/lib/enums/NotificationType';
 
-interface Notification {
-  id: number;
-  name: string;
-  message: string;
-  time: string;
-  color: string;
-  type: NotificationType;
-  networkName?: string;
-}
-
-type InvitationState = 'PENDING' | 'ACCEPTED' | 'REJECTED';
-
-const notifications: Notification[] = [
+export const notifications: Notification[] = [
   {
     id: 1,
-    name: 'Mary Joe',
-    message: 'flagged a Risk situation',
-    time: '5min',
-    color: '#FF54C1',
-    type: 'RISK_FLAG',
+    sender_id: '1',
+    created_at: '2025-06-15T12:00:00Z',
+    risk_type: NotificationType.RISK_FLAG,
   },
   {
     id: 2,
-    name: 'Christoph John',
-    message: 'Invitation from',
-    time: '5min',
-    color: '#54FF8D',
-    type: 'NETWORK_INVITATION',
-    networkName: "Christoph John's Network",
+    sender_id: '2',
+    created_at: '2021-01-01',
+    risk_type: NotificationType.NETWORK_INVITATION,
   },
   {
     id: 3,
-    name: 'Mary Joe',
-    message: 'flagged a Risk situation',
-    time: '5min',
-    color: '#FF5454',
-    type: 'RISK_FLAG',
+    sender_id: '3',
+    created_at: '2021-01-01',
+    risk_type: NotificationType.RISK_FLAG,
   },
 ];
 
@@ -51,8 +39,10 @@ export const Notifications = () => {
   const router = useRouter();
   const detailsSheetRef = useRef<NotificationDetailsSheetRef>(null);
   const [selectedNotification, setSelectedNotification] = React.useState<Notification | null>(null);
-  const [invitationState, setInvitationState] = useState<InvitationState>('PENDING');
+  const [invitationState, setInvitationState] = useState<NetworkInvitationStatus>('PENDING');
   const [showEmpty, setShowEmpty] = useState(false);
+
+  const selectedNotificationSenderName = selectedNotification?.sender_id;
 
   const handleNotificationPress = (notification: Notification) => {
     setSelectedNotification(notification);
@@ -63,13 +53,13 @@ export const Notifications = () => {
   const handleAcceptInvitation = () => {
     setInvitationState('ACCEPTED');
     // TODO: Implement network invitation acceptance
-    console.log('Accepting invitation from:', selectedNotification?.name);
+    console.log('Accepting invitation from:', selectedNotificationSenderName);
   };
 
   const handleRejectInvitation = () => {
     setInvitationState('REJECTED');
     // TODO: Implement network invitation rejection
-    console.log('Rejecting invitation from:', selectedNotification?.name);
+    console.log('Rejecting invitation from:', selectedNotificationSenderName);
   };
 
   const handleBackToNotifications = () => {
@@ -87,7 +77,7 @@ export const Notifications = () => {
         </View>
         <Text style={styles.resultText}>
           {invitationState === 'ACCEPTED'
-            ? `You are now part of ${selectedNotification?.networkName}`
+            ? `You are now part of ${selectedNotificationSenderName}`
             : 'You have declined this invite'}
         </Text>
         <TouchableOpacity style={styles.resultBackButton} onPress={handleBackToNotifications}>
@@ -140,9 +130,10 @@ export const Notifications = () => {
               key={n.id}
               style={styles.notificationRow}
               onPress={() => handleNotificationPress(n)}>
-              <View style={[styles.avatar, { backgroundColor: n.color }]}>
+              <View
+                style={[styles.avatar, { backgroundColor: NotificationTypeColor[n.risk_type] }]}>
                 <Text style={styles.avatarText}>
-                  {n.name
+                  {n.sender_id
                     .split(' ')
                     .map((w) => w[0])
                     .join('')}
@@ -150,9 +141,9 @@ export const Notifications = () => {
               </View>
               <View style={styles.notificationTextContainer}>
                 <Text style={styles.notificationText}>
-                  <Text style={styles.bold}>{n.name} </Text>
-                  {n.message} {n.networkName && <Text style={styles.bold}>{n.networkName}</Text>}{' '}
-                  <Text style={styles.time}>{n.time}</Text>
+                  <Text style={styles.bold}>{n.sender_id} </Text>
+                  {NotificationTypeToMessage[n.risk_type]}{' '}
+                  <Text style={styles.time}>{formatDistanceToNow(n.created_at)}</Text>
                 </Text>
               </View>
               <TouchableOpacity style={styles.menuButton}>
