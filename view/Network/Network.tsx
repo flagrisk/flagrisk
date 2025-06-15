@@ -31,7 +31,7 @@ export const Network = () => {
   };
 
   return (
-    <>
+    <SafeAreaView style={styles.container}>
       {/* Title Bar */}
       <View style={styles.titleBar}>
         <TouchableOpacity onPress={() => router.back()}>
@@ -65,7 +65,7 @@ export const Network = () => {
         onPhonebookPress={handlePhonebookPress}
         onAddContact={handleAddContact}
       />
-    </>
+    </SafeAreaView>
   );
 };
 

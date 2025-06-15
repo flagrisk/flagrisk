@@ -16,3 +16,5 @@ export const NAV_THEME = {
     text: '#FFF', // foreground
   },
 };
+
+export const HIDE_PHONE_RELATED_FEATURES = true;

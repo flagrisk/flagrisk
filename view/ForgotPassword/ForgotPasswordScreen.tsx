@@ -8,6 +8,7 @@ import { ForgotPasswordFormData } from './types';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
+import { HIDE_PHONE_RELATED_FEATURES } from '~/lib/constants';
 import { useAuth } from '~/lib/hooks/useAuth';
 import { showMessage } from '~/lib/utils/showMessage';
 import { LoginMethods } from '~/types/types';
@@ -85,13 +86,15 @@ export const ForgotPasswordScreen: React.FC = () => {
               Email
             </Text>
           </Pressable>
-          <Pressable
-            style={[styles.tab, activeTab === 'phone' && styles.activeTab]}
-            onPress={() => setValue('activeTab', 'phone')}>
-            <Text style={[styles.tabText, activeTab === 'phone' && styles.activeTabText]}>
-              Phone
-            </Text>
-          </Pressable>
+          {!HIDE_PHONE_RELATED_FEATURES && (
+            <Pressable
+              style={[styles.tab, activeTab === 'phone' && styles.activeTab]}
+              onPress={() => setValue('activeTab', 'phone')}>
+              <Text style={[styles.tabText, activeTab === 'phone' && styles.activeTabText]}>
+                Phone
+              </Text>
+            </Pressable>
+          )}
         </View>
 
         {activeTab === LoginMethods.email ? (

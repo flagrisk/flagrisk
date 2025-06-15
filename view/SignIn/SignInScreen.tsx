@@ -10,6 +10,7 @@ import { PhoneSignIn } from './components/PhoneSignIn';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
+import { HIDE_PHONE_RELATED_FEATURES } from '~/lib/constants';
 import { useAuth } from '~/lib/hooks/useAuth';
 import { LoginMethod, LoginMethods } from '~/types/types';
 
@@ -68,13 +69,15 @@ export const SignInScreen = () => {
               Email
             </Text>
           </Pressable>
-          <Pressable
-            style={[styles.tab, activeTab === 'phone' && styles.activeTab]}
-            onPress={() => setActiveTab('phone')}>
-            <Text style={[styles.tabText, activeTab === 'phone' && styles.activeTabText]}>
-              Phone
-            </Text>
-          </Pressable>
+          {!HIDE_PHONE_RELATED_FEATURES && (
+            <Pressable
+              style={[styles.tab, activeTab === 'phone' && styles.activeTab]}
+              onPress={() => setActiveTab('phone')}>
+              <Text style={[styles.tabText, activeTab === 'phone' && styles.activeTabText]}>
+                Phone
+              </Text>
+            </Pressable>
+          )}
         </View>
 
         {/* Input Fields */}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useFormContext } from 'react-hook-form';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
@@ -6,6 +6,7 @@ import { EmailSignUpFormFields } from './EmailSignUpFormFields';
 import { PhoneSignUpFormFields } from './PhoneSignUpFormFields';
 import { SignUpFormData } from '../../types';
 
+import { HIDE_PHONE_RELATED_FEATURES } from '~/lib/constants';
 import { LoginMethod, LoginMethods } from '~/types/types';
 interface TabsProps {
   defaultTab?: LoginMethod;
@@ -29,11 +30,15 @@ const Tabs: React.FC<TabsProps> = ({ defaultTab = LoginMethods.email, onTabChang
           onPress={() => handleTabPress('email')}>
           <Text style={[styles.tabText, activeTab === 'email' && styles.activeTabText]}>Email</Text>
         </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.tab, activeTab === 'phone' && styles.activeTab]}
-          onPress={() => handleTabPress('phone')}>
-          <Text style={[styles.tabText, activeTab === 'phone' && styles.activeTabText]}>Phone</Text>
-        </TouchableOpacity>
+        {!HIDE_PHONE_RELATED_FEATURES && (
+          <TouchableOpacity
+            style={[styles.tab, activeTab === 'phone' && styles.activeTab]}
+            onPress={() => handleTabPress('phone')}>
+            <Text style={[styles.tabText, activeTab === 'phone' && styles.activeTabText]}>
+              Phone
+            </Text>
+          </TouchableOpacity>
+        )}
       </View>
       {activeTab === 'email' && <EmailSignUpFormFields />}
       {activeTab === 'phone' && <PhoneSignUpFormFields />}
