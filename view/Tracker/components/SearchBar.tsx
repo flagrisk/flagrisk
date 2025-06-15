@@ -17,7 +17,11 @@ export const SearchBar = ({
   const router = useRouter();
 
   const onGoBack = () => {
-    router.navigate(Routes.DASHBOARD);
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.navigate(Routes.DASHBOARD);
+    }
   };
 
   return (
