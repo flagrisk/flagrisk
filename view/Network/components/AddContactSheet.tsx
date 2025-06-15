@@ -72,9 +72,28 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
     }, []);
 
     const _addToNetwork = async (contact: string) => {
-      const isAdded = await addToNetwork({ emailOrPhone: contact });
-      if (!isAdded) {
-        Alert.alert('Error', 'User not found');
+      try {
+        await addToNetwork({ emailOrPhone: contact });
+        bottomSheetRef.current?.close();
+        Alert.alert('Success', 'Invitation sent to user');
+      } catch (error: any) {
+        console.log('error', JSON.stringify(error, null, 2));
+        const code = error.code;
+
+        if (code === 'NF001') {
+          Alert.alert('Error', 'User not found');
+          return;
+        }
+        if (code === 'CF001') {
+          Alert.alert('Error', 'You cannot add yourself');
+          return;
+        }
+        if (code === 'CF002') {
+          Alert.alert('Info', 'You are already connected or invited');
+          return;
+        }
+        console.error('Unknown error:', error);
+        Alert.alert('Error', 'Something went wrong');
       }
     };
 

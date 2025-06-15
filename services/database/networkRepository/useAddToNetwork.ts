@@ -16,7 +16,7 @@ export const useAddToNetwork = () => {
       });
 
       if (error) {
-        return undefined;
+        throw error;
       }
 
       return data;

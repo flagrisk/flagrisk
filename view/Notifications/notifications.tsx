@@ -7,7 +7,6 @@ import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, ScrollView } fr
 import { NotificationDetailsSheet, NotificationDetailsSheetRef } from './NotificationDetailsSheet';
 import { Notification } from './types';
 
-import { NetworkInvitationStatus } from '~/lib/enums/NetworkInvitationStatus';
 import {
   NotificationType,
   NotificationTypeColor,
@@ -16,19 +15,19 @@ import {
 
 export const notifications: Notification[] = [
   {
-    id: 1,
+    id: '1',
     sender_id: '1',
     created_at: '2025-06-15T12:00:00Z',
     risk_type: NotificationType.RISK_FLAG,
   },
   {
-    id: 2,
+    id: '2',
     sender_id: '2',
     created_at: '2021-01-01',
     risk_type: NotificationType.NETWORK_INVITATION,
   },
   {
-    id: 3,
+    id: '3',
     sender_id: '3',
     created_at: '2021-01-01',
     risk_type: NotificationType.RISK_FLAG,
@@ -39,54 +38,11 @@ export const Notifications = () => {
   const router = useRouter();
   const detailsSheetRef = useRef<NotificationDetailsSheetRef>(null);
   const [selectedNotification, setSelectedNotification] = React.useState<Notification | null>(null);
-  const [invitationState, setInvitationState] = useState<NetworkInvitationStatus>('PENDING');
   const [showEmpty, setShowEmpty] = useState(false);
-
-  const selectedNotificationSenderName = selectedNotification?.sender_id;
 
   const handleNotificationPress = (notification: Notification) => {
     setSelectedNotification(notification);
-    setInvitationState('PENDING');
     detailsSheetRef.current?.expand();
-  };
-
-  const handleAcceptInvitation = () => {
-    setInvitationState('ACCEPTED');
-    // TODO: Implement network invitation acceptance
-    console.log('Accepting invitation from:', selectedNotificationSenderName);
-  };
-
-  const handleRejectInvitation = () => {
-    setInvitationState('REJECTED');
-    // TODO: Implement network invitation rejection
-    console.log('Rejecting invitation from:', selectedNotificationSenderName);
-  };
-
-  const handleBackToNotifications = () => {
-    setInvitationState('PENDING');
-    detailsSheetRef.current?.collapse();
-  };
-
-  const renderInvitationResult = () => {
-    if (invitationState === 'PENDING') return null;
-
-    return (
-      <View style={styles.resultContainer}>
-        <View style={styles.checkCircle}>
-          <Text style={styles.checkCircleText}>✓</Text>
-        </View>
-        <Text style={styles.resultText}>
-          {invitationState === 'ACCEPTED'
-            ? `You are now part of ${selectedNotificationSenderName}`
-            : 'You have declined this invite'}
-        </Text>
-        <TouchableOpacity style={styles.resultBackButton} onPress={handleBackToNotifications}>
-          <Text style={styles.backButtonText}>
-            {invitationState === 'ACCEPTED' ? 'Back to Notifications' : 'Back to Networks'}
-          </Text>
-        </TouchableOpacity>
-      </View>
-    );
   };
 
   const renderEmptyState = () => {
@@ -125,15 +81,21 @@ export const Notifications = () => {
           {/* Section Header */}
           <Text style={styles.sectionHeader}>Today</Text>
           {/* Notification Rows */}
-          {notifications.map((n) => (
+          {notifications.map((notification) => (
             <TouchableOpacity
-              key={n.id}
+              key={notification.id}
               style={styles.notificationRow}
-              onPress={() => handleNotificationPress(n)}>
+              onPress={() => handleNotificationPress(notification)}>
               <View
-                style={[styles.avatar, { backgroundColor: NotificationTypeColor[n.risk_type] }]}>
+                style={[
+                  styles.avatar,
+                  {
+                    backgroundColor:
+                      NotificationTypeColor[notification.risk_type as NotificationType],
+                  },
+                ]}>
                 <Text style={styles.avatarText}>
-                  {n.sender_id
+                  {notification.sender_id
                     .split(' ')
                     .map((w) => w[0])
                     .join('')}
@@ -141,9 +103,9 @@ export const Notifications = () => {
               </View>
               <View style={styles.notificationTextContainer}>
                 <Text style={styles.notificationText}>
-                  <Text style={styles.bold}>{n.sender_id} </Text>
-                  {NotificationTypeToMessage[n.risk_type]}{' '}
-                  <Text style={styles.time}>{formatDistanceToNow(n.created_at)}</Text>
+                  <Text style={styles.bold}>{notification.sender_id} </Text>
+                  {NotificationTypeToMessage[notification.risk_type as NotificationType]}{' '}
+                  <Text style={styles.time}>{formatDistanceToNow(notification.created_at)}</Text>
                 </Text>
               </View>
               <TouchableOpacity style={styles.menuButton}>
@@ -155,15 +117,8 @@ export const Notifications = () => {
       )}
 
       {selectedNotification && (
-        <NotificationDetailsSheet
-          ref={detailsSheetRef}
-          notification={selectedNotification}
-          onAccept={handleAcceptInvitation}
-          onReject={handleRejectInvitation}
-        />
+        <NotificationDetailsSheet ref={detailsSheetRef} notification={selectedNotification} />
       )}
-
-      {renderInvitationResult()}
     </SafeAreaView>
   );
 };

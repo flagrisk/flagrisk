@@ -10,7 +10,7 @@ export const RiskImages = ({ images }: { images: string[] }) => {
 
   return (
     <>
-      <Text style={styles.title}>Images</Text>
+      <Text style={styles.title}>Medias</Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         <View style={{ flexDirection: 'row', padding: 8, gap: 8 }}>
           {images.map((image, index) => (

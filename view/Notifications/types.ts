@@ -1,8 +1,3 @@
-import { NotificationType } from '~/lib/enums/NotificationType';
+import { Tables } from '~/lib/database.types';
 
-export interface Notification {
-  id: number;
-  sender_id: string;
-  created_at: string;
-  risk_type: NotificationType;
-}
+export type Notification = Tables<'notifications'>;

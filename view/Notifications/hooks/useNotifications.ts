@@ -12,7 +12,7 @@ export const useNotifications = () => {
     staleTime: 0,
     queryFn: async () => {
       const { data, error } = await supabaseClient
-        .from('notification')
+        .from('notifications')
         .select('*')
         .order('created_at', { ascending: false });
 
