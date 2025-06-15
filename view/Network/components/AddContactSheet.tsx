@@ -21,12 +21,6 @@ export interface AddContactSheetRef {
   isEmailInvite: boolean;
 }
 
-// Mock function to check if user exists (replace with actual API call)
-const checkUserExists = (email: string): boolean => {
-  // For demo purposes, return true if email contains "existing"
-  return email.toLowerCase().includes('existing');
-};
-
 type FormMode = 'options' | 'add' | 'invite' | 'email';
 
 const snapPoints = ['50%', '90%'];
@@ -75,7 +69,7 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
       try {
         await addToNetwork({ emailOrPhone: contact });
         bottomSheetRef.current?.close();
-        Alert.alert('Success', 'Invitation sent to user');
+        onAddContact(name, phone);
       } catch (error: any) {
         console.log('error', JSON.stringify(error, null, 2));
         const code = error.code;

@@ -7,9 +7,9 @@ import { View, StyleSheet, TouchableOpacity, Text, SafeAreaView } from 'react-na
 import { AddContactSheet, AddContactSheetRef } from './components/AddContactSheet';
 import { ContactList } from './components/ContactList';
 import { SearchBar } from './components/SearchBar';
-import { Contact } from './types';
+import { Network } from './types';
 
-const SAMPLE_CONTACTS: Contact[] = [
+const SAMPLE_CONTACTS: Network[] = [
   {
     id: '101',
     name: 'Ali Adai',
@@ -86,7 +86,7 @@ export const PhoneBook = () => {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const addContactSheetRef = useRef<AddContactSheetRef>(null);
-  const [selectedContact, setSelectedContact] = useState<Contact | null>(null);
+  const [selectedContact, setSelectedContact] = useState<Network | null>(null);
 
   const filteredContacts = SAMPLE_CONTACTS.filter((contact) =>
     contact.name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -107,7 +107,7 @@ export const PhoneBook = () => {
     });
   };
 
-  const handleContactSelect = (contact: Contact) => {
+  const handleContactSelect = (contact: Network) => {
     setSelectedContact(contact);
     if (contact.status === 'invite') {
       // Show invite sheet

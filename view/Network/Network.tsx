@@ -6,10 +6,20 @@ import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-na
 import SvgUri from 'react-native-svg-uri';
 
 import { AddContactSheet, AddContactSheetRef } from './components/AddContactSheet';
+import { ContactList } from './components/ContactList';
+import { useNetwork } from './hooks/useNetwork';
+import { NetworkTypeWithAvatar } from './types';
+import { generateAvatarUrl } from './utils/generateAvartar';
 
 export const Network = () => {
   const router = useRouter();
   const addContactSheetRef = useRef<AddContactSheetRef>(null);
+  const { contacts: networkData } = useNetwork();
+
+  const contacts: NetworkTypeWithAvatar[] = networkData.map((contact) => ({
+    ...contact,
+    avatar: generateAvatarUrl(contact.sender_id),
+  }));
 
   const openAddSheet = () => {
     addContactSheetRef.current?.expand();
@@ -20,7 +30,6 @@ export const Network = () => {
   };
 
   const handleAddContact = (name: string, phone: string) => {
-    // Handle adding contact
     router.push({
       pathname: '/network/success',
       params: {
@@ -45,13 +54,17 @@ export const Network = () => {
         </View>
       </View>
 
-      {/* Empty State */}
-      <View style={styles.emptyState}>
-        <View style={styles.emptyStateIcon}>
-          <SvgUri source={require('assets/network-empty.svg')} width={200} height={200} />
+      {/* Contact List or Empty State */}
+      {contacts.length > 0 ? (
+        <ContactList contacts={contacts} />
+      ) : (
+        <View style={styles.emptyState}>
+          <View style={styles.emptyStateIcon}>
+            <SvgUri source={require('assets/network-empty.svg')} width={200} height={200} />
+          </View>
+          <Text style={styles.emptyStateText}>You have no contacts yet</Text>
         </View>
-        <Text style={styles.emptyStateText}>You have no contacts yet</Text>
-      </View>
+      )}
 
       {/* Add Button */}
       <TouchableOpacity style={styles.addButton} onPress={openAddSheet}>

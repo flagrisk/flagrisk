@@ -6,3 +6,9 @@ export const NetworkInvitationStatus = {
 
 export type NetworkInvitationStatus =
   (typeof NetworkInvitationStatus)[keyof typeof NetworkInvitationStatus];
+
+export const NetworkInvitationStatusToMessage = {
+  [NetworkInvitationStatus.PENDING]: 'Waiting for response',
+  [NetworkInvitationStatus.ACCEPTED]: 'Connected',
+  [NetworkInvitationStatus.REJECTED]: 'Rejected',
+} as const;

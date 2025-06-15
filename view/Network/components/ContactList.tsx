@@ -1,33 +1,29 @@
 import React from 'react';
-import { View, Text, StyleSheet, Image, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, Image, ScrollView } from 'react-native';
 
-import { Contact } from '../types';
+import { NetworkTypeWithAvatar } from '../types';
+
+import { NetworkInvitationStatusToMessage } from '~/lib/enums/NetworkInvitationStatus';
 
 type ContactListProps = {
-  contacts: Contact[];
-  onContactSelect: (contact: Contact) => void;
+  contacts: NetworkTypeWithAvatar[];
 };
 
-export const ContactList = ({ contacts, onContactSelect }: ContactListProps) => {
-  const sortedContacts = [...contacts].sort((a, b) => a.name.localeCompare(b.name));
+export const ContactList = ({ contacts }: ContactListProps) => {
+  const sortedContacts = [...contacts].sort((a, b) => a.sender_id.localeCompare(b.sender_id));
 
   return (
     <ScrollView style={styles.container}>
-      {sortedContacts.map((contact, index) => (
-        <TouchableOpacity
-          key={contact.id}
-          style={styles.contactItem}
-          onPress={() => onContactSelect(contact)}>
+      {sortedContacts.map((contact) => (
+        <View key={contact.id} style={styles.contactItem}>
           <View style={styles.avatarContainer}>
-            <Image source={{ uri: contact.avatar }} style={styles.avatar} />
+            <Image srcSet={contact.avatar} style={styles.avatar} resizeMode="cover" />
           </View>
           <View style={styles.contactInfo}>
-            <Text style={styles.name}>{contact.name}</Text>
-            <Text style={styles.subtext}>
-              {contact.status === 'invite' ? 'Invite to FlagRisk' : contact.phone}
-            </Text>
+            <Text style={styles.name}>{contact.sender_id}</Text>
+            <Text style={styles.subtext}>{NetworkInvitationStatusToMessage[contact.status]}</Text>
           </View>
-        </TouchableOpacity>
+        </View>
       ))}
     </ScrollView>
   );
@@ -51,10 +47,12 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     overflow: 'hidden',
     marginRight: 33,
+    backgroundColor: '#2A2A2A', // Fallback background color
   },
   avatar: {
     width: '100%',
     height: '100%',
+    borderRadius: 16,
   },
   contactInfo: {
     flex: 1,

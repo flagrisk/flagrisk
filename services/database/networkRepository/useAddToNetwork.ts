@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+import { useInvalidateNetwork } from '../../../view/Network/hooks/useNetwork';
+
 import { supabaseClient } from '~/lib/utils/supabaseClient';
 
 type AddToNetworkMutationParams = {
@@ -7,6 +9,7 @@ type AddToNetworkMutationParams = {
 };
 export const useAddToNetwork = () => {
   const [isAddingToNextPending, setIsAddingToNextPending] = useState(false);
+  const { invalidateNetwork } = useInvalidateNetwork();
 
   const addToNetwork = async ({ emailOrPhone }: AddToNetworkMutationParams) => {
     try {
@@ -18,6 +21,7 @@ export const useAddToNetwork = () => {
       if (error) {
         throw error;
       }
+      invalidateNetwork();
 
       return data;
     } finally {

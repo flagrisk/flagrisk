@@ -1,7 +1,10 @@
-export type Contact = {
-  id: string;
-  name: string;
-  phone?: string;
+import { Tables } from '~/lib/database.types';
+import { NetworkInvitationStatus } from '~/lib/enums/NetworkInvitationStatus';
+
+export type NetworkType = Tables<'networks'>;
+
+export type NetworkTypeWithAvatar = NetworkType & {
   avatar: string;
-  status: 'member' | 'invite';
+} & {
+  status: NetworkInvitationStatus;
 };
