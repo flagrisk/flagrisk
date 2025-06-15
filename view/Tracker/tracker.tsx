@@ -5,6 +5,7 @@ import React, { useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import MapView, { LatLng, Marker, Polyline } from 'react-native-maps';
 
+import { RiskImages } from './RiskImages';
 import { RiskUpdateSheet } from './RiskUpdateSheet';
 import { AddressesCard } from './components/AddressesCard';
 import { AlertProfilingSheet } from './components/AlertProfilingSheet/AlertProfilingSheet';
@@ -105,6 +106,7 @@ export const Tracker = () => {
       <BottomSheet
         ref={bottomSheetRef}
         snapPoints={snapPoints}
+        enableOverDrag
         index={-1}
         enablePanDownToClose
         backgroundStyle={styles.bottomSheetBackground}
@@ -146,6 +148,7 @@ export const Tracker = () => {
                 <Text style={styles.riskDescription}>
                   {RiskTypeDescriptions[dangerLocation?.risk]}
                 </Text>
+                <RiskImages images={dangerLocation.medias} />
               </View>
             </>
           ) : (

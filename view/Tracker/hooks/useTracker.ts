@@ -17,7 +17,7 @@ export const useTracker = ({ ref }: { ref: React.RefObject<MapView | null> }) =>
 
   const [searchValue, setSearchValue] = useState('');
   const bottomSheetRef = useRef<BottomSheet>(null);
-  const snapPoints = useMemo(() => ['40%'], []);
+  const snapPoints = useMemo(() => ['50%', '80%'], []);
 
   const updateSheetRef = useRef<BottomSheet>(null);
   const alertProfilingRef = useRef<AlertProfilingSheetRef>(null);
@@ -35,7 +35,7 @@ export const useTracker = ({ ref }: { ref: React.RefObject<MapView | null> }) =>
     setSelectedLocation(coordinate);
 
     // Expand the bottom sheet
-    bottomSheetRef.current?.expand();
+    bottomSheetRef.current?.snapToIndex(0);
   };
 
   // Polyline between user location and selected location
