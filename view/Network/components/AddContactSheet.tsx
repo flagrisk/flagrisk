@@ -1,11 +1,13 @@
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 import React, { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { Alert, StyleSheet } from 'react-native';
 
 import { EmailForm } from './EmailForm';
 import { InviteForm } from './InviteForm';
 import { OptionsView } from './OptionsView';
 import { PhoneForm } from './PhoneForm';
+
+import { useAddToNetwork } from '~/services/database/networkRepository/useAddToNetwork';
 
 interface AddContactSheetProps {
   onPhonebookPress: () => void;
@@ -37,7 +39,7 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
     const [phone, setPhone] = useState('');
     const [email, setEmail] = useState('');
     const [isEmailInvite, setIsEmailInvite] = useState(false);
-
+    const { addToNetwork, isAddingToNextPending } = useAddToNetwork();
     const handleFocus = useCallback(() => {
       bottomSheetRef.current?.snapToIndex(1);
     }, [bottomSheetRef]);
@@ -69,31 +71,22 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
       bottomSheetRef.current?.snapToIndex(0);
     }, []);
 
-    const handleAddContact = useCallback(() => {
-      if (formMode === 'email') {
-        if (name && email) {
-          const userExists = checkUserExists(email);
-          if (userExists) {
-            onAddContact(name, email);
-            bottomSheetRef.current?.close();
-          } else {
-            setPhone(email);
-            setIsEmailInvite(true);
-            setFormMode('invite');
-          }
-        }
-      } else if (formMode === 'invite') {
-        if (name && phone) {
-          onAddContact(name, phone, true);
-          bottomSheetRef.current?.close();
-        }
-      } else {
-        if (name && phone) {
-          onAddContact(name, phone);
-          bottomSheetRef.current?.close();
-        }
+    const _addToNetwork = async (contact: string) => {
+      const isAdded = await addToNetwork({ emailOrPhone: contact });
+      if (!isAdded) {
+        Alert.alert('Error', 'User not found');
       }
-    }, [name, phone, email, onAddContact, formMode, isEmailInvite]);
+    };
+
+    const handleAddContact = useCallback(async () => {
+      if (formMode === 'email') {
+        await _addToNetwork(email);
+      }
+
+      if (formMode === 'add') {
+        await _addToNetwork(phone);
+      }
+    }, [name, phone, email, onAddContact, formMode, isEmailInvite, _addToNetwork]);
 
     const renderContent = () => {
       switch (formMode) {
@@ -120,6 +113,7 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
               setEmail={setEmail}
               onAddContact={handleAddContact}
               onFocus={handleFocus}
+              disabled={isAddingToNextPending}
             />
           );
         case 'add':
@@ -131,6 +125,7 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
               setPhone={setPhone}
               onAddContact={handleAddContact}
               onFocus={handleFocus}
+              disabled={isAddingToNextPending}
             />
           );
         default:

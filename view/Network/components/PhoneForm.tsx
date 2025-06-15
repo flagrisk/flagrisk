@@ -17,6 +17,7 @@ interface PhoneFormProps {
   setPhone: (phone: string) => void;
   onAddContact: () => void;
   onFocus: () => void;
+  disabled: boolean;
 }
 
 export const PhoneForm = ({
@@ -26,6 +27,7 @@ export const PhoneForm = ({
   setPhone,
   onAddContact,
   onFocus,
+  disabled,
 }: PhoneFormProps) => (
   <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
     <View>
@@ -62,8 +64,10 @@ export const PhoneForm = ({
         <TouchableOpacity
           style={[styles.addContactButton, (!name || !phone) && styles.addContactButtonDisabled]}
           onPress={onAddContact}
-          disabled={!name || !phone}>
-          <Text style={styles.addContactButtonText}>Add to Network</Text>
+          disabled={!name || !phone || disabled}>
+          <Text style={styles.addContactButtonText}>
+            {disabled ? 'Adding...' : 'Add to Network'}
+          </Text>
         </TouchableOpacity>
       </View>
     </View>

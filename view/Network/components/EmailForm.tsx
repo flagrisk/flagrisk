@@ -17,6 +17,7 @@ interface EmailFormProps {
   setEmail: (email: string) => void;
   onAddContact: () => void;
   onFocus: () => void;
+  disabled: boolean;
 }
 
 export const EmailForm = ({
@@ -26,6 +27,7 @@ export const EmailForm = ({
   setEmail,
   onAddContact,
   onFocus,
+  disabled,
 }: EmailFormProps) => (
   <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
     <View>
@@ -63,8 +65,10 @@ export const EmailForm = ({
         <TouchableOpacity
           style={[styles.addContactButton, (!name || !email) && styles.addContactButtonDisabled]}
           onPress={onAddContact}
-          disabled={!name || !email}>
-          <Text style={styles.addContactButtonText}>Add to Network</Text>
+          disabled={!name || !email || disabled}>
+          <Text style={styles.addContactButtonText}>
+            {disabled ? 'Adding...' : 'Add to Network'}
+          </Text>
         </TouchableOpacity>
       </View>
     </View>
