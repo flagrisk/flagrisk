@@ -1,30 +1,46 @@
 import React, { useState } from 'react';
-import { useFormContext } from 'react-hook-form';
+import { useFormContext, Controller } from 'react-hook-form';
 import { TextInput, View, StyleSheet, Image, Pressable } from 'react-native';
 
 import { Input } from '~/components/ui/input';
-import { Text } from '~/components/ui/text';
 
 interface CreateAccountComponentProps {
   style?: object;
 }
 
 export const PhoneSignUpFormFields: React.FC<CreateAccountComponentProps> = ({ style }) => {
-  const { setValue, watch } = useFormContext();
+  const { control } = useFormContext();
   const [showPassword, setShowPassword] = useState(false);
 
   return (
     <View style={[styles.container, style]}>
       <View>
         <View style={styles.form}>
-          <Input placeholder="Name" style={styles.input} />
+          <Controller
+            control={control}
+            name="fullName"
+            render={({ field: { onChange, value } }) => (
+              <Input
+                placeholder="Name"
+                style={styles.input}
+                value={value}
+                onChangeText={onChange}
+              />
+            )}
+          />
           <View style={styles.phoneInput}>
             <View style={styles.countryCode}>
-              <Input
-                style={styles.countryCodeText}
-                value={watch('countryCode')}
-                onChangeText={(text) => setValue('countryCode', text)}
-                placeholder="+62"
+              <Controller
+                control={control}
+                name="countryCode"
+                render={({ field: { onChange, value } }) => (
+                  <Input
+                    style={styles.countryCodeText}
+                    value={value}
+                    onChangeText={onChange}
+                    placeholder="+62"
+                  />
+                )}
               />
               <Image
                 source={{
@@ -33,17 +49,35 @@ export const PhoneSignUpFormFields: React.FC<CreateAccountComponentProps> = ({ s
                 style={styles.dropdownIcon}
               />
             </View>
-            <TextInput
-              placeholder="phone number"
-              onChangeText={(text) => setValue('phone', text)}
-              value={watch('phone')}
-              keyboardType="phone-pad"
-              style={styles.phoneNumberInput}
+            <Controller
+              control={control}
+              name="phone"
+              render={({ field: { onChange, value } }) => (
+                <TextInput
+                  placeholder="phone number"
+                  onChangeText={onChange}
+                  value={value}
+                  keyboardType="phone-pad"
+                  style={styles.phoneNumberInput}
+                />
+              )}
             />
           </View>
 
           <View style={styles.passwordContainer}>
-            <Input placeholder="Password" secureTextEntry={!showPassword} style={styles.input} />
+            <Controller
+              control={control}
+              name="password"
+              render={({ field: { onChange, value } }) => (
+                <Input
+                  placeholder="Password"
+                  secureTextEntry={!showPassword}
+                  style={styles.input}
+                  value={value}
+                  onChangeText={onChange}
+                />
+              )}
+            />
             <Pressable onPress={() => setShowPassword(!showPassword)} style={styles.eyeIcon}>
               <Image
                 source={{
@@ -54,12 +88,18 @@ export const PhoneSignUpFormFields: React.FC<CreateAccountComponentProps> = ({ s
             </Pressable>
           </View>
 
-          <TextInput
-            placeholder="Confirm Password"
-            onChangeText={(text) => setValue('confirmPassword', text)}
-            value={watch('confirmPassword')}
-            secureTextEntry
-            style={styles.input}
+          <Controller
+            control={control}
+            name="confirmPassword"
+            render={({ field: { onChange, value } }) => (
+              <TextInput
+                placeholder="Confirm Password"
+                onChangeText={onChange}
+                value={value}
+                secureTextEntry
+                style={styles.input}
+              />
+            )}
           />
         </View>
       </View>

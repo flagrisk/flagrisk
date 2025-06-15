@@ -1,19 +1,26 @@
 import React, { useState } from 'react';
-import { useFormContext } from 'react-hook-form';
+import { useFormContext, Controller } from 'react-hook-form';
 import { View, TextInput, Image, StyleSheet, TouchableOpacity } from 'react-native';
 
 export const EmailSignUpFormFields: React.FC = () => {
-  const { register } = useFormContext();
+  const { control } = useFormContext();
   const [showPassword, setShowPassword] = useState(false);
 
   return (
     <View style={styles.formContainer}>
       <View style={styles.inputContainer}>
-        <TextInput
-          style={styles.input}
-          placeholder="Name"
-          placeholderTextColor="#757a86"
-          {...register('fullName')}
+        <Controller
+          control={control}
+          name="fullName"
+          render={({ field: { onChange, value } }) => (
+            <TextInput
+              style={styles.input}
+              placeholder="Name"
+              placeholderTextColor="#757a86"
+              value={value}
+              onChangeText={onChange}
+            />
+          )}
         />
         <Image
           source={{
@@ -24,12 +31,19 @@ export const EmailSignUpFormFields: React.FC = () => {
       </View>
 
       <View style={styles.inputContainer}>
-        <TextInput
-          style={styles.input}
-          placeholder="Email Address"
-          placeholderTextColor="#757a86"
-          keyboardType="email-address"
-          {...register('email')}
+        <Controller
+          control={control}
+          name="email"
+          render={({ field: { onChange, value } }) => (
+            <TextInput
+              style={styles.input}
+              placeholder="Email Address"
+              placeholderTextColor="#757a86"
+              keyboardType="email-address"
+              value={value}
+              onChangeText={onChange}
+            />
+          )}
         />
         <Image
           source={{
@@ -40,12 +54,19 @@ export const EmailSignUpFormFields: React.FC = () => {
       </View>
 
       <View style={styles.inputContainer}>
-        <TextInput
-          style={styles.input}
-          placeholder="Password"
-          placeholderTextColor="#757a86"
-          secureTextEntry={!showPassword}
-          {...register('password')}
+        <Controller
+          control={control}
+          name="password"
+          render={({ field: { onChange, value } }) => (
+            <TextInput
+              style={styles.input}
+              placeholder="Password"
+              placeholderTextColor="#757a86"
+              secureTextEntry={!showPassword}
+              value={value}
+              onChangeText={onChange}
+            />
+          )}
         />
         <TouchableOpacity
           onPress={() => setShowPassword(!showPassword)}
@@ -60,12 +81,19 @@ export const EmailSignUpFormFields: React.FC = () => {
       </View>
 
       <View style={styles.inputContainer}>
-        <TextInput
-          style={styles.input}
-          placeholder="Confirm Password"
-          placeholderTextColor="#757a86"
-          secureTextEntry
-          {...register('confirmPassword')}
+        <Controller
+          control={control}
+          name="confirmPassword"
+          render={({ field: { onChange, value } }) => (
+            <TextInput
+              style={styles.input}
+              placeholder="Confirm Password"
+              placeholderTextColor="#757a86"
+              secureTextEntry
+              value={value}
+              onChangeText={onChange}
+            />
+          )}
         />
       </View>
     </View>
