@@ -187,9 +187,9 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef, AlertProfi
 
               {/* Send Alert Button */}
               <TouchableOpacity
-                style={[styles.sendButton, (!form.risk || !form.severity) && styles.disabledButton]}
+                style={[styles.sendButton, isAlertCreationPending && styles.disabledButton]}
                 onPress={handleSendAlert}
-                disabled={!form.risk || !form.severity || isAlertCreationPending}>
+                disabled={isAlertCreationPending}>
                 <Text style={styles.sendButtonText}>
                   {isAlertCreationPending ? 'Creating Alert...' : 'Send Alert'}
                 </Text>

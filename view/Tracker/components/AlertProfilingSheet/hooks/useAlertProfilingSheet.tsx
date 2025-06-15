@@ -100,6 +100,14 @@ export const useAlertProfilingSheet = ({
   };
 
   const handleSendAlert = () => {
+    if (!form.coordinates) {
+      Alert.alert(
+        'Error',
+        'Please close the sheet and select a location on the map then click on the pencil icon'
+      );
+      return;
+    }
+
     if (!form.risk) {
       Alert.alert('Error', 'Please select a risk situation');
       return;
