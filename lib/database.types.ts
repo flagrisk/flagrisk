@@ -112,27 +112,47 @@ export type Database = {
       };
       notifications: {
         Row: {
+          alert_id: string | null;
           created_at: string;
           id: string;
           risk_type: string;
           sender_id: string;
+          target_id: string;
         };
         Insert: {
+          alert_id?: string | null;
           created_at?: string;
           id?: string;
           risk_type: string;
           sender_id: string;
+          target_id: string;
         };
         Update: {
+          alert_id?: string | null;
           created_at?: string;
           id?: string;
           risk_type?: string;
           sender_id?: string;
+          target_id?: string;
         };
         Relationships: [
           {
+            foreignKeyName: 'notifications_alert_id_fkey';
+            columns: ['alert_id'];
+            isOneToOne: false;
+            referencedRelation: 'alert';
+            referencedColumns: ['id'];
+          },
+          {
             foreignKeyName: 'notifications_sender_id_fkey';
             columns: ['sender_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notifications_target_id_fkey';
+            columns: ['target_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
@@ -167,7 +187,7 @@ export type Database = {
     Functions: {
       add_to_network: {
         Args: { email_or_phone: string };
-        Returns: string;
+        Returns: undefined;
       };
     };
     Enums: {

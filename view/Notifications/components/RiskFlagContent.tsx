@@ -1,6 +1,9 @@
+import { formatDistanceToNow } from 'date-fns';
+import { LocationGeocodedAddress } from 'expo-location';
 import { Phone } from 'lucide-react-native';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { LatLng } from 'react-native-maps';
 
 import { Notification } from '../types';
 
@@ -9,6 +12,13 @@ import {
   NotificationTypeColor,
   NotificationTypeToMessage,
 } from '~/lib/enums/NotificationType';
+import { getAddressLabel } from '~/lib/utils/getAddressLabel';
+import { useAlertDetails } from '~/services/database/alertRepository/useAlertDetails';
+import {
+  SeverityType,
+  SeverityTypeLabels,
+} from '~/view/Tracker/components/AlertProfilingSheet/constants';
+import { getAddressFromCoords } from '~/view/Tracker/utils/getAddressFromCoords';
 
 type Props = {
   notification: Notification;
@@ -16,9 +26,19 @@ type Props = {
 };
 
 export const RiskFlagContent = ({ notification, onCall }: Props) => {
+  const [addressName, setAddressName] = useState<LocationGeocodedAddress | null>(null);
   const senderName = notification.sender_id;
-
+  const { alert } = useAlertDetails(notification.alert_id);
   const riskType = notification.risk_type as NotificationType;
+  const coordinates = alert?.coordinates as LatLng;
+
+  useEffect(() => {
+    const fetchAddressName = async () => {
+      const addressName = await getAddressFromCoords(coordinates);
+      setAddressName(addressName);
+    };
+    fetchAddressName();
+  }, [alert?.coordinates]);
 
   return (
     <>
@@ -38,22 +58,26 @@ export const RiskFlagContent = ({ notification, onCall }: Props) => {
       <View style={styles.content}>
         <View style={styles.infoRow}>
           <Text style={styles.infoLabel}>Severity</Text>
-          <Text style={styles.infoValue}>High</Text>
+          <Text style={styles.infoValue}>
+            {SeverityTypeLabels[alert?.severity as SeverityType]}
+          </Text>
         </View>
 
         <View style={styles.infoRow}>
           <Text style={styles.infoLabel}>Flagged Point</Text>
-          <Text style={styles.infoValue}>41.40338, 2.17403</Text>
+          <Text style={styles.infoValue}>
+            {alert?.coordinates?.latitude?.toFixed(5)}, {alert?.coordinates?.longitude?.toFixed(5)}
+          </Text>
         </View>
 
         <View style={styles.infoRow}>
           <Text style={styles.infoLabel}>Flagged Location</Text>
-          <Text style={styles.infoValue}>Andakolo LKJ, NG</Text>
+          <Text style={styles.infoValue}>{getAddressLabel(addressName)}</Text>
         </View>
 
         <View style={styles.infoRow}>
           <Text style={styles.infoLabel}>Flagged Time</Text>
-          <Text style={styles.infoValue}>26 March, 2022, 8:00pm</Text>
+          <Text style={styles.infoValue}>{formatDistanceToNow(alert?.created_at)}</Text>
         </View>
       </View>
 

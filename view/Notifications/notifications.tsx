@@ -2,7 +2,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { useRouter } from 'expo-router';
 import { ArrowLeft, Bell } from 'lucide-react-native';
 import React, { useRef, useState } from 'react';
-import { View, Text, TouchableOpacity, SafeAreaView, ScrollView, Image } from 'react-native';
+import { View, Text, TouchableOpacity, SafeAreaView, ScrollView, Image, Alert } from 'react-native';
 
 import { NotificationDetailsSheet, NotificationDetailsSheetRef } from './NotificationDetailsSheet';
 import { useNotifications } from './hooks/useNotifications';
@@ -101,7 +101,13 @@ export const Notifications = () => {
       )}
 
       {selectedNotification && (
-        <NotificationDetailsSheet ref={detailsSheetRef} notification={selectedNotification} />
+        <NotificationDetailsSheet
+          onCall={() => {
+            Alert.alert('Call', 'Coming soon');
+          }}
+          ref={detailsSheetRef}
+          notification={selectedNotification}
+        />
       )}
     </SafeAreaView>
   );

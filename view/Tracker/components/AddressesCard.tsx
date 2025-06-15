@@ -7,9 +7,7 @@ import { styles } from '../styles';
 import { Alert } from '../types';
 import { getAddressFromCoords } from '../utils/getAddressFromCoords';
 
-const getAddressLabel = (address: LocationGeocodedAddress) => {
-  return `${address.name}, ${address.city}`;
-};
+import { getAddressLabel } from '~/lib/utils/getAddressLabel';
 
 export const AddressesCard = ({
   selectedLocation,
