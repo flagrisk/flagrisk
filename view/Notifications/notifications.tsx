@@ -12,13 +12,26 @@ import { Notification } from './types';
 import { NotificationType, NotificationTypeToMessage } from '~/lib/enums/NotificationType';
 import { generateAvatarUrl } from '~/lib/utils/generateAvartar';
 
+const getNotificationLabel = ({
+  notification,
+  senderName,
+}: {
+  notification: Notification;
+  senderName: string;
+}) => {
+  if (notification.risk_type === NotificationType.RISK_FLAG) {
+    return `${senderName} ${NotificationTypeToMessage[notification.risk_type as NotificationType]}`;
+  }
+  return NotificationTypeToMessage[notification.risk_type as NotificationType];
+};
+
 export const Notifications = () => {
   const router = useRouter();
   const detailsSheetRef = useRef<NotificationDetailsSheetRef>(null);
   const [selectedNotification, setSelectedNotification] = React.useState<Notification | null>(null);
   const [showEmpty, setShowEmpty] = useState(false);
 
-  const { notifications, isLoading } = useNotifications();
+  const { notifications } = useNotifications();
 
   const handleNotificationPress = (notification: Notification) => {
     setSelectedNotification(notification);
@@ -72,8 +85,10 @@ export const Notifications = () => {
               />
               <View style={styles.notificationTextContainer}>
                 <Text style={styles.notificationText}>
-                  {NotificationTypeToMessage[notification.risk_type as NotificationType]}{' '}
-                  <Text style={styles.bold}>{notification.sender_id} </Text>
+                  {getNotificationLabel({
+                    notification,
+                    senderName: notification.sender_id,
+                  })}{' '}
                   <Text style={styles.time}>{formatDistanceToNow(notification.created_at)}</Text>
                 </Text>
               </View>
