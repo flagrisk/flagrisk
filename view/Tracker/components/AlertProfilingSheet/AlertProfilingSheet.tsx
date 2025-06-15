@@ -1,11 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
-import React, { forwardRef } from 'react';
-import { View, Text, TouchableOpacity, Alert, Modal, ScrollView } from 'react-native';
+import React, { forwardRef, useRef } from 'react';
+import { View, Text, TouchableOpacity, Modal, ScrollView } from 'react-native';
 import { LatLng } from 'react-native-maps';
 
 import { RiskSelectionSheet } from './RiskSelectionSheet';
 import { CameraView } from '../CameraView';
+import {
+  RecipientSelectionModal,
+  RecipientSelectionSheetRef,
+} from './RecipientSelectionModal/RecipientSelectionModal';
 import { UploadedMedia } from './UploadedMedia';
 import {
   RiskTypeDescriptions,
@@ -47,10 +51,13 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef, AlertProfi
       handleUploadImages,
       handleRemoveMedia,
       isAlertCreationPending,
+      handleFormChange,
     } = useAlertProfilingSheet({
       ref,
       coordinates,
     });
+
+    const recipientSelectionRef = useRef<RecipientSelectionSheetRef>(null);
 
     return (
       <>
@@ -122,9 +129,7 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef, AlertProfi
                 </View>
                 <TouchableOpacity
                   style={[styles.selectButton, form.recipients.length > 0 && styles.selectedButton]}
-                  onPress={() =>
-                    Alert.alert('Select Recipient', 'This will open recipient selection')
-                  }>
+                  onPress={() => recipientSelectionRef.current?.expand()}>
                   <Text
                     style={[
                       styles.selectButtonText,
@@ -241,6 +246,15 @@ export const AlertProfilingSheet = forwardRef<AlertProfilingSheetRef, AlertProfi
           visible={showCamera}
           onClose={handleCameraClose}
           onCapture={handleMediaCapture}
+        />
+
+        {/* Recipient Selection Modal */}
+        <RecipientSelectionModal
+          ref={recipientSelectionRef}
+          selectedRecipients={form.recipients}
+          onSelectRecipients={(recipients) => {
+            handleFormChange('recipients', recipients);
+          }}
         />
       </>
     );

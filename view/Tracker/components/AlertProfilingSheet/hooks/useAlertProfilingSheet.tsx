@@ -102,7 +102,7 @@ export const useAlertProfilingSheet = ({
   const handleSendAlert = () => {
     if (!form.coordinates) {
       Alert.alert(
-        'Error',
+        'Required fields',
         'Please close the sheet and select a location on the map then click on the pencil icon'
       );
       return;
@@ -144,5 +144,6 @@ export const useAlertProfilingSheet = ({
     handleUploadImages,
     handleRemoveMedia,
     isAlertCreationPending,
+    handleFormChange,
   };
 };

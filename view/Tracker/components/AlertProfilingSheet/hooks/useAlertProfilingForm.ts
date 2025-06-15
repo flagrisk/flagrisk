@@ -55,7 +55,7 @@ export const useAlertProfilingForm = () => {
       alert: {
         risk: form.risk,
         severity: form.severity,
-        recipients: [],
+        recipients: form.recipients.map((recipient) => recipient.id),
         medias: form.medias,
         coordinates: form.coordinates,
       },
