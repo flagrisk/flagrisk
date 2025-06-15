@@ -8,14 +8,13 @@ import { Text } from '~/components/ui/text';
 interface FooterProps {
   onSubmit: () => void;
   loading: boolean;
-  disabled?: boolean;
 }
 
-export const Footer = ({ onSubmit, loading, disabled }: FooterProps) => {
+export const Footer = ({ onSubmit, loading }: FooterProps) => {
   const router = useRouter();
   return (
     <View style={styles.container}>
-      <Button onPress={onSubmit} style={styles.createAccountButton} disabled={loading || disabled}>
+      <Button onPress={onSubmit} style={styles.createAccountButton} disabled={loading}>
         <Text style={styles.buttonText}>
           {loading ? <ActivityIndicator size="small" color="#0e0e10" /> : 'Create Account'}
         </Text>

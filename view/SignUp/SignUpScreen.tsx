@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import React from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Alert } from 'react-native';
 
 import AgreementSection from './components/AgreementSection';
 import { Footer } from './components/Footer';
@@ -27,21 +27,32 @@ export const SignUpScreen = () => {
   const router = useRouter();
   const { signUpWithEmail, signUpWithPhone, loading } = useAuth();
 
-  const formValues = methods.watch();
-  const disabled =
-    formValues.activeTab === LoginMethods.email
-      ? !formValues.email ||
-        !formValues.password ||
-        !formValues.confirmPassword ||
-        !formValues.agreeToTerms ||
-        formValues.password !== formValues.confirmPassword
-      : !formValues.phone ||
-        !formValues.password ||
-        !formValues.confirmPassword ||
-        !formValues.agreeToTerms ||
-        formValues.password !== formValues.confirmPassword;
-
   const onSubmit = async (data: SignUpFormData) => {
+    const validationErrors = [];
+
+    if (data.activeTab === LoginMethods.email) {
+      if (!data.email) validationErrors.push('Email is required');
+      if (!data.password) validationErrors.push('Password is required');
+      if (!data.confirmPassword) validationErrors.push('Please confirm your password');
+      if (!data.agreeToTerms) validationErrors.push('You must agree to the terms and conditions');
+      if (data.password !== data.confirmPassword) validationErrors.push('Passwords do not match');
+      if (!data.fullName) validationErrors.push('Name is required');
+    }
+
+    if (data.activeTab === LoginMethods.phone) {
+      if (!data.phone) validationErrors.push('Phone number is required');
+      if (!data.password) validationErrors.push('Password is required');
+      if (!data.confirmPassword) validationErrors.push('Please confirm your password');
+      if (!data.agreeToTerms) validationErrors.push('You must agree to the terms and conditions');
+      if (data.password !== data.confirmPassword) validationErrors.push('Passwords do not match');
+      if (!data.fullName) validationErrors.push('Name is required');
+    }
+
+    if (validationErrors.length > 0) {
+      Alert.alert('Validation Error', validationErrors.join('\n'));
+      return;
+    }
+
     try {
       if (data.email) {
         await signUpWithEmail({
@@ -75,7 +86,7 @@ export const SignUpScreen = () => {
           <AgreementSection />
         </View>
         <View className="flex w-full">
-          <Footer disabled={disabled} loading={loading} onSubmit={methods.handleSubmit(onSubmit)} />
+          <Footer loading={loading} onSubmit={methods.handleSubmit(onSubmit)} />
         </View>
       </View>
     </FormProvider>

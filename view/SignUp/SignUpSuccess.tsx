@@ -24,7 +24,7 @@ export const SignUpSuccessScreen = ({ style }: SignUpSuccessScreenProps) => {
         <View style={styles.textContainer}>
           <Text style={styles.title}>Successful</Text>
           <Text style={styles.description}>
-            You have successfully created an account. Tap on SIGN IN to access your account
+            You have successfully created an account. A verification email has been sent to you.
           </Text>
         </View>
       </View>
