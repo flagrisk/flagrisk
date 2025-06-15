@@ -71,12 +71,75 @@ export type Database = {
           },
         ];
       };
+      networks: {
+        Row: {
+          created_at: string;
+          id: string;
+          sender_id: string;
+          status: string;
+          target_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          sender_id: string;
+          status: string;
+          target_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          sender_id?: string;
+          status?: string;
+          target_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'networks_sender_id_fkey';
+            columns: ['sender_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'networks_target_id_fkey';
+            columns: ['target_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      profiles: {
+        Row: {
+          created_at: string;
+          email: string;
+          id: string;
+          phone: string | null;
+        };
+        Insert: {
+          created_at?: string;
+          email: string;
+          id: string;
+          phone?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          email?: string;
+          id?: string;
+          phone?: string | null;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      add_to_network: {
+        Args: { email_or_phone: string };
+        Returns: string;
+      };
     };
     Enums: {
       [_ in never]: never;
