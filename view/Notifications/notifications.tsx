@@ -70,7 +70,7 @@ export const Notifications = () => {
         <Text style={styles.title}>Notifications</Text>
         <TouchableOpacity onPress={() => setShowEmpty(!showEmpty)} style={styles.settingsButton}>
           <View style={styles.settingsIcon}>
-            <Text style={styles.settingsIconText}>⚙️</Text>
+            <Text style={styles.settingsIconText}>🗑️</Text>
           </View>
         </TouchableOpacity>
       </View>
