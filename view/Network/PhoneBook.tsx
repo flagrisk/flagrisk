@@ -123,7 +123,7 @@ export const PhoneBook = () => {
   };
 
   return (
-    <>
+    <SafeAreaView style={styles.container}>
       {/* Title Bar */}
       <View style={styles.titleBar}>
         <TouchableOpacity onPress={() => router.back()}>
@@ -146,7 +146,7 @@ export const PhoneBook = () => {
         onAddContact={handleAddContact}
         isInvite={selectedContact?.status === 'invite'}
       />
-    </>
+    </SafeAreaView>
   );
 };
 
