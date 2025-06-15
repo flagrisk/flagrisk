@@ -1,5 +1,3 @@
-import { CameraCapturedPicture } from 'expo-camera';
-import { ImagePickerAsset } from 'expo-image-picker';
 import { useState } from 'react';
 import { Alert } from 'react-native';
 import { LatLng } from 'react-native-maps';
@@ -7,9 +5,10 @@ import { LatLng } from 'react-native-maps';
 import { RiskType, SeverityType } from '../constants';
 import { RecipientOption } from '../types';
 
-import { useCreateAlert } from '~/services/database/alertRepository/useCreateAlert';
-
-export type AlertProfilingMedia = ImagePickerAsset | CameraCapturedPicture | { uri: string };
+import {
+  AlertProfilingMedia,
+  useCreateAlert,
+} from '~/services/database/alertRepository/useCreateAlert';
 
 type AlertProfilingForm = {
   risk?: RiskType;
@@ -28,7 +27,8 @@ const formInitialState: AlertProfilingForm = {
 };
 
 export const useAlertProfilingForm = () => {
-  const { createAlert } = useCreateAlert();
+  const { createAlert, isAlertCreationPending } = useCreateAlert();
+
   const [form, setForm] = useState<AlertProfilingForm>({
     ...formInitialState,
   });
@@ -41,22 +41,30 @@ export const useAlertProfilingForm = () => {
     setForm(formInitialState);
   };
 
-  const onSubmit = () => {
+  const onSubmit = ({ onSuccess }: { onSuccess: () => void }) => {
     if (!form.risk || !form.severity || !form.coordinates) {
-      Alert.alert('Error', 'Please fill in all fields');
+      const nonFilledFields = [];
+      if (!form.risk) nonFilledFields.push('Risk');
+      if (!form.severity) nonFilledFields.push('Severity');
+      if (!form.coordinates) nonFilledFields.push('Coordinates');
+      Alert.alert('Error', `Please fill in all fields: ${nonFilledFields.join(', ')}`);
       return;
     }
 
     createAlert({
-      risk: form.risk,
-      severity: form.severity,
-      recipients: [],
-      medias: [],
-      coordinates: form.coordinates,
+      alert: {
+        risk: form.risk,
+        severity: form.severity,
+        recipients: [],
+        medias: form.medias,
+        coordinates: form.coordinates,
+      },
+      onSuccess: () => {
+        resetForm();
+        onSuccess();
+      },
     });
-
-    resetForm();
   };
 
-  return { form, handleFormChange, onSubmit };
+  return { form, handleFormChange, onSubmit, isAlertCreationPending };
 };

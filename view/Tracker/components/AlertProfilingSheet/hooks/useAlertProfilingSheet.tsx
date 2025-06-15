@@ -14,7 +14,9 @@ import { LatLng } from 'react-native-maps';
 import { AlertProfilingSheetRef } from '../AlertProfilingSheet';
 import { RiskSelectionSheetRef } from '../RiskSelectionSheet';
 import { RiskType, SeverityType } from '../constants';
-import { AlertProfilingMedia, useAlertProfilingForm } from './useAlertProfilingForm';
+import { useAlertProfilingForm } from './useAlertProfilingForm';
+
+import { AlertProfilingMedia } from '~/services/database/alertRepository/useCreateAlert';
 
 export const useAlertProfilingSheet = ({
   ref,
@@ -25,7 +27,7 @@ export const useAlertProfilingSheet = ({
 }) => {
   const bottomSheetRef = React.useRef<BottomSheetModal>(null);
   const riskSelectionRef = useRef<RiskSelectionSheetRef>(null);
-  const { form, handleFormChange, onSubmit } = useAlertProfilingForm();
+  const { form, handleFormChange, onSubmit, isAlertCreationPending } = useAlertProfilingForm();
   const [showRiskModal, setShowRiskModal] = useState(false);
   const [showCamera, setShowCamera] = useState(false);
 
@@ -108,9 +110,12 @@ export const useAlertProfilingSheet = ({
       return;
     }
 
-    onSubmit();
-
-    bottomSheetRef.current?.dismiss();
+    onSubmit({
+      onSuccess: () => {
+        bottomSheetRef.current?.dismiss();
+        Alert.alert('Alert created successfully');
+      },
+    });
   };
 
   return {
@@ -130,5 +135,6 @@ export const useAlertProfilingSheet = ({
     setShowRiskModal,
     handleUploadImages,
     handleRemoveMedia,
+    isAlertCreationPending,
   };
 };

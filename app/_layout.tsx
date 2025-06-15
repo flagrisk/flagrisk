@@ -9,10 +9,7 @@ import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Toast from 'react-native-toast-message';
 
-import { useUser } from '~/lib/hooks/useUser';
-
 export default function RootLayout() {
-  const { isConnected } = useUser();
   const [queryClient] = React.useState(() => new QueryClient());
 
   return (
