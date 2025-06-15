@@ -2,11 +2,12 @@ CREATE OR REPLACE FUNCTION add_alert_notification()
 RETURNS trigger AS $$
 BEGIN
     -- Insert notifications for each recipient in the alert
-    INSERT INTO notifications (sender_id, target_id, risk_type)
+    INSERT INTO notifications (sender_id, target_id, risk_type, alert_id)
     SELECT 
         NEW.creator_id,
         (unnest(NEW.recipients))::uuid as target_id,
-        'RISK_FLAG'
+        'RISK_FLAG',
+        NEW.id
     FROM alert
     WHERE id = NEW.id;
     

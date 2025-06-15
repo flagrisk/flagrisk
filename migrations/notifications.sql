@@ -5,3 +5,6 @@ CREATE TABLE notifications (
     created_at timestamptz DEFAULT now() NOT NULL,
     risk_type text NOT NULL
 );
+
+ALTER TABLE notifications
+ADD COLUMN alert_id uuid REFERENCES public.alert(id);
