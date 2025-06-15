@@ -11,7 +11,7 @@ export const Network = () => {
   const router = useRouter();
   const addContactSheetRef = useRef<AddContactSheetRef>(null);
 
-  const handleAddManually = () => {
+  const openAddSheet = () => {
     addContactSheetRef.current?.expand();
   };
 
@@ -54,14 +54,13 @@ export const Network = () => {
       </View>
 
       {/* Add Button */}
-      <TouchableOpacity style={styles.addButton} onPress={handleAddManually}>
+      <TouchableOpacity style={styles.addButton} onPress={openAddSheet}>
         <Plus size={24} color="black" />
       </TouchableOpacity>
 
       {/* Add Contact Sheet */}
       <AddContactSheet
         ref={addContactSheetRef}
-        onAddManually={handleAddManually}
         onPhonebookPress={handlePhonebookPress}
         onAddContact={handleAddContact}
       />

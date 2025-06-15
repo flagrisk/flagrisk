@@ -92,10 +92,6 @@ export const PhoneBook = () => {
     contact.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const handleAddManually = () => {
-    addContactSheetRef.current?.expand();
-  };
-
   const handlePhonebookPress = () => {
     // Already in phonebook
   };
@@ -141,7 +137,6 @@ export const PhoneBook = () => {
       <ContactList contacts={filteredContacts} onContactSelect={handleContactSelect} />
       <AddContactSheet
         ref={addContactSheetRef}
-        onAddManually={handleAddManually}
         onPhonebookPress={handlePhonebookPress}
         onAddContact={handleAddContact}
         isInvite={selectedContact?.status === 'invite'}
