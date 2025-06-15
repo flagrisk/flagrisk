@@ -1,5 +1,5 @@
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
-import React, { useCallback, useMemo, forwardRef, useImperativeHandle } from 'react';
+import React, { useMemo, forwardRef, useImperativeHandle } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { getNotificationContent } from './components/NotificationContentStrategy';
@@ -30,15 +30,10 @@ export const NotificationDetailsSheet = forwardRef<NotificationDetailsSheetRef, 
       },
     }));
 
-    const handleSheetChanges = useCallback((index: number) => {
-      console.log('handleSheetChanges', index);
-    }, []);
-
     return (
       <BottomSheet
         ref={bottomSheetRef}
         snapPoints={snapPoints}
-        onChange={handleSheetChanges}
         enablePanDownToClose
         backgroundStyle={styles.bottomSheetBackground}
         handleIndicatorStyle={styles.modalIndicator}>

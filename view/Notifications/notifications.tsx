@@ -1,7 +1,7 @@
 import { formatDistanceToNow } from 'date-fns';
 import { useRouter } from 'expo-router';
 import { ArrowLeft, Bell } from 'lucide-react-native';
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { View, Text, TouchableOpacity, SafeAreaView, ScrollView, Image, Alert } from 'react-native';
 
 import { NotificationDetailsSheet, NotificationDetailsSheetRef } from './NotificationDetailsSheet';
@@ -29,7 +29,6 @@ export const Notifications = () => {
   const router = useRouter();
   const detailsSheetRef = useRef<NotificationDetailsSheetRef>(null);
   const [selectedNotification, setSelectedNotification] = React.useState<Notification | null>(null);
-  const [showEmpty, setShowEmpty] = useState(false);
 
   const { notifications } = useNotifications();
 
@@ -56,24 +55,20 @@ export const Notifications = () => {
     <SafeAreaView style={styles.container}>
       {/* Title Bar */}
       <View style={styles.titleBar}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+        <TouchableOpacity
+          onPress={() => router.back()}
+          style={styles.backButton}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
           <ArrowLeft size={24} color="white" />
         </TouchableOpacity>
         <Text style={styles.title}>Notifications</Text>
-        <TouchableOpacity onPress={() => setShowEmpty(!showEmpty)} style={styles.settingsButton}>
-          <View style={styles.settingsIcon}>
-            <Text style={styles.settingsIconText}>🗑️</Text>
-          </View>
-        </TouchableOpacity>
+        <View style={styles.titleBarRight} />
       </View>
 
-      {showEmpty ? (
+      {notifications.length === 0 ? (
         renderEmptyState()
       ) : (
         <ScrollView contentContainerStyle={styles.body}>
-          {/* Section Header */}
-          <Text style={styles.sectionHeader}>Today</Text>
-          {/* Notification Rows */}
           {notifications.map((notification) => (
             <TouchableOpacity
               key={notification.id}
