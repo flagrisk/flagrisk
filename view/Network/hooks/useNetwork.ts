@@ -1,9 +1,11 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMemo } from 'react';
 
 import { NetworkTypeWithAvatar } from '../types';
 
 import { NetworkInvitationStatus } from '~/lib/enums/NetworkInvitationStatus';
 import { useUser } from '~/lib/hooks/useUser';
+import { generateAvatarUrl } from '~/lib/utils/generateAvartar';
 import { supabaseClient } from '~/lib/utils/supabaseClient';
 
 export const NETWORK_QUERY_KEY = ['network'];
@@ -42,7 +44,14 @@ export const useNetwork = (params: UseNetworkParams = {}) => {
     },
   });
 
-  return { contacts: contacts as NetworkTypeWithAvatar[], isLoading };
+  const contactsWithAvatars = useMemo(() => {
+    return contacts.map((contact) => ({
+      ...contact,
+      avatar: generateAvatarUrl(contact.sender_id),
+    }));
+  }, [contacts]);
+
+  return { contacts: contactsWithAvatars as NetworkTypeWithAvatar[], isLoading };
 };
 
 export const useInvalidateNetwork = () => {

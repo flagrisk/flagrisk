@@ -8,18 +8,11 @@ import SvgUri from 'react-native-svg-uri';
 import { AddContactSheet, AddContactSheetRef } from './components/AddContactSheet';
 import { ContactList } from './components/ContactList';
 import { useNetwork } from './hooks/useNetwork';
-import { NetworkTypeWithAvatar } from './types';
-import { generateAvatarUrl } from '../../lib/utils/generateAvartar';
 
 export const Network = () => {
   const router = useRouter();
   const addContactSheetRef = useRef<AddContactSheetRef>(null);
-  const { contacts: networkData } = useNetwork();
-
-  const contacts: NetworkTypeWithAvatar[] = networkData.map((contact) => ({
-    ...contact,
-    avatar: generateAvatarUrl(contact.sender_id),
-  }));
+  const { contacts } = useNetwork();
 
   const openAddSheet = () => {
     addContactSheetRef.current?.expand();
