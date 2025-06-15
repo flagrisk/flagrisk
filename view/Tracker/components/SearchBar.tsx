@@ -19,10 +19,6 @@ export const SearchBar = ({
   const { isConnected } = useUser();
 
   const onGoBack = () => {
-    if (router.canGoBack()) {
-      router.back();
-      return;
-    }
     if (isConnected) {
       router.navigate(Routes.DASHBOARD);
       return;
