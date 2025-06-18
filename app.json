@@ -14,7 +14,9 @@
       [
         "expo-asset",
         {
-          "assets": ["./assets"]
+          "assets": [
+            "./assets"
+          ]
         }
       ],
       [
@@ -28,7 +30,8 @@
         {
           "photosPermission": "Allow $(PRODUCT_NAME) to access your photos to attach them to risk alerts."
         }
-      ]
+      ],
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,
@@ -41,7 +44,9 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "userInterfaceStyle": "automatic",
