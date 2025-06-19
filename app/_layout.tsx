@@ -8,10 +8,17 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { router, Stack } from 'expo-router';
 import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { configureReanimatedLogger, ReanimatedLogLevel } from 'react-native-reanimated';
 import Toast from 'react-native-toast-message';
 
 import { AuthProvider } from '~/lib/Context/Auth';
 import { useHandleDeepLink } from '~/lib/hooks/useHandleDeepLink';
+
+// Configure Reanimated logger
+configureReanimatedLogger({
+  level: ReanimatedLogLevel.warn,
+  strict: true, // Reanimated runs in strict mode by default
+});
 
 export default function RootLayout() {
   useHandleDeepLink();

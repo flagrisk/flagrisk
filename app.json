@@ -14,9 +14,7 @@
       [
         "expo-asset",
         {
-          "assets": [
-            "./assets"
-          ]
+          "assets": ["./assets"]
         }
       ],
       [
@@ -44,9 +42,7 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
       "userInterfaceStyle": "automatic",
@@ -70,16 +66,18 @@
         "android.permission.CAMERA",
         "android.permission.RECORD_AUDIO"
       ],
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyDjtB62IV5-2kr03HEQl-TT2dR6c5FYbu0"
+        }
+      }
     },
     "extra": {
       "router": {},
       "eas": {
         "projectId": "84cf142f-5d38-420a-bfc4-9b1cf76a8d97"
       }
-    },
-    "development": {
-      "developmentClient": false
     }
   }
 }

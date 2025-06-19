@@ -10,7 +10,7 @@ dependencies:
     version: 14.1.0(expo-font@13.3.1)(react-native@0.79.4)(react@19.0.0)
   '@gorhom/bottom-sheet':
     specifier: ^5.1.2
-    version: 5.1.2(@types/react@19.0.14)(react-native-gesture-handler@2.24.0)(react-native-reanimated@3.17.5)(react-native@0.79.4)(react@19.0.0)
+    version: 5.1.2(@types/react@19.0.14)(react-native-gesture-handler@2.24.0)(react-native-reanimated@3.17.4)(react-native@0.79.4)(react@19.0.0)
   '@radix-ui/react-slot':
     specifier: ^1.1.2
     version: 1.1.2(@types/react@19.0.14)(react@19.0.0)
@@ -140,9 +140,6 @@ dependencies:
   expo-dev-client:
     specifier: ~5.2.1
     version: 5.2.1(expo@53.0.12)
-  expo-dev-launcher:
-    specifier: ^5.1.12
-    version: 5.1.12(expo@53.0.12)
   expo-image:
     specifier: ^2.3.0
     version: 2.3.0(expo@53.0.12)(react-native-web@0.20.0)(react-native@0.79.4)(react@19.0.0)
@@ -163,7 +160,7 @@ dependencies:
     version: 4.2.6(expo@53.0.12)(react-native@0.79.4)(react@19.0.0)
   expo-router:
     specifier: ~5.1.0
-    version: 5.1.0(@types/react@19.0.14)(expo-constants@17.1.6)(expo-linking@7.1.5)(expo@53.0.12)(react-native-reanimated@3.17.5)(react-native-safe-area-context@5.4.0)(react-native-screens@4.11.1)(react-native@0.79.4)(react@19.0.0)
+    version: 5.1.0(@types/react@19.0.14)(expo-constants@17.1.6)(expo-linking@7.1.5)(expo@53.0.12)(react-native-reanimated@3.17.4)(react-native-safe-area-context@5.4.0)(react-native-screens@4.11.1)(react-native@0.79.4)(react@19.0.0)
   expo-status-bar:
     specifier: ~2.2.3
     version: 2.2.3(react-native@0.79.4)(react@19.0.0)
@@ -184,7 +181,7 @@ dependencies:
     version: 4.0.7
   nativewind:
     specifier: ^4.1.23
-    version: 4.1.23(react-native-reanimated@3.17.5)(react-native-safe-area-context@5.4.0)(react-native-svg@15.11.2)(react-native@0.79.4)(react@19.0.0)(tailwindcss@3.4.17)
+    version: 4.1.23(react-native-reanimated@3.17.4)(react-native-safe-area-context@5.4.0)(react-native-svg@15.11.2)(react-native@0.79.4)(react@19.0.0)(tailwindcss@3.4.17)
   react:
     specifier: 19.0.0
     version: 19.0.0
@@ -207,11 +204,11 @@ dependencies:
     specifier: ^1.20.1
     version: 1.20.1(react-native-web@0.20.0)(react-native@0.79.4)(react@19.0.0)
   react-native-reanimated:
-    specifier: 3.17.5
-    version: 3.17.5(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0)
+    specifier: 3.17.4
+    version: 3.17.4(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0)
   react-native-reanimated-carousel:
     specifier: ^4.0.2
-    version: 4.0.2(react-native-gesture-handler@2.24.0)(react-native-reanimated@3.17.5)(react-native@0.79.4)(react@19.0.0)
+    version: 4.0.2(react-native-gesture-handler@2.24.0)(react-native-reanimated@3.17.4)(react-native@0.79.4)(react@19.0.0)
   react-native-safe-area-context:
     specifier: 5.4.0
     version: 5.4.0(react-native@0.79.4)(react@19.0.0)
@@ -371,7 +368,7 @@ packages:
     resolution: {integrity: sha512-gv7320KBUFJz1RnylIg5WWYPRXKZ884AGkYpgpWW02TH66Dl+HaC1t1CKd0z3R4b6hdYEcmrNZHUmfCP+1u3/g==}
     engines: {node: '>=6.9.0'}
     dependencies:
-      '@babel/types': 7.26.5
+      '@babel/types': 7.27.6
     dev: false
 
   /@babel/helper-compilation-targets@7.26.5:
@@ -396,7 +393,7 @@ packages:
       '@babel/helper-optimise-call-expression': 7.25.9
       '@babel/helper-replace-supers': 7.26.5(@babel/core@7.26.0)
       '@babel/helper-skip-transparent-expression-wrappers': 7.25.9
-      '@babel/traverse': 7.26.5
+      '@babel/traverse': 7.27.4
       semver: 6.3.1
     transitivePeerDependencies:
       - supports-color
@@ -433,8 +430,8 @@ packages:
     resolution: {integrity: sha512-wbfdZ9w5vk0C0oyHqAJbc62+vet5prjj01jjJ8sKn3j9h3MQQlflEdXYvuqRWjHnM12coDEqiC1IRCi0U/EKwQ==}
     engines: {node: '>=6.9.0'}
     dependencies:
-      '@babel/traverse': 7.26.5
-      '@babel/types': 7.26.5
+      '@babel/traverse': 7.27.4
+      '@babel/types': 7.27.6
     transitivePeerDependencies:
       - supports-color
     dev: false
@@ -465,7 +462,7 @@ packages:
     resolution: {integrity: sha512-FIpuNaz5ow8VyrYcnXQTDRGvV6tTjkNtCK/RYNDXGSLlUD6cBuQTSw43CShGxjvfBTfcUA/r6UhUCbtYqkhcuQ==}
     engines: {node: '>=6.9.0'}
     dependencies:
-      '@babel/types': 7.26.5
+      '@babel/types': 7.27.6
     dev: false
 
   /@babel/helper-plugin-utils@7.26.5:
@@ -496,7 +493,7 @@ packages:
       '@babel/core': 7.26.0
       '@babel/helper-member-expression-to-functions': 7.25.9
       '@babel/helper-optimise-call-expression': 7.25.9
-      '@babel/traverse': 7.26.5
+      '@babel/traverse': 7.27.4
     transitivePeerDependencies:
       - supports-color
     dev: false
@@ -505,8 +502,8 @@ packages:
     resolution: {integrity: sha512-K4Du3BFa3gvyhzgPcntrkDgZzQaq6uozzcpGbOO1OEJaI+EJdqWIMTLgFgQf6lrfiDFo5FU+BxKepI9RmZqahA==}
     engines: {node: '>=6.9.0'}
     dependencies:
-      '@babel/traverse': 7.26.5
-      '@babel/types': 7.26.5
+      '@babel/traverse': 7.27.4
+      '@babel/types': 7.27.6
     transitivePeerDependencies:
       - supports-color
     dev: false
@@ -870,7 +867,7 @@ packages:
       '@babel/helper-compilation-targets': 7.26.5
       '@babel/helper-plugin-utils': 7.26.5
       '@babel/helper-replace-supers': 7.26.5(@babel/core@7.26.0)
-      '@babel/traverse': 7.26.5
+      '@babel/traverse': 7.27.4
       globals: 11.12.0
     transitivePeerDependencies:
       - supports-color
@@ -1795,7 +1792,7 @@ packages:
     resolution: {integrity: sha512-MDWhGtE+eHw5JW7lq4qhc5yRLS11ERl1c7Z6Xd0a58DozHES6EnNNwUWbMiG4J9Cgj053Bhk8zvlhFYKVhULwg==}
     dev: false
 
-  /@gorhom/bottom-sheet@5.1.2(@types/react@19.0.14)(react-native-gesture-handler@2.24.0)(react-native-reanimated@3.17.5)(react-native@0.79.4)(react@19.0.0):
+  /@gorhom/bottom-sheet@5.1.2(@types/react@19.0.14)(react-native-gesture-handler@2.24.0)(react-native-reanimated@3.17.4)(react-native@0.79.4)(react@19.0.0):
     resolution: {integrity: sha512-5np8oL2krqAsVKLRE4YmtkZkyZeFiitoki72bEpVhZb8SRTNuAEeSbP3noq5srKpcRsboCr7uI+xmMyrWUd9kw==}
     peerDependencies:
       '@types/react': '*'
@@ -1816,7 +1813,7 @@ packages:
       react: 19.0.0
       react-native: 0.79.4(@babel/core@7.26.0)(@types/react@19.0.14)(react@19.0.0)
       react-native-gesture-handler: 2.24.0(react-native@0.79.4)(react@19.0.0)
-      react-native-reanimated: 3.17.5(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0)
+      react-native-reanimated: 3.17.4(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0)
     dev: false
 
   /@gorhom/portal@1.0.14(react-native@0.79.4)(react@19.0.0):
@@ -6719,20 +6716,6 @@ packages:
       - supports-color
     dev: false
 
-  /expo-dev-launcher@5.1.12(expo@53.0.12):
-    resolution: {integrity: sha512-ALedYerjJtSiPa95l41zMAO/m1m1kgS39i2H0io+6Ix4OksYNhILNzMNB1qDht/oWt2yjLBvXfWULfs5+3vnaA==}
-    peerDependencies:
-      expo: '*'
-    dependencies:
-      ajv: 8.11.0
-      expo: 53.0.12(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0)
-      expo-dev-menu: 6.1.11(expo@53.0.12)
-      expo-manifests: 0.16.5(expo@53.0.12)
-      resolve-from: 5.0.0
-    transitivePeerDependencies:
-      - supports-color
-    dev: false
-
   /expo-dev-launcher@5.1.13(expo@53.0.12):
     resolution: {integrity: sha512-EAxkI0MOZk1E9tkk+QpyDhqlCjUqAr8q+mobcC3ZJIIi7KejhaQlGVlF1kUUITsYLvFvbT8egRgrsMO57T6uDA==}
     peerDependencies:
@@ -6753,15 +6736,6 @@ packages:
       expo: '*'
     dependencies:
       expo: 53.0.12(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0)
-    dev: false
-
-  /expo-dev-menu@6.1.11(expo@53.0.12):
-    resolution: {integrity: sha512-yrlDXGcqlbQX3Pgw/iPLRea7+pHFC17MdtkNaXYQ5K5u64mn9l4KZ2ZYUeQ8cKDG5l8ZdC4F9R9vfCJYFi82AA==}
-    peerDependencies:
-      expo: '*'
-    dependencies:
-      expo: 53.0.12(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0)
-      expo-dev-menu-interface: 1.10.0(expo@53.0.12)
     dev: false
 
   /expo-dev-menu@6.1.12(expo@53.0.12):
@@ -6926,7 +6900,7 @@ packages:
       - supports-color
     dev: false
 
-  /expo-router@5.1.0(@types/react@19.0.14)(expo-constants@17.1.6)(expo-linking@7.1.5)(expo@53.0.12)(react-native-reanimated@3.17.5)(react-native-safe-area-context@5.4.0)(react-native-screens@4.11.1)(react-native@0.79.4)(react@19.0.0):
+  /expo-router@5.1.0(@types/react@19.0.14)(expo-constants@17.1.6)(expo-linking@7.1.5)(expo@53.0.12)(react-native-reanimated@3.17.4)(react-native-safe-area-context@5.4.0)(react-native-screens@4.11.1)(react-native@0.79.4)(react@19.0.0):
     resolution: {integrity: sha512-mnKpw35W6kKPpZm+ZxQei6HGUx2JO3znzqJZInzqrTZMgfAcHGgvP9AQFjg/Qi/Qy1CxunB9aQnqE9JPbSwbpw==}
     peerDependencies:
       '@react-navigation/drawer': ^7.3.9
@@ -6958,7 +6932,7 @@ packages:
       invariant: 2.2.4
       react-fast-compare: 3.2.2
       react-native-is-edge-to-edge: 1.1.7(react-native@0.79.4)(react@19.0.0)
-      react-native-reanimated: 3.17.5(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0)
+      react-native-reanimated: 3.17.4(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0)
       react-native-safe-area-context: 5.4.0(react-native@0.79.4)(react@19.0.0)
       react-native-screens: 4.11.1(react-native@0.79.4)(react@19.0.0)
       schema-utils: 4.3.0
@@ -8721,7 +8695,7 @@ packages:
     hasBin: true
     dev: false
 
-  /nativewind@4.1.23(react-native-reanimated@3.17.5)(react-native-safe-area-context@5.4.0)(react-native-svg@15.11.2)(react-native@0.79.4)(react@19.0.0)(tailwindcss@3.4.17):
+  /nativewind@4.1.23(react-native-reanimated@3.17.4)(react-native-safe-area-context@5.4.0)(react-native-svg@15.11.2)(react-native@0.79.4)(react@19.0.0)(tailwindcss@3.4.17):
     resolution: {integrity: sha512-oLX3suGI6ojQqWxdQezOSM5GmJ4KvMnMtmaSMN9Ggb5j7ysFt4nHxb1xs8RDjZR7BWc+bsetNJU8IQdQMHqRpg==}
     engines: {node: '>=16'}
     peerDependencies:
@@ -8729,7 +8703,7 @@ packages:
     dependencies:
       comment-json: 4.2.5
       debug: 4.4.0
-      react-native-css-interop: 0.1.22(react-native-reanimated@3.17.5)(react-native-safe-area-context@5.4.0)(react-native-svg@15.11.2)(react-native@0.79.4)(react@19.0.0)(tailwindcss@3.4.17)
+      react-native-css-interop: 0.1.22(react-native-reanimated@3.17.4)(react-native-safe-area-context@5.4.0)(react-native-svg@15.11.2)(react-native@0.79.4)(react@19.0.0)(tailwindcss@3.4.17)
       tailwindcss: 3.4.17
     transitivePeerDependencies:
       - react
@@ -9384,7 +9358,7 @@ packages:
     resolution: {integrity: sha512-Oe56aUPnkHyyDxxkvqtd7KkdQP5uIUfHxd5XTb3wE9d/kRnZLmKbDB0GWk919tdQ+mxxPtG6EAs6RMT6i1qtHg==}
     dev: false
 
-  /react-native-css-interop@0.1.22(react-native-reanimated@3.17.5)(react-native-safe-area-context@5.4.0)(react-native-svg@15.11.2)(react-native@0.79.4)(react@19.0.0)(tailwindcss@3.4.17):
+  /react-native-css-interop@0.1.22(react-native-reanimated@3.17.4)(react-native-safe-area-context@5.4.0)(react-native-svg@15.11.2)(react-native@0.79.4)(react@19.0.0)(tailwindcss@3.4.17):
     resolution: {integrity: sha512-Mu01e+H9G+fxSWvwtgWlF5MJBJC4VszTCBXopIpeR171lbeBInHb8aHqoqRPxmJpi3xIHryzqKFOJYAdk7PBxg==}
     engines: {node: '>=18'}
     peerDependencies:
@@ -9407,7 +9381,7 @@ packages:
       lightningcss: 1.29.1
       react: 19.0.0
       react-native: 0.79.4(@babel/core@7.26.0)(@types/react@19.0.14)(react@19.0.0)
-      react-native-reanimated: 3.17.5(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0)
+      react-native-reanimated: 3.17.4(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0)
       react-native-safe-area-context: 5.4.0(react-native@0.79.4)(react@19.0.0)
       react-native-svg: 15.11.2(react-native@0.79.4)(react@19.0.0)
       semver: 7.6.3
@@ -9486,7 +9460,7 @@ packages:
       react-native-web: 0.20.0(react-dom@19.0.0)(react@19.0.0)
     dev: false
 
-  /react-native-reanimated-carousel@4.0.2(react-native-gesture-handler@2.24.0)(react-native-reanimated@3.17.5)(react-native@0.79.4)(react@19.0.0):
+  /react-native-reanimated-carousel@4.0.2(react-native-gesture-handler@2.24.0)(react-native-reanimated@3.17.4)(react-native@0.79.4)(react@19.0.0):
     resolution: {integrity: sha512-vNpCfPlFoOVKHd+oB7B0luoJswp+nyz0NdJD8+LCrf25JiNQXfM22RSJhLaksBHqk3fm8R4fKWPNcfy5w7wL1Q==}
     peerDependencies:
       react: '>=18.0.0'
@@ -9497,11 +9471,11 @@ packages:
       react: 19.0.0
       react-native: 0.79.4(@babel/core@7.26.0)(@types/react@19.0.14)(react@19.0.0)
       react-native-gesture-handler: 2.24.0(react-native@0.79.4)(react@19.0.0)
-      react-native-reanimated: 3.17.5(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0)
+      react-native-reanimated: 3.17.4(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0)
     dev: false
 
-  /react-native-reanimated@3.17.5(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0):
-    resolution: {integrity: sha512-SxBK7wQfJ4UoWoJqQnmIC7ZjuNgVb9rcY5Xc67upXAFKftWg0rnkknTw6vgwnjRcvYThrjzUVti66XoZdDJGtw==}
+  /react-native-reanimated@3.17.4(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0):
+    resolution: {integrity: sha512-vmkG/N5KZrexHr4v0rZB7ohPVseGVNaCXjGxoRo+NYKgC9+mIZAkg/QIfy9xxfJ73FfTrryO9iYUrxks3ZfKbA==}
     peerDependencies:
       '@babel/core': ^7.0.0-0
       react: '*'

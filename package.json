@@ -13,7 +13,8 @@
     "lint": "eslint \"**/*.{js,jsx,ts,tsx}\" && prettier -c \"**/*.{js,jsx,ts,tsx,json}\"",
     "format": "eslint \"**/*.{js,jsx,ts,tsx}\" --fix && prettier \"**/*.{js,jsx,ts,tsx,json}\" --write",
     "web": "expo start --web",
-    "generate-db-types": "pnpx supabase gen types --lang=typescript --project-id ijvxnysxltrxppnwmxpp --schema public >> ./lib/database.types.ts"
+    "generate-db-types": "pnpx supabase gen types --lang=typescript --project-id ijvxnysxltrxppnwmxpp --schema public >> ./lib/database.types.ts",
+    "deploy": "eas build --platform android --profile production"
   },
   "dependencies": {
     "@expo/vector-icons": "^14.1.0",
@@ -61,7 +62,6 @@
     "expo-camera": "^16.1.8",
     "expo-constants": "~17.1.6",
     "expo-dev-client": "~5.2.1",
-    "expo-dev-launcher": "^5.1.12",
     "expo-image": "^2.3.0",
     "expo-image-picker": "^16.1.4",
     "expo-linear-gradient": "^14.1.5",
@@ -83,7 +83,7 @@
     "react-native-gesture-handler": "~2.24.0",
     "react-native-image-viewing": "^0.2.2",
     "react-native-maps": "^1.20.1",
-    "react-native-reanimated": "3.17.5",
+    "react-native-reanimated": "3.17.4",
     "react-native-reanimated-carousel": "^4.0.2",
     "react-native-safe-area-context": "5.4.0",
     "react-native-screens": "~4.11.1",
@@ -112,5 +112,16 @@
     "extends": "universe/native",
     "root": true
   },
-  "private": true
+  "private": true,
+  "expo": {
+    "doctor": {
+      "reactNativeDirectoryCheck": {
+        "exclude": [
+          "react-native-image-viewing",
+          "react-native-svg-uri"
+        ],
+        "listUnknownPackages": false
+      }
+    }
+  }
 }
