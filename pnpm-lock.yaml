@@ -131,6 +131,9 @@ dependencies:
   expo-auth-session:
     specifier: ^6.2.0
     version: 6.2.0(expo@53.0.12)(react-native@0.79.4)(react@19.0.0)
+  expo-build-properties:
+    specifier: ~0.14.6
+    version: 0.14.6(expo@53.0.12)
   expo-camera:
     specifier: ^16.1.8
     version: 16.1.8(expo@53.0.12)(react-native-web@0.20.0)(react-native@0.79.4)(react@19.0.0)
@@ -204,7 +207,7 @@ dependencies:
     specifier: ^1.20.1
     version: 1.20.1(react-native-web@0.20.0)(react-native@0.79.4)(react@19.0.0)
   react-native-reanimated:
-    specifier: 3.17.4
+    specifier: ~3.17.4
     version: 3.17.4(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0)
   react-native-reanimated-carousel:
     specifier: ^4.0.2
@@ -1559,7 +1562,7 @@ packages:
       require-from-string: 2.0.2
       resolve-from: 5.0.0
       resolve-workspace-root: 2.0.0
-      semver: 7.6.3
+      semver: 7.7.2
       slugify: 1.6.6
       sucrase: 3.35.0
     transitivePeerDependencies:
@@ -1626,7 +1629,7 @@ packages:
       jimp-compact: 0.16.1
       parse-png: 2.1.0
       resolve-from: 5.0.0
-      semver: 7.6.3
+      semver: 7.7.2
       temp-dir: 2.0.0
       unique-string: 2.0.0
     dev: false
@@ -4530,7 +4533,7 @@ packages:
       globby: 11.1.0
       is-glob: 4.0.3
       minimatch: 9.0.3
-      semver: 7.6.3
+      semver: 7.7.2
       ts-api-utils: 1.4.3(typescript@5.8.3)
       typescript: 5.8.3
     transitivePeerDependencies:
@@ -4573,7 +4576,7 @@ packages:
       fast-glob: 3.3.3
       is-glob: 4.0.3
       minimatch: 9.0.5
-      semver: 7.6.3
+      semver: 7.7.2
       ts-api-utils: 2.1.0(typescript@5.8.3)
       typescript: 5.8.3
     transitivePeerDependencies:
@@ -4593,7 +4596,7 @@ packages:
       '@typescript-eslint/types': 6.21.0
       '@typescript-eslint/typescript-estree': 6.21.0(typescript@5.8.3)
       eslint: 8.57.1
-      semver: 7.6.3
+      semver: 7.7.2
     transitivePeerDependencies:
       - supports-color
       - typescript
@@ -6658,6 +6661,16 @@ packages:
     transitivePeerDependencies:
       - expo
       - supports-color
+    dev: false
+
+  /expo-build-properties@0.14.6(expo@53.0.12):
+    resolution: {integrity: sha512-46+gcnFxb2Dz2TFEhFlEJ11qT85THlPtFgkRKQ3a11S3+stgDzDBC2WwbXS5/GMINLIDdBFbbZlajgVND0tMnQ==}
+    peerDependencies:
+      expo: '*'
+    dependencies:
+      ajv: 8.17.1
+      expo: 53.0.12(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0)
+      semver: 7.7.2
     dev: false
 
   /expo-camera@16.1.8(expo@53.0.12)(react-native-web@0.20.0)(react-native@0.79.4)(react@19.0.0):
@@ -9384,7 +9397,7 @@ packages:
       react-native-reanimated: 3.17.4(@babel/core@7.26.0)(react-native@0.79.4)(react@19.0.0)
       react-native-safe-area-context: 5.4.0(react-native@0.79.4)(react@19.0.0)
       react-native-svg: 15.11.2(react-native@0.79.4)(react@19.0.0)
-      semver: 7.6.3
+      semver: 7.7.2
       tailwindcss: 3.4.17
     transitivePeerDependencies:
       - supports-color
@@ -9947,7 +9960,6 @@ packages:
     resolution: {integrity: sha512-RF0Fw+rO5AMf9MAyaRXI4AV0Ulj5lMHqVxxdSgiVbixSCXoEmmX/jk0CuJw4+3SqroYO9VoUh+HcuJivvtJemA==}
     engines: {node: '>=10'}
     hasBin: true
-    dev: false
 
   /send@0.19.0:
     resolution: {integrity: sha512-dW41u5VfLXu8SJh5bwRmyYUbAoSB3c9uQh6L8h/KtsFREPWpbX1lrljJo186Jc4nmci/sGUZ9a0a0J2zgfq2hw==}

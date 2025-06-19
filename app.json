@@ -29,6 +29,17 @@
           "photosPermission": "Allow $(PRODUCT_NAME) to access your photos to attach them to risk alerts."
         }
       ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "newArchEnabled": true
+          },
+          "ios": {
+            "newArchEnabled": true
+          }
+        }
+      ],
       "expo-web-browser"
     ],
     "experiments": {
