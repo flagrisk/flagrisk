@@ -1,4 +1,3 @@
-import React from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
 
 interface AvatarProps {
@@ -30,10 +29,10 @@ export function Avatar({ size = 40, source, fallback }: AvatarProps) {
     },
   });
 
-  if (source?.uri) {
+  if (source?.uri && source.uri !== null) {
     return (
       <View style={styles.container}>
-        <Image source={source} style={styles.image} />
+        <Image source={{ uri: source.uri }} style={styles.image} />
       </View>
     );
   }

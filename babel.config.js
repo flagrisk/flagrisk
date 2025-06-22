@@ -1,7 +1,5 @@
 module.exports = function (api) {
   api.cache(true);
-  const plugins = ['react-native-reanimated/plugin'];
-
   return {
     presets: [
       [
@@ -13,6 +11,6 @@ module.exports = function (api) {
       ],
       'nativewind/babel',
     ],
-    plugins,
+    plugins: ['react-native-reanimated/plugin'],
   };
 };

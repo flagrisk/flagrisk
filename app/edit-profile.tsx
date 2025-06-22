@@ -1,8 +1,7 @@
-import * as SelectPrimitive from '@rn-primitives/select';
 import { useRouter } from 'expo-router';
-import { Facebook, Instagram, Twitter, Pencil, ChevronDown, Check } from 'lucide-react-native';
+import { Facebook, Instagram, Twitter, Pencil } from 'lucide-react-native';
 import { useColorScheme } from 'nativewind';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   View,
   Text,
