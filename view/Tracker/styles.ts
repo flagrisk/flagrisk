@@ -68,7 +68,6 @@ export const styles = StyleSheet.create({
     top: 200,
     flexDirection: 'column',
     gap: 8,
-    zIndex: 10,
   },
   fab: {
     width: 42,
