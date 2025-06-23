@@ -132,9 +132,13 @@ export const Tracker = () => {
                     </Text>
                   </View>
                 </View>
-                <View style={styles.expandButton}>
+                <TouchableOpacity
+                  style={styles.expandButton}
+                  onPress={() => {
+                    bottomSheetRef?.current?.snapToIndex(2);
+                  }}>
                   <MaterialCommunityIcons name="arrow-up" size={16} color="#BAC84C" />
-                </View>
+                </TouchableOpacity>
               </View>
               <View style={styles.addressesContainer}>
                 <TouchableOpacity style={styles.updateButton} onPress={openUpdateSheet}>
