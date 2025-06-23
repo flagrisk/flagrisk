@@ -8,6 +8,7 @@ import { ForgotPasswordFormData } from './types';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
+import { GREY_COLOR } from '~/lib/colors';
 import { HIDE_PHONE_RELATED_FEATURES } from '~/lib/constants';
 import { useAuth } from '~/lib/hooks/useAuth';
 import { showMessage } from '~/lib/utils/showMessage';
@@ -259,7 +260,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    color: '#757a86',
+    color: GREY_COLOR,
     fontSize: 12,
   },
   icon: {

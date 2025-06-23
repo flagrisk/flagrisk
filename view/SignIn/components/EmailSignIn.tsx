@@ -1,32 +1,27 @@
+import { MailIcon } from 'lucide-react-native';
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
-import { View, StyleSheet, TextInput, Image } from 'react-native';
+import { View, StyleSheet, TextInput } from 'react-native';
 
+import { styles as signInStyles } from '../styles';
 import { SignInFormData } from '../types';
+
+import { GREY_COLOR } from '~/lib/colors';
 
 export const EmailSignIn: React.FC = () => {
   const { setValue, watch } = useFormContext<SignInFormData>();
 
   return (
-    <View style={styles.container}>
-      <View style={styles.inputContainer}>
-        <TextInput
-          style={styles.input}
-          placeholder="Email Address"
-          placeholderTextColor="#757a86"
-          keyboardType="email-address"
-          onChangeText={(text) => setValue('email', text)}
-          value={watch('email')}
-        />
-        <View style={styles.iconContainer}>
-          <Image
-            source={{
-              uri: 'https://dashboard.codeparrot.ai/api/image/Z6qSN_rycnbNR_nQ/ic-round.png',
-            }}
-            style={styles.icon}
-          />
-        </View>
-      </View>
+    <View style={signInStyles.inputWrapper}>
+      <TextInput
+        style={signInStyles.input}
+        placeholder="Email Address"
+        placeholderTextColor={GREY_COLOR}
+        keyboardType="email-address"
+        onChangeText={(text) => setValue('email', text)}
+        value={watch('email')}
+      />
+      <MailIcon color={GREY_COLOR} />
     </View>
   );
 };
@@ -37,14 +32,6 @@ const styles = StyleSheet.create({
   },
   inputContainer: {
     position: 'relative',
-  },
-  input: {
-    backgroundColor: '#17191F',
-    borderRadius: 8,
-    height: 48,
-    paddingHorizontal: 16,
-    color: '#757A86',
-    fontSize: 12,
   },
   iconContainer: {
     position: 'absolute',

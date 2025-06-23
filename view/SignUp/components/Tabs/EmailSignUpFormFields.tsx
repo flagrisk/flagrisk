@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useFormContext, Controller } from 'react-hook-form';
 import { View, TextInput, Image, StyleSheet, TouchableOpacity } from 'react-native';
 
+import { GREY_COLOR } from '~/lib/colors';
+
 export const EmailSignUpFormFields: React.FC = () => {
   const { control } = useFormContext();
   const [showPassword, setShowPassword] = useState(false);
@@ -16,7 +18,7 @@ export const EmailSignUpFormFields: React.FC = () => {
             <TextInput
               style={styles.input}
               placeholder="Name"
-              placeholderTextColor="#757a86"
+              placeholderTextColor={GREY_COLOR}
               value={value}
               onChangeText={onChange}
             />
@@ -38,7 +40,7 @@ export const EmailSignUpFormFields: React.FC = () => {
             <TextInput
               style={styles.input}
               placeholder="Email Address"
-              placeholderTextColor="#757a86"
+              placeholderTextColor={GREY_COLOR}
               keyboardType="email-address"
               value={value}
               onChangeText={onChange}
@@ -61,7 +63,7 @@ export const EmailSignUpFormFields: React.FC = () => {
             <TextInput
               style={styles.input}
               placeholder="Password"
-              placeholderTextColor="#757a86"
+              placeholderTextColor={GREY_COLOR}
               secureTextEntry={!showPassword}
               value={value}
               onChangeText={onChange}
@@ -88,7 +90,7 @@ export const EmailSignUpFormFields: React.FC = () => {
             <TextInput
               style={styles.input}
               placeholder="Confirm Password"
-              placeholderTextColor="#757a86"
+              placeholderTextColor={GREY_COLOR}
               secureTextEntry
               value={value}
               onChangeText={onChange}
