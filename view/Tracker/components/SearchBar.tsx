@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { View, TextInput, TouchableOpacity } from 'react-native';
+import { View, TextInput, TouchableOpacity, Platform } from 'react-native';
 
 import { styles } from '../styles';
 
@@ -26,12 +26,14 @@ export const SearchBar = ({
     router.navigate(Routes.SIGN_IN);
   };
 
+  const backIconColor = Platform.OS === 'ios' ? '#FFF' : '#000';
+
   return (
     <View style={styles.topBarContainer}>
       {/* Header/Search Bar */}
       <View style={styles.headerBar}>
         <TouchableOpacity style={styles.backButton} onPress={onGoBack}>
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+          <Ionicons name="arrow-back" size={24} color={backIconColor} />
         </TouchableOpacity>
       </View>
       <View style={styles.searchBarBlack}>
