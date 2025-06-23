@@ -8,12 +8,16 @@ import { useGeolocaliseUser } from './useGeolocaliseUser';
 import { useSelectedLocation } from './useSelectedLocation';
 import { AlertProfilingSheetRef } from '../components/AlertProfilingSheet/AlertProfilingSheet';
 
+import { useWithConnectionStatusCheck } from '~/lib/hooks/useWithConnectionStatusCheck';
+
 export const useTracker = ({ ref }: { ref: React.RefObject<MapView | null> }) => {
   const { showAlertProfiling } = useLocalSearchParams<{ showAlertProfiling?: string }>();
   const { selectedLocation, setSelectedLocation, distanceFromDangerZone, dangerLocation } =
     useSelectedLocation();
   const [userLocation, setUserLocation] = useState<LatLng>();
   const { handleGeolocate } = useGeolocaliseUser({ ref, setUserLocation });
+
+  const { handleCallback } = useWithConnectionStatusCheck();
 
   const [searchValue, setSearchValue] = useState('');
   const bottomSheetRef = useRef<BottomSheet>(null);
@@ -51,13 +55,13 @@ export const useTracker = ({ ref }: { ref: React.RefObject<MapView | null> }) =>
     updateSheetRef.current?.expand();
   };
 
-  const openRiskProfilingSheet = () => {
+  const openRiskProfilingSheet = handleCallback(() => {
     if (!selectedLocation) {
       Alert.alert('Please select a location on the map');
       return;
     }
     alertProfilingRef.current?.expand();
-  };
+  });
 
   return {
     selectedLocation,
