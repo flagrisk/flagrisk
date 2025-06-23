@@ -54,27 +54,22 @@ export const SignUpScreen = () => {
       return;
     }
 
-    try {
-      if (data.email) {
-        await signUpWithEmail({
-          email: data.email,
-          password: data.password,
-          fullName: data.fullName,
-        });
-        router.push('/signup-success');
-        return;
-      }
-      if (data.phone) {
-        await signUpWithPhone({
-          countryCode: data.countryCode,
-          phoneNumber: data.phone,
-          password: data.password,
-          fullName: data.fullName,
-        });
-        router.push('/signup-success');
-      }
-    } catch (error) {
-      console.error('Sign up error:', error);
+    if (data.email) {
+      await signUpWithEmail({
+        email: data.email,
+        password: data.password,
+        fullName: data.fullName,
+      });
+      return;
+    }
+
+    if (data.phone) {
+      await signUpWithPhone({
+        countryCode: data.countryCode,
+        phoneNumber: data.phone,
+        password: data.password,
+        fullName: data.fullName,
+      });
     }
   };
 

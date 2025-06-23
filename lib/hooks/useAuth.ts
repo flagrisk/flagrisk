@@ -19,7 +19,6 @@ const getRedirectUrl = (path: string) => {
 
 export function useAuth() {
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const router = useRouter();
 
   const signUpWithEmail = async ({
@@ -33,9 +32,8 @@ export function useAuth() {
   }) => {
     try {
       setLoading(true);
-      setError(null);
 
-      const { data, error } = await supabaseClient.auth.signUp({
+      const { error } = await supabaseClient.auth.signUp({
         email,
         password,
         options: {
@@ -46,11 +44,21 @@ export function useAuth() {
         },
       });
 
-      if (error) throw error;
-      return data;
+      if (error) {
+        throw error;
+      }
+
+      router.push('/signup-success');
+      showMessage({
+        message: 'Account created successfully',
+        type: 'success',
+      });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
-      return null;
+      console.log('error', err);
+      showMessage({
+        message: `An error occurred ${err}`,
+        type: 'error',
+      });
     } finally {
       setLoading(false);
     }
@@ -69,7 +77,6 @@ export function useAuth() {
   }) => {
     try {
       setLoading(true);
-      setError(null);
 
       const { data, error } = await supabaseClient.auth.signUp({
         phone: `${countryCode}${phoneNumber}`,
@@ -82,18 +89,19 @@ export function useAuth() {
       });
 
       if (error) {
-        showMessage({
-          message: error.message,
-          type: 'error',
-        });
-        return null;
+        throw error;
       }
 
       router.push('/dashboard');
-      return data;
+      showMessage({
+        message: 'Account created successfully',
+        type: 'success',
+      });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
-      return null;
+      showMessage({
+        message: `An error occurred ${err}`,
+        type: 'error',
+      });
     } finally {
       setLoading(false);
     }
@@ -102,7 +110,6 @@ export function useAuth() {
   const signInWithEmail = async (email: string, password: string) => {
     try {
       setLoading(true);
-      setError(null);
 
       const { data, error } = await supabaseClient.auth.signInWithPassword({
         email,
@@ -110,19 +117,15 @@ export function useAuth() {
       });
 
       if (error) {
-        showMessage({
-          message: error.message,
-          type: 'error',
-        });
-
-        return null;
+        throw error;
       }
 
       router.push('/dashboard');
-      return data;
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
-      return null;
+      showMessage({
+        message: `An error occurred ${err}`,
+        type: 'error',
+      });
     } finally {
       setLoading(false);
     }
@@ -131,25 +134,21 @@ export function useAuth() {
   const signInWithPhone = async (phone: { countryCode: string; phoneNumber: string }) => {
     try {
       setLoading(true);
-      setError(null);
 
       const { data, error } = await supabaseClient.auth.signInWithOtp({
         phone: `${phone.countryCode}${phone.phoneNumber}`,
       });
 
       if (error) {
-        showMessage({
-          message: error.message,
-          type: 'error',
-        });
-        return null;
+        throw error;
       }
 
       router.push('/dashboard');
-      return data;
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
-      return null;
+      showMessage({
+        message: `An error occurred ${err}`,
+        type: 'error',
+      });
     } finally {
       setLoading(false);
     }
@@ -162,10 +161,6 @@ export function useAuth() {
       });
 
       if (error) {
-        showMessage({
-          message: error.message,
-          type: 'error',
-        });
         throw error;
       }
 
@@ -173,12 +168,11 @@ export function useAuth() {
         message: 'Recovery instructions sent',
         type: 'success',
       });
-    } catch (error) {
+    } catch (err) {
       showMessage({
         message: 'Failed to process password recovery request',
         type: 'error',
       });
-      throw error;
     }
   };
 
@@ -186,10 +180,15 @@ export function useAuth() {
     try {
       setLoading(true);
       const { error } = await supabaseClient.auth.signOut();
-      if (error) throw error;
+      if (error) {
+        throw error;
+      }
       router.push('/');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
+      showMessage({
+        message: `An error occurred ${err}`,
+        type: 'error',
+      });
     } finally {
       setLoading(false);
     }
@@ -201,7 +200,6 @@ export function useAuth() {
     signInWithEmail,
     signInWithPhone,
     loading,
-    error,
     forgotPassword,
     signOut,
   };

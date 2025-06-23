@@ -1,6 +1,6 @@
 /* Create profile table */
 
-CREATE TABLE profiles (
+CREATE TABLE IF NOT EXISTS profiles (
     id UUID PRIMARY KEY,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
     phone TEXT,
@@ -8,17 +8,18 @@ CREATE TABLE profiles (
 );
 
 -- inserts a row into profiles
-create function public.handle_new_user()
-returns trigger
-language plpgsql
-security definer set search_path = ''
-as $$
-begin
-  insert into profiles (id, phone, email)
-  values (new.id, new.raw_user_meta_data ->> 'phone', new.email);
-  return new;
-end;
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER SET search_path = ''
+AS $$
+BEGIN
+  INSERT INTO public.profiles (id, phone, email)
+  VALUES (new.id, new.raw_user_meta_data ->> 'phone', new.email);
+  RETURN new;
+END;
 $$;
+
 -- Drop trigger if exists
 DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 
@@ -27,19 +28,21 @@ CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE PROCEDURE public.handle_new_user();
 
-
 -- create a function to update the profile table when the user is updated
-create function public.handle_update_user()
-returns trigger
-language plpgsql
-security definer set search_path = ''
-as $$
-begin
-  update profiles set phone = new.raw_user_meta_data ->> 'phone', email = new.email where id = new.id;
-  return new;
-end;
+CREATE OR REPLACE FUNCTION public.handle_update_user()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER SET search_path = ''
+AS $$
+BEGIN
+  UPDATE public.profiles SET phone = new.raw_user_meta_data ->> 'phone', email = new.email WHERE id = new.id;
+  RETURN new;
+END;
 $$;
 
 -- push existing users to the profile table
-insert into profiles (id, phone, email)
-select id, raw_user_meta_data ->> 'phone', email from auth.users;
+INSERT INTO public.profiles (id, phone, email)
+SELECT id, raw_user_meta_data ->> 'phone', email FROM auth.users
+ON CONFLICT (id) DO UPDATE SET
+  phone = EXCLUDED.phone,
+  email = EXCLUDED.email;
