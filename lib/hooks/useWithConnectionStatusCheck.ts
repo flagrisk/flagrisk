@@ -3,10 +3,10 @@ import { router } from 'expo-router';
 import { useUser } from './useUser';
 import { Routes } from '../enums/Routes';
 
-export const useWithConnectionStatusCheck = () => {
+export const useCallback = () => {
   const { isConnected } = useUser();
 
-  const handleCallback = (callback: () => void) => () => {
+  const withConnectionCheck = (callback: () => void) => () => {
     if (!isConnected) {
       router.navigate(Routes.SIGN_IN);
       return;
@@ -14,5 +14,5 @@ export const useWithConnectionStatusCheck = () => {
     return callback();
   };
 
-  return { handleCallback };
+  return { withConnectionCheck };
 };

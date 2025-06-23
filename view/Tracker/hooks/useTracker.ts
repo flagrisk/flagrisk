@@ -8,7 +8,7 @@ import { useGeolocaliseUser } from './useGeolocaliseUser';
 import { useSelectedLocation } from './useSelectedLocation';
 import { AlertProfilingSheetRef } from '../components/AlertProfilingSheet/AlertProfilingSheet';
 
-import { useWithConnectionStatusCheck } from '~/lib/hooks/useWithConnectionStatusCheck';
+import { useCallback } from '~/lib/hooks/useWithConnectionStatusCheck';
 
 export const useTracker = ({ ref }: { ref: React.RefObject<MapView | null> }) => {
   const { showAlertProfiling } = useLocalSearchParams<{ showAlertProfiling?: string }>();
@@ -17,7 +17,7 @@ export const useTracker = ({ ref }: { ref: React.RefObject<MapView | null> }) =>
   const [userLocation, setUserLocation] = useState<LatLng>();
   const { handleGeolocate } = useGeolocaliseUser({ ref, setUserLocation });
 
-  const { handleCallback } = useWithConnectionStatusCheck();
+  const { withConnectionCheck } = useCallback();
 
   const [searchValue, setSearchValue] = useState('');
   const bottomSheetRef = useRef<BottomSheet>(null);
@@ -45,17 +45,15 @@ export const useTracker = ({ ref }: { ref: React.RefObject<MapView | null> }) =>
   // Polyline between user location and selected location
   const selectedRoute = userLocation && selectedLocation ? [userLocation, selectedLocation] : [];
 
-  // Center map on user location
-
   const closeUpdateSheet = () => {
     updateSheetRef.current?.close();
   };
 
-  const openUpdateSheet = () => {
+  const openUpdateSheet = withConnectionCheck(() => {
     updateSheetRef.current?.expand();
-  };
+  });
 
-  const openRiskProfilingSheet = handleCallback(() => {
+  const openRiskProfilingSheet = withConnectionCheck(() => {
     if (!selectedLocation) {
       Alert.alert('Please select a location on the map');
       return;
