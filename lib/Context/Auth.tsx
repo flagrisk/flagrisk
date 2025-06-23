@@ -13,6 +13,7 @@ const nonProtectedRoutes: string[] = [
   Routes.TRACKER,
   Routes.PRIVACY_POLICY,
   Routes.TERMS_OF_USE,
+  Routes.FORGOT_PASSWORD,
 ];
 
 const AUTH_PATHS: string[] = [Routes.SIGN_IN, Routes.SIGN_UP, Routes.SIGN_UP_SUCCESS];

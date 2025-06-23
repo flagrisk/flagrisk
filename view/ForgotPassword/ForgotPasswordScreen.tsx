@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
 import { View, StyleSheet, Pressable, Image, ActivityIndicator } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ForgotPasswordFormData } from './types';
 
@@ -68,7 +69,7 @@ export const ForgotPasswordScreen: React.FC = () => {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <View>
         <Text style={styles.title}>Forgot Password?</Text>
         <Text style={styles.subtitle}>
@@ -166,7 +167,7 @@ export const ForgotPasswordScreen: React.FC = () => {
           <Text style={styles.sendButtonText}>Recover Password</Text>
         )}
       </Button>
-    </View>
+    </SafeAreaView>
   );
 };
 
@@ -174,7 +175,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#0e0e10',
-    padding: 24,
+    paddingHorizontal: 24,
+    paddingBottom: 48,
   },
   title: {
     fontSize: 24,

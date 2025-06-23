@@ -49,10 +49,6 @@ export function useAuth() {
       }
 
       router.push('/signup-success');
-      showMessage({
-        message: 'Account created successfully',
-        type: 'success',
-      });
     } catch (err) {
       console.log('error', err);
       showMessage({
@@ -78,7 +74,7 @@ export function useAuth() {
     try {
       setLoading(true);
 
-      const { data, error } = await supabaseClient.auth.signUp({
+      const { error } = await supabaseClient.auth.signUp({
         phone: `${countryCode}${phoneNumber}`,
         password,
         options: {
@@ -93,10 +89,6 @@ export function useAuth() {
       }
 
       router.push('/dashboard');
-      showMessage({
-        message: 'Account created successfully',
-        type: 'success',
-      });
     } catch (err) {
       showMessage({
         message: `An error occurred ${err}`,
@@ -111,7 +103,7 @@ export function useAuth() {
     try {
       setLoading(true);
 
-      const { data, error } = await supabaseClient.auth.signInWithPassword({
+      const { error } = await supabaseClient.auth.signInWithPassword({
         email,
         password,
       });
@@ -135,7 +127,7 @@ export function useAuth() {
     try {
       setLoading(true);
 
-      const { data, error } = await supabaseClient.auth.signInWithOtp({
+      const { error } = await supabaseClient.auth.signInWithOtp({
         phone: `${phone.countryCode}${phone.phoneNumber}`,
       });
 

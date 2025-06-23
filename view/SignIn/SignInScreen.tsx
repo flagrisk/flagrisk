@@ -15,6 +15,7 @@ import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
 import { GREY_COLOR } from '~/lib/colors';
 import { HIDE_PHONE_RELATED_FEATURES } from '~/lib/constants';
+import { Routes } from '~/lib/enums/Routes';
 import { useAuth } from '~/lib/hooks/useAuth';
 import { LoginMethod, LoginMethods } from '~/types/types';
 
@@ -99,7 +100,7 @@ export const SignInScreen = () => {
               <EyeIcon color={GREY_COLOR} />
             </Pressable>
           </View>
-          <Text style={styles.forgotPassword} onPress={() => router.push('/forgot-password')}>
+          <Text style={styles.forgotPassword} onPress={() => router.push(Routes.FORGOT_PASSWORD)}>
             Forgot Password?
           </Text>
           {signInError && <Text style={styles.error}>{signInError}</Text>}
