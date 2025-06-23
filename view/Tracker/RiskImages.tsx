@@ -36,6 +36,8 @@ export const RiskImages = ({ images }: { images: string[] }) => {
             imageIndex={selectedIndex}
             visible={visible}
             onRequestClose={() => setIsVisible(false)}
+            presentationStyle="overFullScreen"
+            backgroundColor="black"
           />
         </View>
       </ScrollView>
