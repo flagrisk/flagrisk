@@ -61,7 +61,7 @@ export const Tracker = () => {
         ref={mapRef}
         style={styles.map}
         showsUserLocation
-        showsMyLocationButton
+        showsMyLocationButton={false}
         zoomEnabled
         scrollEnabled
         rotateEnabled
