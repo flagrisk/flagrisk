@@ -18,7 +18,6 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
     backgroundColor: '#0e0e10',
-    paddingTop: 40,
   },
   statusBar: {
     height: 44,

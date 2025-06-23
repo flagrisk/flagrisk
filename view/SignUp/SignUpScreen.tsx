@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
 import React from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
-import { View, StyleSheet, Alert } from 'react-native';
+import { View, StyleSheet, Alert, KeyboardAvoidingView, ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import AgreementSection from './components/AgreementSection';
 import { Footer } from './components/Footer';
@@ -79,16 +80,23 @@ export const SignUpScreen = () => {
 
   return (
     <FormProvider {...methods}>
-      <View style={styles.container}>
-        <View className="flex w-full flex-1">
-          <Header />
-          <Tabs />
-          <AgreementSection />
-        </View>
-        <View className="flex w-full">
-          <Footer loading={loading} onSubmit={methods.handleSubmit(onSubmit)} />
-        </View>
-      </View>
+      <SafeAreaView style={styles.container}>
+        <KeyboardAvoidingView behavior="height">
+          <ScrollView
+            style={{
+              padding: 30,
+            }}>
+            <View className="flex w-full flex-1">
+              <Header />
+              <Tabs />
+              <AgreementSection />
+            </View>
+            <View className="flex w-full overflow-y-auto">
+              <Footer loading={loading} onSubmit={methods.handleSubmit(onSubmit)} />
+            </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
     </FormProvider>
   );
 };
@@ -99,6 +107,6 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     alignItems: 'center',
     backgroundColor: '#0e0e10',
-    padding: 30,
+    width: '100%',
   },
 });

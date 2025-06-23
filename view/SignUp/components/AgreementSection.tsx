@@ -1,4 +1,4 @@
-import { router, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
 import { View, StyleSheet } from 'react-native';
@@ -13,7 +13,7 @@ const AgreementSection: React.FC = () => {
   return (
     <View style={styles.container}>
       <Checkbox checked={agreed} onCheckedChange={(checked) => setValue('agreeToTerms', checked)} />
-      <Text className="text-xs leading-6 text-gray-400">
+      <Text className="text-xs text-gray-400">
         By continuing you agree to our{' '}
         <Text className="font-bold" onPress={() => router.push('/terms-of-use')}>
           Terms of Use
@@ -30,18 +30,11 @@ const AgreementSection: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    marginTop: 16,
+    marginVertical: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 12,
-  },
-  text: {
-    flex: 1,
-    fontSize: 12,
-    lineHeight: 18,
-    fontFamily: 'Poppins',
-    color: '#a6a6a6',
   },
   link: {
     color: '#a6a6a6',
