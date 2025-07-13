@@ -31,10 +31,7 @@ export const Notifications = () => {
   const detailsSheetRef = useRef<NotificationDetailsSheetRef>(null);
   const [selectedNotification, setSelectedNotification] = React.useState<Notification | null>(null);
   const { contactsWithNames } = useNetwork();
-  console.log('contactsWithNames', contactsWithNames);
-
   const { notifications } = useNotifications();
-  console.log('notifications', notifications);
 
   const handleNotificationPress = (notification: Notification) => {
     setSelectedNotification(notification);

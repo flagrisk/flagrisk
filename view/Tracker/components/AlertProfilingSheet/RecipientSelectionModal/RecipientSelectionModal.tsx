@@ -100,7 +100,7 @@ export const RecipientSelectionModal = forwardRef<
                       style={styles.avatar}
                     />
                     <Text style={styles.recipientName} numberOfLines={1}>
-                      {contact.sender_id}
+                      {contact.peerName}
                     </Text>
                     {isSelected && <Ionicons name="checkmark-circle" size={24} color="#BAC84C" />}
                   </TouchableOpacity>

@@ -10,7 +10,7 @@ type ContactListProps = {
 };
 
 export const ContactList = ({ contacts }: ContactListProps) => {
-  const sortedContacts = [...contacts].sort((a, b) => a.sender_id.localeCompare(b.sender_id));
+  const sortedContacts = [...contacts].sort((a, b) => a.peerId.localeCompare(b.peerId));
 
   return (
     <ScrollView style={styles.container}>
@@ -20,7 +20,7 @@ export const ContactList = ({ contacts }: ContactListProps) => {
             <Image srcSet={contact.avatar} style={styles.avatar} resizeMode="cover" />
           </View>
           <View style={styles.contactInfo}>
-            <Text style={styles.name}>{contact.sender_id}</Text>
+            <Text style={styles.name}>{contact.peerName}</Text>
             <Text style={styles.subtext}>{NetworkInvitationStatusToMessage[contact.status]}</Text>
           </View>
         </View>

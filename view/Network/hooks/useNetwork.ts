@@ -32,13 +32,11 @@ const getPeerId = ({
 const getPeerName = ({
   currentUserId,
   senderId,
-  targetId,
   senderName,
   targetName,
 }: {
   currentUserId: string;
   senderId: string;
-  targetId: string;
   senderName: string;
   targetName: string;
 }) => {
@@ -78,23 +76,8 @@ export const useNetwork = (params: UseNetworkParams = {}) => {
     },
   });
 
-  const contactsWithAvatars = useMemo(() => {
-    return contacts.map((contact) => ({
-      ...contact,
-      avatar: generateAvatarUrl(
-        getPeerId({
-          currentUserId: userId,
-          senderId: contact.sender_id,
-          targetId: contact.target_id,
-        })
-      ),
-    }));
-  }, [contacts]);
-
-  // add a mapping userId: name
-  const contactsWithNames = useMemo(() => {
-    const map: Record<string, string> = {};
-    contactsWithAvatars.forEach((contact) => {
+  const contactsWithAvatarsAndPeerId = useMemo(() => {
+    return contacts.map((contact) => {
       const peerId = getPeerId({
         currentUserId: userId,
         senderId: contact.sender_id,
@@ -103,16 +86,32 @@ export const useNetwork = (params: UseNetworkParams = {}) => {
       const peerName = getPeerName({
         currentUserId: userId,
         senderId: contact.sender_id,
-        targetId: contact.target_id,
         senderName: contact.sender_name,
         targetName: contact.target_name,
       });
+      const avatar = generateAvatarUrl(peerName);
+      return {
+        ...contact,
+        peerId,
+        peerName,
+        avatar,
+      };
+    });
+  }, [contacts]);
+
+  const contactsWithNames = useMemo(() => {
+    const map: Record<string, string> = {};
+    contactsWithAvatarsAndPeerId.forEach(({ peerId, peerName }) => {
       map[peerId] = peerName;
     });
     return map;
-  }, [contactsWithAvatars]);
+  }, [contactsWithAvatarsAndPeerId]);
 
-  return { contacts: contactsWithAvatars as NetworkTypeWithAvatar[], contactsWithNames, isLoading };
+  return {
+    contacts: contactsWithAvatarsAndPeerId as NetworkTypeWithAvatar[],
+    contactsWithNames,
+    isLoading,
+  };
 };
 
 export const useInvalidateNetwork = () => {
