@@ -8,6 +8,7 @@ import { NotificationDetailsSheet, NotificationDetailsSheetRef } from './Notific
 import { useNotifications } from './hooks/useNotifications';
 import { styles } from './styles';
 import { Notification } from './types';
+import { useNetwork } from '../Network/hooks/useNetwork';
 
 import { NotificationType, NotificationTypeToMessage } from '~/lib/enums/NotificationType';
 import { generateAvatarUrl } from '~/lib/utils/generateAvartar';
@@ -22,15 +23,18 @@ const getNotificationLabel = ({
   if (notification.risk_type === NotificationType.RISK_FLAG) {
     return `${senderName} ${NotificationTypeToMessage[notification.risk_type as NotificationType]}`;
   }
-  return NotificationTypeToMessage[notification.risk_type as NotificationType];
+  return `${NotificationTypeToMessage[notification.risk_type as NotificationType]} ${senderName}`;
 };
 
 export const Notifications = () => {
   const router = useRouter();
   const detailsSheetRef = useRef<NotificationDetailsSheetRef>(null);
   const [selectedNotification, setSelectedNotification] = React.useState<Notification | null>(null);
+  const { contactsWithNames } = useNetwork();
+  console.log('contactsWithNames', contactsWithNames);
 
   const { notifications } = useNotifications();
+  console.log('notifications', notifications);
 
   const handleNotificationPress = (notification: Notification) => {
     setSelectedNotification(notification);
@@ -82,7 +86,7 @@ export const Notifications = () => {
                 <Text style={styles.notificationText}>
                   {getNotificationLabel({
                     notification,
-                    senderName: notification.sender_id,
+                    senderName: contactsWithNames[notification.sender_id],
                   })}{' '}
                   <Text style={styles.time}>{formatDistanceToNow(notification.created_at)}</Text>
                 </Text>
