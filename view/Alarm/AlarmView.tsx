@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Modal } from 'react-native';
 
-export const AlarmPage = () => {
+export const AlarmView = () => {
   const router = useRouter();
   const [isPressed, setIsPressed] = useState(false);
   const [isAlarmActivated, setIsAlarmActivated] = useState(false);

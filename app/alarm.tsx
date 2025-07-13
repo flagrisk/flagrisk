@@ -1,5 +1,5 @@
-import { AlarmPage } from '~/view/AlarmView/Alarm';
+import { AlarmView } from '~/view/Alarm/AlarmView';
 
 export default function Alarm() {
-  return <AlarmPage />;
+  return <AlarmView />;
 }
