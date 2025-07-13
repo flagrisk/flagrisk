@@ -197,7 +197,7 @@ export type Database = {
     };
     Functions: {
       add_to_network: {
-        Args: { email_or_phone: string };
+        Args: { email_or_phone: string } | { email_or_phone: string; peer_name: string };
         Returns: undefined;
       };
     };

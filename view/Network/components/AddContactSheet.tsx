@@ -67,7 +67,7 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
 
     const _addToNetwork = async (contact: string) => {
       try {
-        await addToNetwork({ emailOrPhone: contact });
+        await addToNetwork({ emailOrPhone: contact, peerName: name });
         bottomSheetRef.current?.close();
         onAddContact(name, phone);
       } catch (error: any) {

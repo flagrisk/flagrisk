@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION add_to_network(email_or_phone text)
+CREATE OR REPLACE FUNCTION add_to_network(email_or_phone text, peer_name text)
 RETURNS void AS $$
 DECLARE
     current_user_id uuid := (SELECT auth.uid());
@@ -17,7 +17,6 @@ BEGIN
         RAISE EXCEPTION 'Cannot add yourself' USING ERRCODE = 'CF001';
     END IF;
 
-    -- You can optionally keep your existence check here
     IF EXISTS (
         SELECT 1 FROM networks
         WHERE (sender_id = current_user_id AND target_id = target_user_id)
@@ -28,10 +27,9 @@ BEGIN
 
     -- Attempt insert and catch unique violation
     BEGIN
-        INSERT INTO networks (sender_id, target_id, status)
-        VALUES (current_user_id, target_user_id, 'PENDING');
+        INSERT INTO networks (sender_id, target_id, status, target_name)
+        VALUES (current_user_id, target_user_id, 'PENDING', peer_name);
     EXCEPTION WHEN unique_violation THEN
-        -- Raise your own error code on duplicate insert
         RAISE EXCEPTION 'Already connected or invited' USING ERRCODE = 'CF002';
     END;
 END;
