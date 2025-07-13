@@ -1,18 +1,30 @@
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
-import React, { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react';
+import * as Linking from 'expo-linking';
+import React, {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react';
 import { Alert, StyleSheet } from 'react-native';
 
-import { EmailForm } from './EmailForm';
-import { InviteForm } from './InviteForm';
-import { OptionsView } from './OptionsView';
-import { PhoneForm } from './PhoneForm';
+import { PhoneContact } from './ContactList';
+import { EmailForm } from '../components/EmailForm';
+import { InviteForm } from '../components/InviteForm';
+import { OptionsView } from '../components/OptionsView';
+import { PhoneForm } from '../components/PhoneForm';
 
 import { useAddToNetwork } from '~/services/database/networkRepository/useAddToNetwork';
+
+type FormMode = 'options' | 'phone' | 'invite' | 'email';
 
 interface AddContactSheetProps {
   onPhonebookPress: () => void;
   onAddContact: (name: string, phone: string, isInvite?: boolean) => void;
-  isInvite?: boolean;
+  formeType?: FormMode;
+  selectedContact?: PhoneContact;
 }
 
 export interface AddContactSheetRef {
@@ -21,16 +33,17 @@ export interface AddContactSheetRef {
   isEmailInvite: boolean;
 }
 
-type FormMode = 'options' | 'add' | 'invite' | 'email';
-
 const snapPoints = ['50%', '90%'];
 
 export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetProps>(
-  ({ onPhonebookPress, onAddContact, isInvite: initialIsInvite = false }, ref) => {
+  (
+    { onPhonebookPress, onAddContact, formeType: initialFormeType = 'email', selectedContact },
+    ref
+  ) => {
     const bottomSheetRef = useRef<BottomSheet>(null);
-    const [formMode, setFormMode] = useState<FormMode>(initialIsInvite ? 'invite' : 'options');
-    const [name, setName] = useState('');
-    const [phone, setPhone] = useState('');
+    const [formMode, setFormMode] = useState<FormMode>(initialFormeType);
+    const [name, setName] = useState(selectedContact?.name || '');
+    const [phone, setPhone] = useState(selectedContact?.phoneNumbers?.[0]?.number || '');
     const [email, setEmail] = useState('');
     const [isEmailInvite, setIsEmailInvite] = useState(false);
     const { addToNetwork, isAddingToNextPending } = useAddToNetwork();
@@ -45,11 +58,18 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
       prefillContact: (contactName: string, contactPhone: string) => {
         setName(contactName);
         setPhone(contactPhone);
-        setFormMode('add');
+        setFormMode('phone');
         bottomSheetRef.current?.snapToIndex(0);
       },
       isEmailInvite,
     }));
+
+    useEffect(() => {
+      if (selectedContact) {
+        setName(selectedContact.name);
+        setPhone(selectedContact.phoneNumbers?.[0]?.number || '');
+      }
+    }, [selectedContact]);
 
     const handleSheetChanges = useCallback((index: number) => {
       if (index === -1) {
@@ -65,6 +85,30 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
       bottomSheetRef.current?.snapToIndex(0);
     }, []);
 
+    // Try to open Gmail app if available, otherwise fallback to default mail app
+    const openEmailApp = useCallback((email: string, name: string) => {
+      const subject = encodeURIComponent('Join me on FlagRisk');
+      const body = encodeURIComponent(
+        `Hi ${name},\n\nI'm using FlagRisk and would like to connect with you. You can download the app and join my network.\n\nBest regards`
+      );
+
+      const gmailUrl = `googlegmail://co?to=${email}&subject=${subject}&body=${body}`;
+      Linking.openURL(gmailUrl).catch(() => {
+        Alert.alert('Error', 'Could not open Gmail app');
+      });
+    }, []);
+
+    const openSMSApp = useCallback((phone: string, name: string) => {
+      const message = encodeURIComponent(
+        `Hi ${name}, I'm using FlagRisk and would like to connect with you. You can download the app and join my network.`
+      );
+      const smsUrl = `sms:${phone}?body=${message}`;
+
+      Linking.openURL(smsUrl).catch(() => {
+        Alert.alert('Error', 'Could not open SMS app');
+      });
+    }, []);
+
     const _addToNetwork = async (contact: string) => {
       try {
         await addToNetwork({ emailOrPhone: contact, peerName: name });
@@ -75,7 +119,30 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
         const code = error.code;
 
         if (code === 'NF001') {
-          Alert.alert('Error', 'User not found');
+          // User not found - redirect to email or SMS based on form mode
+          if (formMode === 'email') {
+            Alert.alert(
+              'User Not Found',
+              'This email is not registered. Would you like to send them an email invitation?',
+              [
+                { text: 'Cancel', style: 'cancel' },
+                { text: 'Send Email', onPress: () => openEmailApp(email, name) },
+              ]
+            );
+
+            return;
+          }
+
+          if (formMode === 'phone') {
+            Alert.alert(
+              'User Not Found',
+              'This phone number is not registered. Would you like to send them an SMS invitation?',
+              [
+                { text: 'Cancel', style: 'cancel' },
+                { text: 'Send SMS', onPress: () => openSMSApp(phone, name) },
+              ]
+            );
+          }
           return;
         }
         if (code === 'CF001') {
@@ -96,7 +163,7 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
         await _addToNetwork(email);
       }
 
-      if (formMode === 'add') {
+      if (formMode === 'phone') {
         await _addToNetwork(phone);
       }
     }, [name, phone, email, onAddContact, formMode, isEmailInvite, _addToNetwork]);
@@ -129,7 +196,7 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
               disabled={isAddingToNextPending}
             />
           );
-        case 'add':
+        case 'phone':
           return (
             <PhoneForm
               name={name}

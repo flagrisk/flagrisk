@@ -5,7 +5,7 @@ import React, { useRef } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-native';
 import SvgUri from 'react-native-svg-uri';
 
-import { AddContactSheet, AddContactSheetRef } from './components/AddContactSheet';
+import { AddContactSheet, AddContactSheetRef } from './PhoneBook/AddContactSheet';
 import { NetworkMembers } from './components/NetworkMembers';
 import { useNetwork } from './hooks/useNetwork';
 

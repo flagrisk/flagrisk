@@ -1,5 +1,4 @@
 export const generateAvatarUrl = (input: string) => {
-  // Helper to get random hex color (6 chars)
   function getRandomColor() {
     return Math.floor(Math.random() * 0xffffff)
       .toString(16)
