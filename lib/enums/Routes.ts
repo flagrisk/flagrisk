@@ -14,4 +14,5 @@ export const Routes = {
   PRIVACY_POLICY: '/privacy-policy',
   NETWORK: '/network',
   FORGOT_PASSWORD: '/forgot-password',
+  ALARM: '/alarm',
 } as const satisfies Record<string, Route>;

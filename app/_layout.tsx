@@ -254,6 +254,12 @@ export default function RootLayout() {
                   headerShown: false,
                 }}
               />
+              <Stack.Screen
+                name="alarm"
+                options={{
+                  headerShown: false,
+                }}
+              />
             </Stack>
 
             <Toast />
