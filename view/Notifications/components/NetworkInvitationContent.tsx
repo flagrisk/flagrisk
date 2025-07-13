@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 
-import { Notification } from '../types';
+import { EnrichedNotification } from '../types';
 
 import { NetworkInvitationStatus } from '~/lib/enums/NetworkInvitationStatus';
 import {
@@ -14,18 +14,23 @@ import { Routes } from '~/lib/enums/Routes';
 import { useUpdateNetworkStatus } from '~/services/database/networkRepository/useUpdateNetworkStatus';
 
 type Props = {
-  notification: Notification;
+  notification: EnrichedNotification;
   onBackToNotifications?: () => void;
 };
 
 export const NetworkInvitationContent = ({ notification, onBackToNotifications }: Props) => {
   const { mutate: updateNetworkStatus } = useUpdateNetworkStatus();
+  const [senderName, setSenderName] = useState('');
 
   const riskType = notification.risk_type as NotificationType;
 
   const handleAccept = () => {
     updateNetworkStatus(
-      { senderId: notification.sender_id, status: NetworkInvitationStatus.ACCEPTED },
+      {
+        senderId: notification.sender_id,
+        status: NetworkInvitationStatus.ACCEPTED,
+        senderName: notification.senderName,
+      },
       {
         onSuccess: () => {
           Alert.alert('Invitation status updated', 'You have accepted the invitation');
@@ -37,7 +42,11 @@ export const NetworkInvitationContent = ({ notification, onBackToNotifications }
 
   const handleReject = () => {
     updateNetworkStatus(
-      { senderId: notification.sender_id, status: NetworkInvitationStatus.REJECTED },
+      {
+        senderId: notification.sender_id,
+        status: NetworkInvitationStatus.REJECTED,
+        senderName: notification.senderName,
+      },
       {
         onSuccess: () => {
           Alert.alert('Invitation status updated', 'You have rejected the invitation');
@@ -47,27 +56,62 @@ export const NetworkInvitationContent = ({ notification, onBackToNotifications }
     );
   };
 
-  const senderName = notification.sender_id;
-
   return (
     <>
       <View style={styles.header}>
         <View style={[styles.avatar, { backgroundColor: NotificationTypeColor[riskType] }]}>
-          <Text style={styles.avatarText}>
-            {senderName
-              .split(' ')
-              .map((w) => w[0])
-              .join('')}
-          </Text>
+          <Text style={styles.avatarText}>{notification.senderName.slice(0, 1)}</Text>
         </View>
-        <Text style={styles.title}>{senderName}</Text>
+        <Text style={styles.title}>{notification.senderName}</Text>
         <Text style={styles.subtitle}>
-          {NotificationTypeToMessage[riskType]} {senderName}
+          {NotificationTypeToMessage[riskType]} {notification.senderName}
         </Text>
       </View>
 
       <View style={styles.content}>
-        <TouchableOpacity style={styles.acceptButton} onPress={handleAccept}>
+        <TouchableOpacity
+          style={styles.acceptButton}
+          onPress={() => {
+            // Prompt for sender name before accepting
+            Alert.prompt(
+              'Enter your name',
+              'Please enter your name to accept the invitation.',
+              [
+                {
+                  text: 'Cancel',
+                  style: 'cancel',
+                },
+                {
+                  text: 'Accept',
+                  onPress: (inputName) => {
+                    if (inputName && inputName.trim().length > 0) {
+                      setSenderName(inputName.trim());
+                      updateNetworkStatus(
+                        {
+                          senderId: notification.sender_id,
+                          status: NetworkInvitationStatus.ACCEPTED,
+                          senderName: inputName.trim(),
+                        },
+                        {
+                          onSuccess: () => {
+                            Alert.alert(
+                              'Invitation status updated',
+                              'You have accepted the invitation'
+                            );
+                            router.navigate(Routes.NETWORK);
+                          },
+                        }
+                      );
+                    } else {
+                      Alert.alert('Name required', 'Please enter your name to proceed.');
+                    }
+                  },
+                },
+              ],
+              'plain-text',
+              ''
+            );
+          }}>
           <Text style={styles.acceptButtonText}>Accept</Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.rejectButton} onPress={handleReject}>

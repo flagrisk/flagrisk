@@ -1,13 +1,13 @@
 import React from 'react';
 
-import { Notification } from '../types';
+import { EnrichedNotification } from '../types';
 import { NetworkInvitationContent } from './NetworkInvitationContent';
 import { RiskFlagContent } from './RiskFlagContent';
 
 import { NotificationType } from '~/lib/enums/NotificationType';
 
 type NotificationContentProps = {
-  notification: Notification;
+  notification: EnrichedNotification;
   onCall?: () => void;
   onBackToNotifications?: () => void;
 };

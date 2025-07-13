@@ -5,7 +5,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { LatLng } from 'react-native-maps';
 
-import { Notification } from '../types';
+import { EnrichedNotification } from '../types';
 
 import {
   NotificationType,
@@ -21,7 +21,7 @@ import {
 import { getAddressFromCoords } from '~/view/Tracker/utils/getAddressFromCoords';
 
 type Props = {
-  notification: Notification;
+  notification: EnrichedNotification;
   onCall?: () => void;
 };
 

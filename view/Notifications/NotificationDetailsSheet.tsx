@@ -3,7 +3,7 @@ import React, { useMemo, forwardRef, useImperativeHandle } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { getNotificationContent } from './components/NotificationContentStrategy';
-import { Notification } from './types';
+import { EnrichedNotification } from './types';
 
 export type NotificationDetailsSheetRef = {
   expand: () => void;
@@ -11,7 +11,7 @@ export type NotificationDetailsSheetRef = {
 };
 
 type Props = {
-  notification: Notification;
+  notification: EnrichedNotification;
   onCall?: () => void;
   onBackToNotifications?: () => void;
 };

@@ -10,6 +10,7 @@ export const NOTIFICATIONS_QUERY_KEY = ['notifications'];
 export const useNotifications = () => {
   const { user } = useUser();
   const userId = user?.id;
+
   const { data: notifications = [], isLoading } = useQuery({
     queryKey: NOTIFICATIONS_QUERY_KEY,
     staleTime: 0,

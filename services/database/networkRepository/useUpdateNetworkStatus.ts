@@ -7,6 +7,7 @@ import { useInvalidateNotifications } from '~/view/Notifications/hooks/useNotifi
 
 type UpdateNetworkStatusParams = {
   senderId: string;
+  senderName: string;
   status: NetworkInvitationStatus;
 };
 
@@ -15,10 +16,10 @@ export const useUpdateNetworkStatus = () => {
   const { invalidateNotifications } = useInvalidateNotifications();
 
   return useMutation({
-    mutationFn: async ({ senderId, status }: UpdateNetworkStatusParams) => {
+    mutationFn: async ({ senderId, status, senderName }: UpdateNetworkStatusParams) => {
       const { data, error } = await supabaseClient
         .from('networks')
-        .update({ status })
+        .update({ status, sender_name: senderName })
         .eq('sender_id', senderId)
         .select()
         .single();
