@@ -6,7 +6,7 @@ import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-na
 import SvgUri from 'react-native-svg-uri';
 
 import { AddContactSheet, AddContactSheetRef } from './components/AddContactSheet';
-import { ContactList } from './components/ContactList';
+import { NetworkMembers } from './components/NetworkMembers';
 import { useNetwork } from './hooks/useNetwork';
 
 export const Network = () => {
@@ -49,7 +49,7 @@ export const Network = () => {
 
       {/* Contact List or Empty State */}
       {contacts.length > 0 ? (
-        <ContactList contacts={contacts} />
+        <NetworkMembers contacts={contacts} />
       ) : (
         <View style={styles.emptyState}>
           <View style={styles.emptyStateIcon}>
