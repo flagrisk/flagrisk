@@ -192,56 +192,18 @@ export const styles = StyleSheet.create({
   modalContainer: {
     flex: 1,
     backgroundColor: '#0E0E10',
-  },
-  modalNavigationBar: {
-    height: 55,
-  },
-  modalStatusBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-    height: 54,
-  },
-  modalTimeText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  modalStatusIcons: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  modalSignalIcon: {
-    width: 20,
-    height: 12,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 2,
-  },
-  modalWifiIcon: {
-    width: 18,
-    height: 12,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 2,
-  },
-  modalBatteryIcon: {
-    width: 28,
-    height: 13,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 4,
-  },
-  modalDivider: {
-    height: 1,
-    backgroundColor: '#414758',
-    opacity: 0.3,
+    paddingTop: 20,
   },
   modalTitleBar: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
+    paddingTop: 20,
+    paddingBottom: 10,
     height: 59,
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(65, 71, 88, 0.3)',
   },
   modalBackButton: {
     width: 24,
