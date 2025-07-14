@@ -3,6 +3,7 @@ import { router, usePathname } from 'expo-router';
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
 import { Routes } from '~/lib/enums/Routes';
+import { useLocationUpdate } from '~/lib/hooks/useLocationUpdate';
 import { supabaseClient } from '~/lib/utils/supabaseClient';
 
 const nonProtectedRoutes: string[] = [
@@ -32,6 +33,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const pathname = usePathname();
+
+  useLocationUpdate(user?.id);
 
   useEffect(() => {
     fetchUser();

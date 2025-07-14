@@ -21,12 +21,17 @@ export const registerForPushNotificationsAsync = async (user: any) => {
 
     // Add this: upsert the token to Supabase
     if (user && user.id && token) {
-      await supabaseClient.from('user_push_notif_token').insert([
+      const { error } = await supabaseClient.from('user_push_notif_token').upsert(
         {
           user_id: user.id,
           expo_token: token,
         },
-      ]);
+        { onConflict: 'expo_token' }
+      );
+
+      if (error) {
+        console.error('Error upserting user push notif token:', error);
+      }
     }
 
     return token;
