@@ -50,7 +50,6 @@ export function useAuth() {
 
       router.push('/signup-success');
     } catch (err) {
-      console.log('error', err);
       showMessage({
         message: `An error occurred ${err}`,
         type: 'error',

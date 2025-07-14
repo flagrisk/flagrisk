@@ -9,9 +9,8 @@ export const useLocationUpdate = (userId?: string) => {
     try {
       // Request location permission
       const { status } = await Location.requestForegroundPermissionsAsync();
-      console.log('status', status);
       if (status !== 'granted') {
-        console.log('Location permission denied');
+        console.warn('Location permission denied');
         return;
       }
 
@@ -29,10 +28,7 @@ export const useLocationUpdate = (userId?: string) => {
 
       if (error) {
         console.error('Error updating user location:', error);
-        return;
       }
-
-      console.log('User location updated successfully');
     } catch (error) {
       console.error('Error updating user location:', error);
     }
@@ -41,7 +37,6 @@ export const useLocationUpdate = (userId?: string) => {
   // Handle app state changes (foreground/background)
   const handleAppStateChange = useCallback(
     (nextAppState: AppStateStatus) => {
-      console.log('nextAppState', nextAppState);
       if (nextAppState === 'active' && userId) {
         // App came to foreground and user is authenticated
         updateUserLocation(userId);

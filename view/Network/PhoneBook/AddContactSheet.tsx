@@ -115,7 +115,6 @@ export const AddContactSheet = forwardRef<AddContactSheetRef, AddContactSheetPro
         bottomSheetRef.current?.close();
         onAddContact(name, phone);
       } catch (error: any) {
-        console.log('error', JSON.stringify(error, null, 2));
         const code = error.code;
 
         if (code === 'NF001') {

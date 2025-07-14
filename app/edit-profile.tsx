@@ -60,7 +60,6 @@ export default function EditProfileScreen() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    console.log('existingFullName', existingFullName);
     setFullName(existingFullName || '');
     setPhone(existingPhone || '');
     setCountry(existingCountry ? { label: existingCountry, value: existingCountry } : undefined);
