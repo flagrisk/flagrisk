@@ -127,6 +127,7 @@ export type Database = {
           created_at: string;
           id: string;
           notification_type: string;
+          position: Json | null;
           sender_id: string;
           target_id: string;
         };
@@ -135,6 +136,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           notification_type: string;
+          position?: Json | null;
           sender_id: string;
           target_id: string;
         };
@@ -143,6 +145,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           notification_type?: string;
+          position?: Json | null;
           sender_id?: string;
           target_id?: string;
         };

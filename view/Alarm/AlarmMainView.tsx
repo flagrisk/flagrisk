@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { View, Text, TouchableOpacity, SafeAreaView } from 'react-native';
 
 import { styles } from './styles';
+import { useAlarm } from './useAlarm';
 
 interface AlarmMainViewProps {
   onAlarmActivated: () => void;
@@ -12,8 +13,10 @@ interface AlarmMainViewProps {
 export const AlarmMainView = ({ onAlarmActivated }: AlarmMainViewProps) => {
   const router = useRouter();
   const [isPressed, setIsPressed] = useState(false);
+  const { addAlarmNotification } = useAlarm();
 
   const handleLongPress = () => {
+    addAlarmNotification();
     onAlarmActivated();
   };
 

@@ -1,6 +1,7 @@
 export const NotificationType = {
   RISK_FLAG: 'RISK_FLAG',
   NETWORK_INVITATION: 'NETWORK_INVITATION',
+  PANIC_SITUATION: 'PANIC_SITUATION',
 } as const;
 
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType];
