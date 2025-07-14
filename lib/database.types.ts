@@ -416,6 +416,10 @@ export type Database = {
         Args: { geom1: unknown; geom2: unknown };
         Returns: boolean;
       };
+      add_panic_notification: {
+        Args: { lat: number; lng: number };
+        Returns: undefined;
+      };
       add_to_network: {
         Args: { email_or_phone: string } | { email_or_phone: string; peer_name: string };
         Returns: undefined;
