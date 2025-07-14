@@ -14,6 +14,7 @@ import Toast from 'react-native-toast-message';
 
 import { AuthProvider } from '~/lib/Context/Auth';
 import { useHandleDeepLink } from '~/lib/hooks/useHandleDeepLink';
+import { usePushNotificationHandler } from '~/lib/hooks/usePushNotificationHandler';
 
 // Configure Reanimated logger
 configureReanimatedLogger({
@@ -29,6 +30,7 @@ LogBox.ignoreAllLogs(); // Optional if you want clean logs
 
 export default function RootLayout() {
   useHandleDeepLink();
+  usePushNotificationHandler();
 
   const [queryClient] = React.useState(() => new QueryClient());
 

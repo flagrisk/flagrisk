@@ -16,10 +16,10 @@ const getNotificationLabel = ({
   notification: Notification;
   senderName: string;
 }) => {
-  if (notification.risk_type === NotificationType.RISK_FLAG) {
-    return `${senderName} ${NotificationTypeToMessage[notification.risk_type as NotificationType]}`;
+  if (notification.notification_type === NotificationType.RISK_FLAG) {
+    return `${senderName} ${NotificationTypeToMessage[notification.notification_type as NotificationType]}`;
   }
-  return `${NotificationTypeToMessage[notification.risk_type as NotificationType]} ${senderName}`;
+  return `${NotificationTypeToMessage[notification.notification_type as NotificationType]} ${senderName}`;
 };
 
 export const NotificationRow = ({
