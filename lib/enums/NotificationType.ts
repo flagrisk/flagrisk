@@ -19,4 +19,5 @@ export const NotificationTypeColor = {
 export const NotificationTypeToMessage = {
   [NotificationType.RISK_FLAG]: 'flagged a Risk situation',
   [NotificationType.NETWORK_INVITATION]: 'Invitation from',
+  [NotificationType.PANIC_SITUATION]: 'Panic situation',
 } as const;

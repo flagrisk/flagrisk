@@ -19,6 +19,9 @@ const getNotificationLabel = ({
   if (notification.notification_type === NotificationType.RISK_FLAG) {
     return `${senderName} ${NotificationTypeToMessage[notification.notification_type as NotificationType]}`;
   }
+  if (notification.notification_type === NotificationType.PANIC_SITUATION) {
+    return `${NotificationTypeToMessage[notification.notification_type as NotificationType]} from ${senderName}`;
+  }
   return `${NotificationTypeToMessage[notification.notification_type as NotificationType]} ${senderName}`;
 };
 
