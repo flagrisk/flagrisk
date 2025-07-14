@@ -126,7 +126,7 @@ export type Database = {
           alert_id: string | null;
           created_at: string;
           id: string;
-          risk_type: string;
+          notification_type: string;
           sender_id: string;
           target_id: string;
         };
@@ -134,7 +134,7 @@ export type Database = {
           alert_id?: string | null;
           created_at?: string;
           id?: string;
-          risk_type: string;
+          notification_type: string;
           sender_id: string;
           target_id: string;
         };
@@ -142,7 +142,7 @@ export type Database = {
           alert_id?: string | null;
           created_at?: string;
           id?: string;
-          risk_type?: string;
+          notification_type?: string;
           sender_id?: string;
           target_id?: string;
         };

@@ -14,7 +14,10 @@
     "format": "eslint \"**/*.{js,jsx,ts,tsx}\" --fix && prettier \"**/*.{js,jsx,ts,tsx,json}\" --write",
     "web": "expo start --web",
     "generate-db-types": "pnpx supabase gen types --lang=typescript --project-id ijvxnysxltrxppnwmxpp --schema public >> ./lib/database.types.ts",
-    "deploy": "eas build --platform android --profile production"
+    "deploy": "eas build --platform android --profile production",
+    "deploy:push-notif": "supabase functions deploy push --project-ref ijvxnysxltrxppnwmxpp",
+    "deploy:secrets": "supabase secrets set --env-file .env --project-ref ijvxnysxltrxppnwmxpp",
+    "run:push-notif": "deno run --allow-net --allow-env --allow-read supabase/functions/push/index.ts"
   },
   "dependencies": {
     "@expo/vector-icons": "^14.1.0",

@@ -22,7 +22,7 @@ export const NetworkInvitationContent = ({ notification, onBackToNotifications }
   const { mutate: updateNetworkStatus } = useUpdateNetworkStatus();
   const [senderName, setSenderName] = useState('');
 
-  const riskType = notification.risk_type as NotificationType;
+  const notificationType = notification.notification_type as NotificationType;
 
   const handleAccept = () => {
     updateNetworkStatus(
@@ -59,12 +59,12 @@ export const NetworkInvitationContent = ({ notification, onBackToNotifications }
   return (
     <>
       <View style={styles.header}>
-        <View style={[styles.avatar, { backgroundColor: NotificationTypeColor[riskType] }]}>
+        <View style={[styles.avatar, { backgroundColor: NotificationTypeColor[notificationType] }]}>
           <Text style={styles.avatarText}>{notification.senderName.slice(0, 1)}</Text>
         </View>
         <Text style={styles.title}>{notification.senderName}</Text>
         <Text style={styles.subtitle}>
-          {NotificationTypeToMessage[riskType]} {notification.senderName}
+          {NotificationTypeToMessage[notificationType]} {notification.senderName}
         </Text>
       </View>
 

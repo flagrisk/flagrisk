@@ -29,7 +29,7 @@ export const RiskFlagContent = ({ notification, onCall }: Props) => {
   const [addressName, setAddressName] = useState<LocationGeocodedAddress | null>(null);
   const senderName = notification.sender_id;
   const { alert } = useAlertDetails(notification.alert_id);
-  const riskType = notification.risk_type as NotificationType;
+  const notificationType = notification.notification_type as NotificationType;
   const coordinates = alert?.coordinates as LatLng;
 
   useEffect(() => {
@@ -43,7 +43,7 @@ export const RiskFlagContent = ({ notification, onCall }: Props) => {
   return (
     <>
       <View style={styles.header}>
-        <View style={[styles.avatar, { backgroundColor: NotificationTypeColor[riskType] }]}>
+        <View style={[styles.avatar, { backgroundColor: NotificationTypeColor[notificationType] }]}>
           <Text style={styles.avatarText}>
             {senderName
               .split(' ')
@@ -52,7 +52,7 @@ export const RiskFlagContent = ({ notification, onCall }: Props) => {
           </Text>
         </View>
         <Text style={styles.title}>{senderName}</Text>
-        <Text style={styles.subtitle}>{NotificationTypeToMessage[riskType]}</Text>
+        <Text style={styles.subtitle}>{NotificationTypeToMessage[notificationType]}</Text>
       </View>
 
       <View style={styles.content}>
