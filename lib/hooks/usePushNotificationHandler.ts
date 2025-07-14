@@ -1,13 +1,24 @@
 import * as Notifications from 'expo-notifications';
-import { useRouter } from 'expo-router';
+import { useRouter, usePathname } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { AppState, AppStateStatus } from 'react-native';
+
+import { useInvalidateNotifications } from '~/view/Notifications/hooks/useNotifications';
 
 export const usePushNotificationHandler = () => {
   const notificationListener = useRef<Notifications.Subscription | null>(null);
   const responseListener = useRef<Notifications.Subscription | null>(null);
   const appState = useRef(AppState.currentState);
   const router = useRouter();
+  const pathname = usePathname();
+  const { invalidateNotifications } = useInvalidateNotifications();
+
+  const navigateToNotificationsIfNeeded = () => {
+    invalidateNotifications();
+    if (pathname !== '/notifications') {
+      router.push('/notifications');
+    }
+  };
 
   useEffect(() => {
     // Configure notification behavior
@@ -26,7 +37,7 @@ export const usePushNotificationHandler = () => {
       const lastNotificationResponse = await Notifications.getLastNotificationResponseAsync();
       if (lastNotificationResponse) {
         // Redirect to notification page if app was opened by notification
-        router.push('/notifications');
+        navigateToNotificationsIfNeeded();
       }
     };
 
@@ -37,7 +48,7 @@ export const usePushNotificationHandler = () => {
     notificationListener.current = Notifications.addNotificationReceivedListener(
       (_notification) => {
         // Redirect to notification page when a new notification is received while app is open
-        router.push('/notifications');
+        navigateToNotificationsIfNeeded();
       }
     );
 
@@ -45,7 +56,7 @@ export const usePushNotificationHandler = () => {
     responseListener.current = Notifications.addNotificationResponseReceivedListener(
       (_response) => {
         // Redirect to notification page when user taps a notification
-        router.push('/notifications');
+        navigateToNotificationsIfNeeded();
       }
     );
 
@@ -70,7 +81,7 @@ export const usePushNotificationHandler = () => {
       }
       appStateSubscription?.remove();
     };
-  }, [router]);
+  }, [router, pathname, invalidateNotifications]);
 
   return {
     getLastNotificationResponse: Notifications.getLastNotificationResponseAsync,

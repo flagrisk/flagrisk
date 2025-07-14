@@ -2,6 +2,8 @@ import { Session, UserResponse } from '@supabase/supabase-js';
 import { router, usePathname } from 'expo-router';
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
+import { usePushNotificationHandler } from '../hooks/usePushNotificationHandler';
+
 import { Routes } from '~/lib/enums/Routes';
 import { useLocationUpdate } from '~/lib/hooks/useLocationUpdate';
 import { supabaseClient } from '~/lib/utils/supabaseClient';
@@ -35,6 +37,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   useLocationUpdate(user?.id);
+  usePushNotificationHandler();
 
   useEffect(() => {
     fetchUser();
