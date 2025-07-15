@@ -1,6 +1,6 @@
 import BottomSheet from '@gorhom/bottom-sheet';
 import { useLocalSearchParams } from 'expo-router';
-import React, { useState, useRef, useMemo } from 'react';
+import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { Alert } from 'react-native';
 import MapView, { LatLng, MapPressEvent } from 'react-native-maps';
 
@@ -11,7 +11,11 @@ import { AlertProfilingSheetRef } from '../components/AlertProfilingSheet/AlertP
 import { useCallback } from '~/lib/hooks/useWithConnectionStatusCheck';
 
 export const useTracker = ({ ref }: { ref: React.RefObject<MapView | null> }) => {
-  const { showAlertProfiling } = useLocalSearchParams<{ showAlertProfiling?: string }>();
+  const { showAlertProfiling, lat, lng } = useLocalSearchParams<{
+    showAlertProfiling?: string;
+    lat?: string;
+    lng?: string;
+  }>();
   const { selectedLocation, setSelectedLocation, distanceFromDangerZone, dangerLocation } =
     useSelectedLocation();
   const [userLocation, setUserLocation] = useState<LatLng>();
@@ -25,6 +29,33 @@ export const useTracker = ({ ref }: { ref: React.RefObject<MapView | null> }) =>
 
   const updateSheetRef = useRef<BottomSheet>(null);
   const alertProfilingRef = useRef<AlertProfilingSheetRef>(null);
+
+  // Track if we came from a notification with coordinates
+  const cameFromNotification = Boolean(lat && lng);
+
+  // Set initial coordinates from URL parameters
+  useEffect(() => {
+    if (lat && lng) {
+      const initialLocation: LatLng = {
+        latitude: parseFloat(lat),
+        longitude: parseFloat(lng),
+      };
+      setSelectedLocation(initialLocation);
+
+      // Focus map on the coordinates
+      ref.current?.animateToRegion(
+        {
+          ...initialLocation,
+          latitudeDelta: 0.01,
+          longitudeDelta: 0.01,
+        },
+        1000
+      );
+
+      // Expand the bottom sheet to show location info
+      bottomSheetRef.current?.snapToIndex(0);
+    }
+  }, [lat, lng, setSelectedLocation, ref]);
 
   // Show alert profiling sheet when navigated from Alarm card
   React.useEffect(() => {
@@ -72,6 +103,7 @@ export const useTracker = ({ ref }: { ref: React.RefObject<MapView | null> }) =>
     updateSheetRef,
     alertProfilingRef,
     snapPoints,
+    cameFromNotification,
     setSearchValue,
     setSelectedLocation,
     setUserLocation,

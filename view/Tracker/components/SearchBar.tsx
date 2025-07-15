@@ -11,14 +11,22 @@ import { useUser } from '~/lib/hooks/useUser';
 export const SearchBar = ({
   searchValue,
   setSearchValue,
+  cameFromNotification = false,
 }: {
   searchValue: string;
   setSearchValue: (value: string) => void;
+  cameFromNotification?: boolean;
 }) => {
   const router = useRouter();
   const { isConnected } = useUser();
 
   const onGoBack = () => {
+    if (cameFromNotification) {
+      // Go back to notifications if we came from there
+      router.navigate(Routes.NOTIFICATIONS);
+      return;
+    }
+
     if (isConnected) {
       router.navigate(Routes.DASHBOARD);
       return;

@@ -40,6 +40,7 @@ export const Tracker = () => {
     dangerLocation,
     closeUpdateSheet,
     openRiskProfilingSheet,
+    cameFromNotification,
   } = useTracker({
     ref: mapRef,
   });
@@ -55,7 +56,11 @@ export const Tracker = () => {
   return (
     <View style={styles.wrapper}>
       {/* Header and Search Bar Container */}
-      <SearchBar searchValue={searchValue} setSearchValue={setSearchValue} />
+      <SearchBar
+        searchValue={searchValue}
+        setSearchValue={setSearchValue}
+        cameFromNotification={cameFromNotification}
+      />
       {/* Map */}
       <MapView
         ref={mapRef}
@@ -84,6 +89,15 @@ export const Tracker = () => {
             pinColor="orange"
           />
         ))}
+        {/* Special marker for notification position */}
+        {cameFromNotification && selectedLocation && (
+          <Marker
+            coordinate={selectedLocation}
+            pinColor="red"
+            title="Panic Situation Location"
+            description="Location from panic notification"
+          />
+        )}
       </MapView>
       {/* Floating Buttons */}
       <View style={styles.fabContainer}>

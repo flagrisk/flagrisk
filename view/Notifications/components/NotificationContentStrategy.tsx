@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import React from 'react';
 import { Text, View } from 'react-native';
 
@@ -7,6 +8,7 @@ import { RiskFlagContent } from './RiskFlagContent';
 
 import { Button } from '~/components/ui/button';
 import { NotificationType } from '~/lib/enums/NotificationType';
+import { Routes } from '~/lib/enums/Routes';
 
 type NotificationContentProps = {
   notification: EnrichedNotification;
@@ -15,17 +17,42 @@ type NotificationContentProps = {
 };
 
 const PanicSituationContent = (props: NotificationContentProps) => {
+  const router = useRouter();
+
+  // Extract coordinates from notification position
+  const position = props.notification.position as { lat: number; lng: number } | null;
+  const hasPositionData =
+    position && typeof position.lat === 'number' && typeof position.lng === 'number';
+
   const onViewPosition = () => {
-    console.log('view position');
+    if (hasPositionData) {
+      // Navigate to tracker with coordinates
+      router.navigate({
+        pathname: Routes.TRACKER,
+        params: {
+          lat: position.lat.toString(),
+          lng: position.lng.toString(),
+        },
+      });
+    } else {
+      console.log('No position data available');
+    }
   };
+
   return (
     <View>
       <Text className="5 text-center text-white">
         Panic Situation declared from {props.notification.senderName}
       </Text>
 
-      <Button className="w-full bg-primary" style={{ marginTop: 20 }}>
-        <Text className="text-white">View position</Text>
+      <Button
+        className="w-full bg-primary"
+        style={{ marginTop: 20 }}
+        onPress={onViewPosition}
+        disabled={!hasPositionData}>
+        <Text className="text-white">
+          {hasPositionData ? 'View position' : 'Position unavailable'}
+        </Text>
       </Button>
     </View>
   );
