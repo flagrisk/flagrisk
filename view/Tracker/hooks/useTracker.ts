@@ -35,7 +35,7 @@ export const useTracker = ({ ref }: { ref: React.RefObject<MapView | null> }) =>
 
   // Set initial coordinates from URL parameters
   useEffect(() => {
-    if (lat && lng) {
+    if (lat && lng && cameFromNotification) {
       const initialLocation: LatLng = {
         latitude: parseFloat(lat),
         longitude: parseFloat(lng),
@@ -55,7 +55,7 @@ export const useTracker = ({ ref }: { ref: React.RefObject<MapView | null> }) =>
       // Expand the bottom sheet to show location info
       bottomSheetRef.current?.snapToIndex(0);
     }
-  }, [lat, lng, setSelectedLocation, ref]);
+  }, [lat, lng, setSelectedLocation, ref, cameFromNotification]);
 
   // Show alert profiling sheet when navigated from Alarm card
   React.useEffect(() => {
