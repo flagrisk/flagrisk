@@ -1,7 +1,7 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 import { LucidePencil } from 'lucide-react-native';
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import MapView, { LatLng, Marker, Polyline } from 'react-native-maps';
 
@@ -48,10 +48,6 @@ export const Tracker = () => {
   const { handleZoomIn, handleZoomOut } = useZoom({ ref: mapRef });
 
   const { alerts } = useAlerts();
-
-  useEffect(() => {
-    handleGeolocate();
-  }, [alerts]);
 
   return (
     <View style={styles.wrapper}>
