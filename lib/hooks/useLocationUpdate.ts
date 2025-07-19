@@ -5,7 +5,9 @@ import { AppState, AppStateStatus } from 'react-native';
 import { supabaseClient } from '~/lib/utils/supabaseClient';
 
 export const useLocationUpdate = (userId?: string) => {
-  const updateUserLocation = useCallback(async (userId: string) => {
+  const updateUserLocation = useCallback(async (targetUserId: string) => {
+    if (!targetUserId) return;
+
     try {
       // Request location permission
       const { status } = await Location.requestForegroundPermissionsAsync();
@@ -20,7 +22,7 @@ export const useLocationUpdate = (userId?: string) => {
       // Send to database
       const { error } = await supabaseClient.from('user_localization').upsert(
         {
-          user_id: userId,
+          user_id: targetUserId,
           location: `(${position.coords.longitude}, ${position.coords.latitude})`,
         },
         { onConflict: 'user_id' }
@@ -34,25 +36,22 @@ export const useLocationUpdate = (userId?: string) => {
     }
   }, []);
 
-  // Handle app state changes (foreground/background)
-  const handleAppStateChange = useCallback(
-    (nextAppState: AppStateStatus) => {
-      if (nextAppState === 'active' && userId) {
-        // App came to foreground and user is authenticated
+  useEffect(() => {
+    if (!userId) return;
+
+    const handleAppStateChange = (nextAppState: AppStateStatus) => {
+      if (nextAppState === 'active') {
         updateUserLocation(userId);
       }
-    },
-    [userId, updateUserLocation]
-  );
+    };
 
-  useEffect(() => {
     // Listen for app state changes
     const subscription = AppState.addEventListener('change', handleAppStateChange);
 
     return () => {
       subscription?.remove();
     };
-  }, [handleAppStateChange]);
+  }, [userId, updateUserLocation]);
 
   return { updateUserLocation };
 };
