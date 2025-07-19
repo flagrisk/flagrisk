@@ -1,24 +1,22 @@
 import * as Notifications from 'expo-notifications';
 import { useRouter, usePathname } from 'expo-router';
-import { useEffect, useRef } from 'react';
-import { AppState, AppStateStatus } from 'react-native';
+import { useEffect, useRef, useCallback } from 'react';
 
 import { useInvalidateNotifications } from '~/view/Notifications/hooks/useNotifications';
 
 export const usePushNotificationHandler = () => {
   const notificationListener = useRef<Notifications.Subscription | null>(null);
   const responseListener = useRef<Notifications.Subscription | null>(null);
-  const appState = useRef(AppState.currentState);
   const router = useRouter();
   const pathname = usePathname();
   const { invalidateNotifications } = useInvalidateNotifications();
 
-  const navigateToNotificationsIfNeeded = () => {
+  const navigateToNotificationsIfNeeded = useCallback(() => {
     invalidateNotifications();
     if (pathname !== '/notifications') {
       router.push('/notifications');
     }
-  };
+  }, [invalidateNotifications, pathname, router]);
 
   useEffect(() => {
     // Configure notification behavior
@@ -60,17 +58,6 @@ export const usePushNotificationHandler = () => {
       }
     );
 
-    // Handle app state changes to detect when app comes to foreground
-    const handleAppStateChange = (nextAppState: AppStateStatus) => {
-      if (appState.current.match(/inactive|background/) && nextAppState === 'active') {
-        // Optionally, you could check for pending notifications here and redirect if needed
-        // For now, do nothing extra
-      }
-      appState.current = nextAppState;
-    };
-
-    const appStateSubscription = AppState.addEventListener('change', handleAppStateChange);
-
     // Cleanup function
     return () => {
       if (notificationListener.current) {
@@ -79,9 +66,8 @@ export const usePushNotificationHandler = () => {
       if (responseListener.current) {
         responseListener.current.remove();
       }
-      appStateSubscription?.remove();
     };
-  }, [router, pathname, invalidateNotifications]);
+  }, [navigateToNotificationsIfNeeded]);
 
   return {
     getLastNotificationResponse: Notifications.getLastNotificationResponseAsync,
