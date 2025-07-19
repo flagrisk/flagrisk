@@ -1,12 +1,14 @@
 import * as Location from 'expo-location';
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { AppState, AppStateStatus } from 'react-native';
 
 import { supabaseClient } from '~/lib/utils/supabaseClient';
 
 export const useLocationUpdate = (userId?: string) => {
-  const updateUserLocation = useCallback(async (targetUserId: string) => {
-    if (!targetUserId) return;
+  const appStateRef = useRef(AppState.currentState);
+
+  const updateUserLocation = useCallback(async () => {
+    if (!userId) return;
 
     try {
       // Request location permission
@@ -22,7 +24,7 @@ export const useLocationUpdate = (userId?: string) => {
       // Send to database
       const { error } = await supabaseClient.from('user_localization').upsert(
         {
-          user_id: targetUserId,
+          user_id: userId,
           location: `(${position.coords.longitude}, ${position.coords.latitude})`,
         },
         { onConflict: 'user_id' }
@@ -34,15 +36,17 @@ export const useLocationUpdate = (userId?: string) => {
     } catch (error) {
       console.error('Error updating user location:', error);
     }
-  }, []);
+  }, [userId]);
 
   useEffect(() => {
     if (!userId) return;
 
     const handleAppStateChange = (nextAppState: AppStateStatus) => {
-      if (nextAppState === 'active') {
-        updateUserLocation(userId);
+      // Only update location when coming from background/inactive to active
+      if (appStateRef.current.match(/inactive|background/) && nextAppState === 'active') {
+        updateUserLocation();
       }
+      appStateRef.current = nextAppState;
     };
 
     // Listen for app state changes
