@@ -13,7 +13,6 @@ export const useNotifications = () => {
 
   const { data: notifications = [], isLoading } = useQuery({
     queryKey: NOTIFICATIONS_QUERY_KEY,
-    staleTime: 0,
     enabled: !!userId,
     queryFn: async () => {
       const { data, error } = await supabaseClient
