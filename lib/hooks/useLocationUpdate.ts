@@ -1,12 +1,10 @@
 import * as Location from 'expo-location';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect } from 'react';
 import { AppState, AppStateStatus } from 'react-native';
 
 import { supabaseClient } from '~/lib/utils/supabaseClient';
 
 export const useLocationUpdate = (userId?: string) => {
-  const appStateRef = useRef(AppState.currentState);
-
   const updateUserLocation = useCallback(async () => {
     if (!userId) return;
 
@@ -42,11 +40,9 @@ export const useLocationUpdate = (userId?: string) => {
     if (!userId) return;
 
     const handleAppStateChange = (nextAppState: AppStateStatus) => {
-      // Only update location when coming from background/inactive to active
-      if (appStateRef.current.match(/inactive|background/) && nextAppState === 'active') {
+      if (nextAppState === 'active') {
         updateUserLocation();
       }
-      appStateRef.current = nextAppState;
     };
 
     // Listen for app state changes
