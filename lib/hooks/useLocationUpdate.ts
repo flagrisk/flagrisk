@@ -1,57 +1,92 @@
 import * as Location from 'expo-location';
-import { useCallback, useEffect } from 'react';
-import { AppState, AppStateStatus } from 'react-native';
+import { useCallback, useEffect, useRef } from 'react';
 
 import { supabaseClient } from '~/lib/utils/supabaseClient';
 
 export const useLocationUpdate = (userId?: string) => {
-  const updateUserLocation = useCallback(async () => {
+  const locationSubscriptionRef = useRef<Location.LocationSubscription | null>(null);
+
+  const updateUserLocation = useCallback(
+    async (position: Location.LocationObject) => {
+      if (!userId) return;
+
+      try {
+        const { error } = await supabaseClient.from('user_localization').upsert(
+          {
+            user_id: userId,
+            location: `(${position.coords.longitude}, ${position.coords.latitude})`,
+          },
+          { onConflict: 'user_id' }
+        );
+
+        if (error) {
+          console.error('Error updating user location:', error);
+        }
+      } catch (error) {
+        console.error('Error updating user location:', error);
+      }
+    },
+    [userId]
+  );
+
+  const startLocationWatching = useCallback(async () => {
     if (!userId) return;
 
     try {
-      // Request location permission
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') {
-        console.warn('Location permission denied');
+      // Check current permission status first
+      const { status: existingStatus } = await Location.getForegroundPermissionsAsync();
+
+      let permissionStatus = existingStatus;
+
+      // Only request permission if not already granted
+      if (existingStatus !== 'granted') {
+        const { status } = await Location.requestForegroundPermissionsAsync();
+        permissionStatus = status;
+      }
+
+      if (permissionStatus !== 'granted') {
         return;
       }
 
-      // Get current position
-      const position = await Location.getCurrentPositionAsync({});
-
-      // Send to database
-      const { error } = await supabaseClient.from('user_localization').upsert(
-        {
-          user_id: userId,
-          location: `(${position.coords.longitude}, ${position.coords.latitude})`,
-        },
-        { onConflict: 'user_id' }
-      );
-
-      if (error) {
-        console.error('Error updating user location:', error);
+      // Stop existing subscription if any
+      if (locationSubscriptionRef.current) {
+        locationSubscriptionRef.current.remove();
+        locationSubscriptionRef.current = null;
       }
+
+      // Start watching position
+      locationSubscriptionRef.current = await Location.watchPositionAsync(
+        {
+          accuracy: Location.Accuracy.Balanced,
+          timeInterval: 300_000, // Update every 5 minutes
+          distanceInterval: 100, // Update if moved 100 meters
+        },
+        (position) => {
+          updateUserLocation(position);
+        },
+        (error) => {
+          console.error('Location watching error:', error);
+        }
+      );
     } catch (error) {
-      console.error('Error updating user location:', error);
+      console.error('Error starting location watching:', error);
     }
-  }, [userId]);
+  }, [userId, updateUserLocation]);
 
   useEffect(() => {
     if (!userId) return;
 
-    const handleAppStateChange = (nextAppState: AppStateStatus) => {
-      if (nextAppState === 'active') {
-        updateUserLocation();
+    // Start watching location
+    startLocationWatching();
+
+    // Cleanup on unmount
+    return () => {
+      if (locationSubscriptionRef.current) {
+        locationSubscriptionRef.current.remove();
+        locationSubscriptionRef.current = null;
       }
     };
+  }, [userId, startLocationWatching]);
 
-    // Listen for app state changes
-    const subscription = AppState.addEventListener('change', handleAppStateChange);
-
-    return () => {
-      subscription?.remove();
-    };
-  }, [userId, updateUserLocation]);
-
-  return { updateUserLocation };
+  return { updateUserLocation, startLocationWatching };
 };
